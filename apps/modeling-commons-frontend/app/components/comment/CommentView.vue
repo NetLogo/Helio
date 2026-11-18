@@ -5,7 +5,7 @@
     class="flex gap-4 group/reply"
     :class="
       isHighlighted
-        ? 'rounded-lg bg-royal-blue-lightest ring-2 ring-primary/30 px-2 -mx-2 outline-none'
+        ? 'rounded-lg bg-royal-blue-lightest ring-2 ring-primary/30 px-2 -mx-2 pt-2 -mt-2 outline-none'
         : undefined
     "
     :tabindex="isHighlighted ? -1 : undefined"
