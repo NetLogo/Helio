@@ -206,10 +206,7 @@ function onTabChange(idx: string | number) {
     void loadFiles();
   }
 
-  router.replace({
-    query: router.currentRoute.value.query,
-    hash: "#" + key,
-  })
+  history.replaceState(null, "", "#" + key);
 }
 
 onMounted(() => {
