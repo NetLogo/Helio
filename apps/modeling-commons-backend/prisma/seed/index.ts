@@ -32,7 +32,7 @@ async function main() {
   const users = await loadUsers(USERS, DEV_PASSWORD);
   console.log(`  ✓ ${users.size} users (+ credential accounts, dev sessions)`);
   console.log(
-    `    sign in as any seeded user, e.g. uri@example.com, with password "${DEV_PASSWORD}"`,
+    `    sign in as any seeded user, e.g. nadia@example.com, with password "${DEV_PASSWORD}"`,
   );
 
   const tags = await loadTags(TAGS);

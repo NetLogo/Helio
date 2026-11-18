@@ -10,8 +10,8 @@ export const MODELS: ModelSeed[] = [
     isLibraryModel: true,
     createdDaysAgo: 700,
     authors: [
-      { user: 'uri', role: 'owner' },
-      { user: 'seth', role: 'contributor' },
+      { user: 'nadia', role: 'owner' },
+      { user: 'tomas', role: 'contributor' },
     ],
     permissions: [{ grantee: 'maria', level: 'write' }],
     versions: [
@@ -71,7 +71,7 @@ export const MODELS: ModelSeed[] = [
         file: { file: 'wolf-sheep-predation-fork.nlogox', preview: 'wolf-sheep-preview.png' },
       },
     ],
-    popularity: { views: 143, runs: 61, downloads: 18, shares: 5, likedBy: ['uri', 'kenji'] },
+    popularity: { views: 143, runs: 61, downloads: 18, shares: 5, likedBy: ['nadia', 'kenji'] },
   },
   {
     key: 'wolf-sheep-grass',
@@ -98,8 +98,8 @@ export const MODELS: ModelSeed[] = [
     isEndorsed: true,
     isLibraryModel: true,
     createdDaysAgo: 680,
-    authors: [{ user: 'seth', role: 'owner' }],
-    permissions: [{ grantee: 'uri', level: 'admin' }],
+    authors: [{ user: 'tomas', role: 'owner' }],
+    permissions: [{ grantee: 'nadia', level: 'admin' }],
     versions: [
       {
         title: 'Fire',
@@ -122,7 +122,7 @@ export const MODELS: ModelSeed[] = [
       runs: 301,
       downloads: 74,
       shares: 21,
-      likedBy: ['uri', 'kenji', 'diego', 'fatima', 'maria'],
+      likedBy: ['nadia', 'kenji', 'diego', 'fatima', 'maria'],
     },
   },
   {
@@ -141,7 +141,7 @@ export const MODELS: ModelSeed[] = [
         file: { placeholder: true, preview: 'fire-preview.png' },
       },
     ],
-    popularity: { views: 66, runs: 33, downloads: 9, shares: 1, likedBy: ['seth'] },
+    popularity: { views: 66, runs: 33, downloads: 9, shares: 1, likedBy: ['tomas'] },
   },
 
   {
@@ -150,7 +150,7 @@ export const MODELS: ModelSeed[] = [
     isEndorsed: true,
     isLibraryModel: true,
     createdDaysAgo: 660,
-    authors: [{ user: 'uri', role: 'owner' }],
+    authors: [{ user: 'nadia', role: 'owner' }],
     versions: [
       {
         title: 'Ants',
@@ -175,7 +175,7 @@ export const MODELS: ModelSeed[] = [
     legacyId: 1004,
     isLibraryModel: true,
     createdDaysAgo: 520,
-    authors: [{ user: 'uri', role: 'owner' }],
+    authors: [{ user: 'nadia', role: 'owner' }],
     versions: [
       {
         title: 'Traffic Basic',
@@ -199,7 +199,7 @@ export const MODELS: ModelSeed[] = [
     legacyId: 1005,
     isLibraryModel: true,
     createdDaysAgo: 360,
-    authors: [{ user: 'uri', role: 'owner' }],
+    authors: [{ user: 'nadia', role: 'owner' }],
     versions: [
       {
         title: 'Traffic Grid',
@@ -239,7 +239,7 @@ export const MODELS: ModelSeed[] = [
     createdDaysAgo: 300,
     authors: [
       { user: 'amara', role: 'owner' },
-      { user: 'uri', role: 'contributor' },
+      { user: 'nadia', role: 'contributor' },
     ],
     versions: [
       {
@@ -298,7 +298,7 @@ export const MODELS: ModelSeed[] = [
     isEndorsed: true,
     isLibraryModel: true,
     createdDaysAgo: 640,
-    authors: [{ user: 'uri', role: 'owner' }],
+    authors: [{ user: 'nadia', role: 'owner' }],
     versions: [
       {
         title: 'Flocking',
@@ -332,7 +332,7 @@ export const MODELS: ModelSeed[] = [
         file: { placeholder: true, preview: 'ants-preview.png' },
       },
     ],
-    popularity: { views: 165, runs: 72, downloads: 19, shares: 5, likedBy: ['priya', 'uri'] },
+    popularity: { views: 165, runs: 72, downloads: 19, shares: 5, likedBy: ['priya', 'nadia'] },
   },
 
   // ── Cellular automata & math ──────────────────────────────────────────────
@@ -341,7 +341,7 @@ export const MODELS: ModelSeed[] = [
     isEndorsed: true,
     isLibraryModel: true,
     createdDaysAgo: 600,
-    authors: [{ user: 'seth', role: 'owner' }],
+    authors: [{ user: 'tomas', role: 'owner' }],
     versions: [
       {
         title: 'Life',
@@ -364,7 +364,7 @@ export const MODELS: ModelSeed[] = [
     key: 'diffusion',
     isLibraryModel: true,
     createdDaysAgo: 470,
-    authors: [{ user: 'seth', role: 'owner' }],
+    authors: [{ user: 'tomas', role: 'owner' }],
     versions: [
       {
         title: 'Diffusion Graphics',
@@ -383,7 +383,7 @@ export const MODELS: ModelSeed[] = [
     isEndorsed: true,
     isLibraryModel: true,
     createdDaysAgo: 580,
-    authors: [{ user: 'uri', role: 'owner' }],
+    authors: [{ user: 'nadia', role: 'owner' }],
     versions: [
       {
         title: 'Segregation',
@@ -485,7 +485,7 @@ export const MODELS: ModelSeed[] = [
         file: { placeholder: true },
       },
     ],
-    popularity: { views: 134, runs: 71, downloads: 17, shares: 3, likedBy: ['maria', 'seth'] },
+    popularity: { views: 134, runs: 71, downloads: 17, shares: 3, likedBy: ['maria', 'tomas'] },
   },
   {
     key: 'daisyworld',
@@ -510,7 +510,7 @@ export const MODELS: ModelSeed[] = [
     visibility: 'private',
     createdDaysAgo: 25,
     authors: [{ user: 'maria', role: 'owner' }],
-    permissions: [{ grantee: 'uri', level: 'read' }],
+    permissions: [{ grantee: 'nadia', level: 'read' }],
     versions: [
       {
         title: 'Forest Succession (WIP)',

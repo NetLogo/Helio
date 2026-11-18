@@ -16,12 +16,12 @@ export const COMMENTS: CommentThreadSeed[] = [
         content:
           'Is the sheep reproduction rate tuned to any real ecosystem, or are the defaults just illustrative?',
         edited: true,
-        likedBy: ['uri', 'kenji', 'seth'],
+        likedBy: ['nadia', 'kenji', 'tomas'],
         createdDaysAgo: 40,
         replies: [
           {
             key: 'ws-1-1',
-            user: 'uri',
+            user: 'nadia',
             content:
               "They're illustrative — the point is the qualitative predator-prey cycle, not calibrated demographics.",
             likedBy: ['maria', 'amara'],
@@ -62,7 +62,7 @@ export const COMMENTS: CommentThreadSeed[] = [
         key: 'ws-2',
         user: 'amara',
         content: 'Great teaching model. I used it in an intro complexity course and students loved it.',
-        likedBy: ['uri', 'seth', 'maria', 'priya'],
+        likedBy: ['nadia', 'tomas', 'maria', 'priya'],
         createdDaysAgo: 20,
       },
       {
@@ -74,7 +74,7 @@ export const COMMENTS: CommentThreadSeed[] = [
         replies: [
           {
             key: 'ws-3-1',
-            user: 'uri',
+            user: 'nadia',
             content: "Not sure what the parent said, but the grass-regrowth variant might be what you're after.",
             createdDaysAgo: 14,
           },
@@ -87,16 +87,16 @@ export const COMMENTS: CommentThreadSeed[] = [
     comments: [
       {
         key: 'fire-1',
-        user: 'uri',
+        user: 'nadia',
         content: 'The density slider makes a lovely phase transition right around 59%.',
-        likedBy: ['seth', 'chen', 'maria', 'kenji', 'amara'],
+        likedBy: ['tomas', 'chen', 'maria', 'kenji', 'amara'],
         createdDaysAgo: 60,
         replies: [
           {
             key: 'fire-1-1',
-            user: 'seth',
+            user: 'tomas',
             content: 'That percolation threshold is the whole reason I ship this in week one.',
-            likedBy: ['uri'],
+            likedBy: ['nadia'],
             createdDaysAgo: 59,
             replies: [
               {
@@ -107,7 +107,7 @@ export const COMMENTS: CommentThreadSeed[] = [
                 replies: [
                   {
                     key: 'fire-1-1-1-1',
-                    user: 'seth',
+                    user: 'tomas',
                     content:
                       'Yes — go to a Moore neighbourhood and the threshold drops noticeably. Worth a follow-up thread.',
                     likedBy: ['chen'],
@@ -129,7 +129,7 @@ export const COMMENTS: CommentThreadSeed[] = [
         user: 'priya',
         content: 'The alignment-vs-cohesion balance is mesmerising to tune. Nice work.',
         versionNumber: 1,
-        likedBy: ['uri'],
+        likedBy: ['nadia'],
         createdDaysAgo: 12,
       },
       {
@@ -168,7 +168,7 @@ export const COMMENTS: CommentThreadSeed[] = [
             user: 'amara',
             content:
               'The network version captures super-spreader structure the well-mixed model averages away, so tails are fatter.',
-            likedBy: ['fatima', 'uri'],
+            likedBy: ['fatima', 'nadia'],
             createdDaysAgo: 24,
           },
         ],
