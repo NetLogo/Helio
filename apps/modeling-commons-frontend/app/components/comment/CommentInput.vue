@@ -41,7 +41,7 @@
       icon="lucide:x"
       color="neutral"
       :disabled="pending"
-      class="hidden sm:block self-end rounded-full transition-all duration-200"
+      class="hidden sm:inline-flex self-end rounded-full transition-all duration-200"
       :class="{
         'scale-0': collapsed,
         'scale-100': !collapsed,
