@@ -546,20 +546,26 @@ broadcast network selection dropdown are potentially valid for a HubNet client
 (even a client on a different network) to connect to. Similarly HubNet clients
 may connect to any HubNet server reachable from their computer.
 
-### Why am I being asked if I want to run the `startup` procedure in some models?
+### Why might I want to avoid running a model's `startup` procedure?
 
-Any model can define a procedure called `startup`, which if defined will be run
-when the model is first loaded in a NetLogo session. Historically, this would
-happen automatically, but this can cause some issues. For example, many HubNet
-models initialize the HubNet server in the `startup` procedure, which opens a
-blocking dialog that requires you to start the server before interacting with
-the model. There are also no restrictions on what a model author can put in the
-`startup` procedure, including the creation and deletion of arbitrary files, the
-use of third-party extension primitives, or a computationally-intensive
-procedure that causes NetLogo to hang. For these reasons, NetLogo now asks the
-user for confirmation before running a defined `startup` procedure. This
-behavior can be disabled or re-enabled at any time by changing the corresponding
-preference in the Preferences dialog.
+Any NetLogo model can define a special procedure called `startup` that can be
+automatically run when the model is first opened.  Most commonly, this performs
+some initial configuration of a model (for example, initializing HubNet or
+setting up global variables).  However, the `startup` procedure can run
+arbitrary NetLogo code, so a hypothetical bad actor could create a model whose
+`startup` procedure does malicious things, like reading files from your disk and
+sending their contents to a remote server.
+
+While we have never heard a single report of something like that occurring, this
+is a potential security risk, so NetLogo now asks the user for confirmation
+before running `startup` procedures.  This warning can be disabled by changing
+the "Ask before running startup procedure" setting in your NetLogo
+installation's Preferences dialog.  However, for your safety, we recommend that
+you leave it enabled, and that you examine every model's code for potential
+issues before running it.
+
+Please note that, should you choose to skip running the `startup` procedure, it
+can be run manually at any time by entering `startup` in the Command Center.
 
 ## Usage
 
