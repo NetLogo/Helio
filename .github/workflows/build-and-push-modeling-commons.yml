@@ -158,7 +158,7 @@ jobs:
           TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           PATCH='{"spec":{"template":{"metadata":{"annotations":{"kubectl.kubernetes.io/restartedAt":"'"$TIMESTAMP"'"}}}}}'
 
-          for DEPLOY in modeling-commons-backend modeling-commons-frontend; do
+          for DEPLOY in modeling-commons-backend modeling-commons-worker modeling-commons-sse modeling-commons-frontend; do
             curl -sf -X PATCH \
               -H "Authorization: Bearer $TOKEN" \
               -H "Content-Type: application/strategic-merge-patch+json" \
