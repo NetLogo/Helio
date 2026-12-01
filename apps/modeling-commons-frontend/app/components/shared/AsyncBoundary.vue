@@ -5,7 +5,7 @@
     <Error
       icon="lucide:alert-triangle"
       title="Something went wrong"
-      :message="error instanceof Error ? error.message : 'An unexpected error occurred.'"
+      :message="errorMessage"
       v-bind="$attrs"
     />
   </slot>
@@ -28,7 +28,15 @@ const props = withDefaults(
     empty?: boolean;
     loadingDelay?: number;
   }>(),
-  { loadingDelay: 200 },
+  { loadingDelay: 200, error: undefined },
+);
+
+const errorMessage = computed(() =>
+  typeof props.error === 'object' && props.error !== null
+    ? props.error instanceof Error
+      ? props.error.message
+      : 'An unexpected error occurred.'
+    : 'An unexpected error occurred.'
 );
 
 /*
