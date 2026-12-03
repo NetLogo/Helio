@@ -2,7 +2,7 @@ name: Test Nest
 
 on:
   push:
-    branches: [main, staging/nest]
+    branches: [main, app/nest]
     paths:
       - 'apps/nest-backend/**'
       - 'apps/nest-frontend/**'
@@ -64,10 +64,3 @@ jobs:
       - name: Run backend unit tests
         run: yarn run test:unit
         working-directory: apps/nest-backend
-
-  deploy-staging:
-    needs: test
-    if: github.ref == 'refs/heads/staging/nest'
-    uses: ./.github/workflows/build-and-push-nest.yml
-    with:
-      environment: nest-staging
