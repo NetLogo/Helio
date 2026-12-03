@@ -6,9 +6,6 @@
  *   - @fastify/otel: Fastify route + lifecycle hook spans (official Fastify plugin)
  *   - @prisma/instrumentation: Prisma client operation + query spans
  *
- * CQRS tracing is handled by application-level middleware that uses
- * @opentelemetry/api directly (see src/shared/cqrs/otel-middleware.ts).
- *
  * Controlled entirely by standard OpenTelemetry environment variables:
  *   OTEL_SDK_DISABLED: set to "true" to disable (default in .env.example)
  *   OTEL_SERVICE_NAME: logical service name (e.g. "nest-backend")

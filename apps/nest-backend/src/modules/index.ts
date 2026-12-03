@@ -1,4 +1,3 @@
-import type { EventBus } from '#src/shared/cqrs/bus.types.ts';
 import { prisma } from '#src/shared/db/prisma.client.ts';
 import type { ExtendedPrismaClient } from '#src/lib/prisma.ts';
 import makeRepositoryBase, {
@@ -28,7 +27,6 @@ declare global {
     db: ExtendedPrismaClient;
     storage: S3Client;
     bucket: Bucket;
-    eventBus: EventBus;
     repositoryBase: RepositoryBaseFactory;
     transactionManager: TransactionManager;
     boss: PgBoss;
@@ -38,10 +36,8 @@ declare global {
 
 export function makeDependencies({
   logger,
-  eventBus,
 }: {
   logger: FastifyBaseLogger;
-  eventBus: EventBus;
 }): Partial<Resolvers<Dependencies>> {
   return {
     logger: asValue(logger),
@@ -49,7 +45,6 @@ export function makeDependencies({
     db: asValue(prisma),
     storage: asValue(storage),
     bucket: asValue(bucket),
-    eventBus: asValue(eventBus),
     repositoryBase: asFunction(makeRepositoryBase),
     transactionManager: asFunction(makePrismaTransactionManager),
     boss: asFunction(() => makeBoss({ logger, workersEnabled: env.workers.enabled })).singleton(),
