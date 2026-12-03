@@ -12,6 +12,8 @@ import NotificationSummaryEmail, {
 } from './templates/2-Notifications/NotificationSummaryEmail.js';
 import CommentedOnModelEmail from './templates/3-ModelingCommons/CommentedOnModelEmail.js';
 import RepliedToCommentEmail from './templates/3-ModelingCommons/RepliedToCommentEmail.js';
+import SubmissionReceivedEmail from './templates/4-Submissions/SubmissionReceivedEmail.js';
+import SubmissionStatusChangedEmail from './templates/4-Submissions/SubmissionStatusChangedEmail.js';
 import { PasswordResetEmail } from './templates/PasswordResetEmail.js';
 import { VerifyEmail } from './templates/VerifyEmail.js';
 import { WelcomeEmail } from './templates/WelcomeEmail.js';
@@ -235,6 +237,40 @@ export function createRenderer({ branding }: CreateRendererOptions) {
       );
       return {
         subject: `${args.replierName} replied to your comment`,
+        html,
+        text,
+      };
+    },
+
+    async renderSubmissionReceivedEmail(args: {
+      packageName: string;
+      version: string;
+      submitterName: string;
+      submissionUrl: string;
+    }): Promise<RenderedEmail> {
+      const { html, text } = await renderBoth(
+        <SubmissionReceivedEmail branding={branding} {...args} />,
+      );
+      return {
+        subject: `New submission: ${args.packageName} ${args.version}`,
+        html,
+        text,
+      };
+    },
+
+    async renderSubmissionStatusChangedEmail(args: {
+      userName: string;
+      packageName: string;
+      version: string;
+      status: string;
+      moderatorNote?: string;
+      submissionUrl: string;
+    }): Promise<RenderedEmail> {
+      const { html, text } = await renderBoth(
+        <SubmissionStatusChangedEmail branding={branding} {...args} />,
+      );
+      return {
+        subject: `Your submission of ${args.packageName} ${args.version} is now ${args.status}`,
         html,
         text,
       };
