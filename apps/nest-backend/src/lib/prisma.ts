@@ -1,6 +1,5 @@
 import { PrismaClient } from '#prisma/client';
 import env from '#src/config/env.ts';
-import { softDeleteExtension } from '#src/lib/prisma-middleware.ts';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
@@ -20,7 +19,7 @@ if (process.env['NODE_ENV'] !== 'production') {
   globalForPrisma.prisma = basePrisma;
 }
 
-export const prisma = basePrisma.$extends(softDeleteExtension);
+export const prisma = basePrisma;
 
 export type ExtendedPrismaClient = typeof prisma;
 export type PrismaTransactionClient = Parameters<

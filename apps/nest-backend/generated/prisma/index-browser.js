@@ -129,7 +129,6 @@ exports.Prisma.UserScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   systemRole: 'systemRole',
-  deletedAt: 'deletedAt',
   role: 'role',
   banned: 'banned',
   banReason: 'banReason',

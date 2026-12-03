@@ -14,7 +14,6 @@ CREATE TABLE "User" (
     "createdAt" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMPTZ(3) NOT NULL,
     "systemRole" "SystemRole" NOT NULL DEFAULT 'user',
-    "deletedAt" TIMESTAMP(3),
     "role" TEXT,
     "banned" BOOLEAN,
     "banReason" TEXT,

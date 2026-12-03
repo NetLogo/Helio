@@ -1324,7 +1324,6 @@ export namespace Prisma {
     createdAt: Date | null
     updatedAt: Date | null
     systemRole: $Enums.SystemRole | null
-    deletedAt: Date | null
     role: string | null
     banned: boolean | null
     banReason: string | null
@@ -1340,7 +1339,6 @@ export namespace Prisma {
     createdAt: Date | null
     updatedAt: Date | null
     systemRole: $Enums.SystemRole | null
-    deletedAt: Date | null
     role: string | null
     banned: boolean | null
     banReason: string | null
@@ -1356,7 +1354,6 @@ export namespace Prisma {
     createdAt: number
     updatedAt: number
     systemRole: number
-    deletedAt: number
     role: number
     banned: number
     banReason: number
@@ -1374,7 +1371,6 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     systemRole?: true
-    deletedAt?: true
     role?: true
     banned?: true
     banReason?: true
@@ -1390,7 +1386,6 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     systemRole?: true
-    deletedAt?: true
     role?: true
     banned?: true
     banReason?: true
@@ -1406,7 +1401,6 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     systemRole?: true
-    deletedAt?: true
     role?: true
     banned?: true
     banReason?: true
@@ -1495,7 +1489,6 @@ export namespace Prisma {
     createdAt: Date
     updatedAt: Date
     systemRole: $Enums.SystemRole
-    deletedAt: Date | null
     role: string | null
     banned: boolean | null
     banReason: string | null
@@ -1528,7 +1521,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     systemRole?: boolean
-    deletedAt?: boolean
     role?: boolean
     banned?: boolean
     banReason?: boolean
@@ -1549,7 +1541,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     systemRole?: boolean
-    deletedAt?: boolean
     role?: boolean
     banned?: boolean
     banReason?: boolean
@@ -1565,7 +1556,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     systemRole?: boolean
-    deletedAt?: boolean
     role?: boolean
     banned?: boolean
     banReason?: boolean
@@ -1581,14 +1571,13 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     systemRole?: boolean
-    deletedAt?: boolean
     role?: boolean
     banned?: boolean
     banReason?: boolean
     banExpires?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "createdAt" | "updatedAt" | "systemRole" | "deletedAt" | "role" | "banned" | "banReason" | "banExpires", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "createdAt" | "updatedAt" | "systemRole" | "role" | "banned" | "banReason" | "banExpires", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -1616,7 +1605,6 @@ export namespace Prisma {
       createdAt: Date
       updatedAt: Date
       systemRole: $Enums.SystemRole
-      deletedAt: Date | null
       role: string | null
       banned: boolean | null
       banReason: string | null
@@ -2056,7 +2044,6 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly systemRole: FieldRef<"User", 'SystemRole'>
-    readonly deletedAt: FieldRef<"User", 'DateTime'>
     readonly role: FieldRef<"User", 'String'>
     readonly banned: FieldRef<"User", 'Boolean'>
     readonly banReason: FieldRef<"User", 'String'>
@@ -7066,7 +7053,6 @@ export namespace Prisma {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     systemRole: 'systemRole',
-    deletedAt: 'deletedAt',
     role: 'role',
     banned: 'banned',
     banReason: 'banReason',
@@ -7273,7 +7259,6 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     systemRole?: EnumSystemRoleFilter<"User"> | $Enums.SystemRole
-    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     role?: StringNullableFilter<"User"> | string | null
     banned?: BoolNullableFilter<"User"> | boolean | null
     banReason?: StringNullableFilter<"User"> | string | null
@@ -7293,7 +7278,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     systemRole?: SortOrder
-    deletedAt?: SortOrderInput | SortOrder
     role?: SortOrderInput | SortOrder
     banned?: SortOrderInput | SortOrder
     banReason?: SortOrderInput | SortOrder
@@ -7316,7 +7300,6 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     systemRole?: EnumSystemRoleFilter<"User"> | $Enums.SystemRole
-    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     role?: StringNullableFilter<"User"> | string | null
     banned?: BoolNullableFilter<"User"> | boolean | null
     banReason?: StringNullableFilter<"User"> | string | null
@@ -7336,7 +7319,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     systemRole?: SortOrder
-    deletedAt?: SortOrderInput | SortOrder
     role?: SortOrderInput | SortOrder
     banned?: SortOrderInput | SortOrder
     banReason?: SortOrderInput | SortOrder
@@ -7358,7 +7340,6 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     systemRole?: EnumSystemRoleWithAggregatesFilter<"User"> | $Enums.SystemRole
-    deletedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     role?: StringNullableWithAggregatesFilter<"User"> | string | null
     banned?: BoolNullableWithAggregatesFilter<"User"> | boolean | null
     banReason?: StringNullableWithAggregatesFilter<"User"> | string | null
@@ -7674,7 +7655,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -7694,7 +7674,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -7714,7 +7693,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -7734,7 +7712,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -7754,7 +7731,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -7770,7 +7746,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -7786,7 +7761,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -8178,6 +8152,11 @@ export namespace Prisma {
     not?: NestedEnumSystemRoleFilter<$PrismaModel> | $Enums.SystemRole
   }
 
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -8187,11 +8166,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type BoolNullableFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
   }
 
   export type AccountListRelationFilter = {
@@ -8248,7 +8222,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     systemRole?: SortOrder
-    deletedAt?: SortOrder
     role?: SortOrder
     banned?: SortOrder
     banReason?: SortOrder
@@ -8264,7 +8237,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     systemRole?: SortOrder
-    deletedAt?: SortOrder
     role?: SortOrder
     banned?: SortOrder
     banReason?: SortOrder
@@ -8280,7 +8252,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     systemRole?: SortOrder
-    deletedAt?: SortOrder
     role?: SortOrder
     banned?: SortOrder
     banReason?: SortOrder
@@ -8355,6 +8326,14 @@ export namespace Prisma {
     _max?: NestedEnumSystemRoleFilter<$PrismaModel>
   }
 
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -8367,14 +8346,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBoolNullableFilter<$PrismaModel>
-    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
   export type UserScalarRelationFilter = {
@@ -8654,12 +8625,12 @@ export namespace Prisma {
     set?: $Enums.SystemRole
   }
 
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
   export type NullableBoolFieldUpdateOperationsInput = {
     set?: boolean | null
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type AccountUpdateManyWithoutUserNestedInput = {
@@ -8883,6 +8854,11 @@ export namespace Prisma {
     not?: NestedEnumSystemRoleFilter<$PrismaModel> | $Enums.SystemRole
   }
 
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -8892,11 +8868,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedBoolNullableFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -8987,6 +8958,14 @@ export namespace Prisma {
     _max?: NestedEnumSystemRoleFilter<$PrismaModel>
   }
 
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -8999,14 +8978,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBoolNullableFilter<$PrismaModel>
-    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -9293,7 +9264,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9312,7 +9282,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9347,7 +9316,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9366,7 +9334,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9385,7 +9352,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9404,7 +9370,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9439,7 +9404,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9458,7 +9422,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9477,7 +9440,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9496,7 +9458,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9531,7 +9492,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9550,7 +9510,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9569,7 +9528,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9588,7 +9546,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     systemRole?: $Enums.SystemRole
-    deletedAt?: Date | string | null
     role?: string | null
     banned?: boolean | null
     banReason?: string | null
@@ -9623,7 +9580,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9642,7 +9598,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
     banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
     banReason?: NullableStringFieldUpdateOperationsInput | string | null

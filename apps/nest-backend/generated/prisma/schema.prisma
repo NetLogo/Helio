@@ -24,7 +24,6 @@ model User {
   updatedAt     DateTime @updatedAt @db.Timestamptz(3)
 
   systemRole SystemRole @default(user)
-  deletedAt  DateTime?
 
   accounts      Account[]
   sessions      Session[]

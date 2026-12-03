@@ -15,7 +15,6 @@ function makeUser(overrides: Partial<UserEntity> = {}): UserEntity {
     systemRole: 'user',
     createdAt: new Date(),
     updatedAt: new Date(),
-    deletedAt: null,
     banned: null,
     banReason: null,
     banExpires: null,
@@ -44,12 +43,6 @@ describe('userService', () => {
       userRepository.findOneById.mockResolvedValue(undefined);
 
       await expect(service.findById('missing')).rejects.toThrow(UserNotFoundError);
-    });
-
-    it('throws when the user is soft deleted', async () => {
-      userRepository.findOneById.mockResolvedValue(makeUser({ deletedAt: new Date() }));
-
-      await expect(service.findById('user-1')).rejects.toThrow(UserNotFoundError);
     });
   });
 });

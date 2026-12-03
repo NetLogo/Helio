@@ -1,5 +1,3 @@
-import type { UserEventPayloads } from '#src/modules/user/user.events.ts';
-
-export type EventPayloads = UserEventPayloads;
+export type EventPayloads = Record<string, Record<string, string | number | boolean | null>>;
 
 export type EventType = keyof EventPayloads;

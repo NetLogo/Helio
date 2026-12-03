@@ -21,7 +21,6 @@ export type UserSession = {
     email: string;
     image: string | null;
     systemRole: SystemRole;
-    deletedAt: Date | null;
   };
 };
 
@@ -40,8 +39,6 @@ class AuthService {
     });
     if (!dbUser) return null;
 
-    if (dbUser.deletedAt) return null;
-
     return {
       session: {
         id: session.session.id,
@@ -54,7 +51,6 @@ class AuthService {
         email: dbUser.email ?? '',
         image: dbUser.image,
         systemRole: dbUser.systemRole as SystemRole,
-        deletedAt: dbUser.deletedAt,
       },
     };
   }

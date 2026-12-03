@@ -10,7 +10,6 @@ export default function userMapper(): Mapper<UserEntity, UserRecord, UserRespons
         ...record,
         createdAt: new Date(record.createdAt),
         updatedAt: new Date(record.updatedAt),
-        deletedAt: record.deletedAt ? new Date(record.deletedAt) : null,
       };
     },
 
