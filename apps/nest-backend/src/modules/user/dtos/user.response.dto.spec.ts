@@ -3,7 +3,7 @@ import build from 'fast-json-stringify';
 import { Value } from 'typebox/value';
 import { userResponseDtoSchema } from './user.response.dto.ts';
 
-const profile = {
+const user = {
   id: '2355982b-bfb8-488d-bbae-ae5b5ad32d4a',
   name: 'Omar I',
   image: null,
@@ -18,23 +18,23 @@ describe('userResponseDtoSchema (response serialization invariant)', () => {
   const stringify = build(userResponseDtoSchema as unknown as Parameters<typeof build>[0]);
 
   it('preserves every declared field when serializing', () => {
-    const serialized = JSON.parse(stringify(profile));
+    const serialized = JSON.parse(stringify(user));
     expect(serialized).toMatchObject({
-      id: profile.id,
-      name: profile.name,
-      image: profile.image,
-      emailVerified: profile.emailVerified,
-      systemRole: profile.systemRole,
-      createdAt: profile.createdAt,
-      updatedAt: profile.updatedAt,
+      id: user.id,
+      name: user.name,
+      image: user.image,
+      emailVerified: user.emailVerified,
+      systemRole: user.systemRole,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
     });
   });
 
   it('drops fields the schema does not declare', () => {
-    expect(JSON.parse(stringify(profile)).email).toBeUndefined();
+    expect(JSON.parse(stringify(user)).email).toBeUndefined();
   });
 
-  it('accepts the profile shape against the schema', () => {
-    expect(Value.Check(userResponseDtoSchema, profile)).toBe(true);
+  it('accepts the user shape against the schema', () => {
+    expect(Value.Check(userResponseDtoSchema, user)).toBe(true);
   });
 });

@@ -7,7 +7,7 @@ export const userResponseDtoSchema = Type.Intersect([
     name: Type.Union([Type.String({ maxLength: 255, examples: ['John Doe'] }), Type.Null()]),
     image: Type.Union([
       Type.String({
-        description: "The URL of the user's profile image",
+        description: "The URL of the user's image",
         examples: ['https://example.com/profile.jpg'],
         format: 'uri',
       }),

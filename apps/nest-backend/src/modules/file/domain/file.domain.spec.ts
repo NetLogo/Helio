@@ -16,21 +16,21 @@ describe('fileDomain', () => {
     it('defaults to private access and no public prefix', () => {
       const file = domain.createFile({
         buffer: Buffer.from('test') as Buffer<ArrayBuffer>,
-        filename: 'model.nlogox',
-        contentType: 'application/octet-stream',
+        filename: 'bundle.zip',
+        contentType: 'application/zip',
       });
 
       expect(file.access).toBe('private');
       expect(file.key.startsWith(`${PUBLIC_PREFIX}/`)).toBe(false);
-      expect(file.metadata.filename).toBe('model.nlogox');
+      expect(file.metadata.filename).toBe('bundle.zip');
       expect(file.sizeBytes).toBe(BigInt(4));
     });
 
     it('places public-read files under the shared public prefix', () => {
       const file = domain.createFile({
-        buffer: Buffer.from('img') as Buffer<ArrayBuffer>,
-        filename: 'logo.png',
-        contentType: 'image/png',
+        buffer: Buffer.from('zip') as Buffer<ArrayBuffer>,
+        filename: 'logo.zip',
+        contentType: 'application/zip',
         access: 'public-read',
       });
 
@@ -40,14 +40,14 @@ describe('fileDomain', () => {
 
     it('appends pathPrefix after the public prefix', () => {
       const file = domain.createFile({
-        buffer: Buffer.from('img') as Buffer<ArrayBuffer>,
-        filename: 'a.png',
-        contentType: 'image/png',
+        buffer: Buffer.from('zip') as Buffer<ArrayBuffer>,
+        filename: 'a.zip',
+        contentType: 'application/zip',
         access: 'public-read',
-        pathPrefix: 'avatars',
+        pathPrefix: 'bundles',
       });
 
-      expect(file.key.startsWith(`${PUBLIC_PREFIX}/avatars/`)).toBe(true);
+      expect(file.key.startsWith(`${PUBLIC_PREFIX}/bundles/`)).toBe(true);
     });
 
     it('throws FileTooLargeError for oversized file', () => {

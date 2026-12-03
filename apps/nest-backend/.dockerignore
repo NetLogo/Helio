@@ -52,7 +52,6 @@ apps/*
 !apps/nest-backend/
 
 packages/*
-!packages/modeling-commons-shared/
 !packages/emails/
 !packages/eslint-config/
 !packages/typescript-config/

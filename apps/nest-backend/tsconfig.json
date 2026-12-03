@@ -8,5 +8,5 @@
     }
   },
   "include": ["src", "prisma"],
-  "exclude": ["**/*.k6.ts", "src/shared/db/date-range-query.args.ts"]
+  "exclude": ["**/*.k6.ts"]
 }

@@ -22,7 +22,7 @@ const logger = {
 
 type Handler = (jobs: Array<{ id: string; data: { to: string } }>) => Promise<unknown>;
 
-const content = { to: 'recipient@example.test', subject: 'New comment' };
+const content = { to: 'recipient@example.test', subject: 'New submission' };
 
 async function start() {
   const mailService = { sendMailAsync: vi.fn().mockResolvedValue({ messageId: 'sent' }) };

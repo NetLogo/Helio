@@ -11,7 +11,7 @@ describe('mailService.enqueue', () => {
   };
   const logger = { error: vi.fn(), info: vi.fn() };
   const service = makeMailService({ jobQueue, logger } as never);
-  const content = { to: 'recipient@example.test', subject: 'New comment' };
+  const content = { to: 'recipient@example.test', subject: 'Submission received' };
   const ctx = Object.create(null) as TransactionContext;
 
   beforeEach(() => {

@@ -49,7 +49,6 @@ export default [
       'node_modules',
       'dist',
       '.output',
-      'src/shared/db/date-range-query.args.ts',
       '*.spec.ts',
       '*.mock.ts',
       '*.k6.ts',

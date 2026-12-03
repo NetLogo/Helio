@@ -1,21 +1,21 @@
 /**
- * OpenTelemetry instrumentation — loaded before the app via the --import flag.
+ * OpenTelemetry instrumentation loaded before the app via the --import flag.
  *
  * Registered instrumentations:
- *   - HTTP           — inbound/outbound HTTP request spans
- *   - @fastify/otel  — Fastify route + lifecycle hook spans (official Fastify plugin)
- *   - @prisma/instrumentation — Prisma client operation + query spans
+ *   - HTTP: inbound/outbound HTTP request spans
+ *   - @fastify/otel: Fastify route + lifecycle hook spans (official Fastify plugin)
+ *   - @prisma/instrumentation: Prisma client operation + query spans
  *
  * CQRS tracing is handled by application-level middleware that uses
  * @opentelemetry/api directly (see src/shared/cqrs/otel-middleware.ts).
  *
  * Controlled entirely by standard OpenTelemetry environment variables:
- *   OTEL_SDK_DISABLED            — set to "true" to disable (default in .env.example)
- *   OTEL_SERVICE_NAME            — logical service name (e.g. "fastify-boilerplate")
- *   OTEL_EXPORTER_OTLP_ENDPOINT  — collector URL  (e.g. http://localhost:4318)
- *   OTEL_TRACES_EXPORTER         — trace exporter  (default: "otlp")
- *   OTEL_METRICS_EXPORTER        — metrics exporter (default: "otlp")
- *   OTEL_LOGS_EXPORTER           — logs exporter    (default: "otlp")
+ *   OTEL_SDK_DISABLED: set to "true" to disable (default in .env.example)
+ *   OTEL_SERVICE_NAME: logical service name (e.g. "nest-backend")
+ *   OTEL_EXPORTER_OTLP_ENDPOINT: collector URL  (e.g. http://localhost:4318)
+ *   OTEL_TRACES_EXPORTER: trace exporter  (default: "otlp")
+ *   OTEL_METRICS_EXPORTER: metrics exporter (default: "otlp")
+ *   OTEL_LOGS_EXPORTER: logs exporter (default: "otlp")
  *
  * Full reference:
  *   https://opentelemetry.io/docs/languages/sdk-configuration/general/

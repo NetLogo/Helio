@@ -1,5 +1,11 @@
-import { getUnmetPasswordComplexityRules } from '@repo/modeling-commons-shared';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
+
+const complexityRules = [
+  { pattern: /[A-Za-z]/, description: 'at least one letter' },
+  { pattern: /[0-9]/, description: 'at least one number' },
+  { pattern: /[@$!%*?&]/, description: 'at least one special character (@$!%*?&)' },
+  { pattern: /^\S*$/, description: 'no spaces' },
+];
 
 const PASSWORD_FIELD_BY_PATH: Record<string, string> = {
   '/sign-up/email': 'password',
@@ -8,7 +14,7 @@ const PASSWORD_FIELD_BY_PATH: Record<string, string> = {
 };
 
 export function assertPasswordMeetsComplexity(password: string): void {
-  const unmet = getUnmetPasswordComplexityRules(password);
+  const unmet = complexityRules.filter((rule) => !rule.pattern.test(password));
   if (unmet.length === 0) return;
   throw new APIError('BAD_REQUEST', {
     code: 'PASSWORD_TOO_WEAK',

@@ -24,8 +24,6 @@ const schema = Type.Object({
   POSTGRES_PASSWORD: Type.String(),
   POSTGRES_USER: Type.String(),
   POSTGRES_DB: Type.String(),
-  REDIS_HOST: Type.String(),
-  REDIS_PORT: Type.Number(),
   STORE_ENDPOINT: Type.String(),
   STORE_PUBLIC_ENDPOINT: Type.Optional(Type.String()),
   STORE_DOCKER_ENDPOINT: Type.Optional(Type.String()),
@@ -35,8 +33,6 @@ const schema = Type.Object({
   STORE_PUBLIC_BASE_URL: Type.Optional(Type.String()),
   STORE_BUCKET: Type.String(),
   STORE_BOOTSTRAP_BUCKET: Type.Boolean({ default: false }),
-  GALAPAGOS_ENDPOINT: Type.String(),
-  NETLOGO_SERVICES_ENDPOINT: Type.String(),
   LOG_LEVEL: Type.Enum(LogLevel),
   NODE_ENV: Type.Enum(NodeEnv),
   HOST: Type.String({ default: 'localhost' }),
@@ -45,29 +41,19 @@ const schema = Type.Object({
   BETTER_AUTH_SECRET: Type.String({ minLength: 32 }),
   BETTER_AUTH_URL: Type.String(),
   PRODUCT_NAME: Type.String({ default: 'Nest' }),
-  PRODUCT_DESCRIPTION: Type.String({
-    default: 'The NetLogo package registry.',
-  }),
-  PRODUCT_KEYWORDS: Type.String({
-    default:
-      'netlogo,nest,packages,extensions,registry,agent-based,open-source',
-  }),
   PRODUCT_LOGO_URL: Type.String({
-    default: 'https://www.modelingcommons.org/logo.png',
+    default: 'https://nest.netlogo.org/logo.png',
   }),
   PRODUCT_BRAND_COLOR: Type.String({
     default: '#4e3bdd',
   }),
   PRODUCT_VERSION: Type.String({ default: '0.1.0' }),
-  PRODUCT_DISPLAY_NAME: Type.Optional(Type.String()),
-  PRODUCT_WEBSITE: Type.String({ default: 'https://www.modelingcommons.org' }),
   PRODUCT_SUPPORT_EMAIL: Type.String({ default: 'feedback@ccl.northwestern.edu' }),
   SMTP_HOST: Type.String(),
   SMTP_PORT: Type.Number({ default: 587 }),
   SMTP_USER: Type.String({ default: '' }),
   SMTP_PASSWORD: Type.String({ default: '' }),
   SMTP_SECURE: Type.Boolean({ default: false }),
-  MAILPIT_URL: Type.String({ default: 'http://localhost:8025' }),
   SENDER_ADDRESS: Type.String(),
   IP_ADDRESS_HEADERS: Type.Optional(
     Type.String({
@@ -123,11 +109,6 @@ export default {
   db: {
     url: `postgres://${env.POSTGRES_USER}:${env.POSTGRES_PASSWORD}@${env.POSTGRES_URL}/${env.POSTGRES_DB}?sslmode=disable`,
   },
-  cache: {
-    host: env.REDIS_HOST,
-    port: env.REDIS_PORT,
-    url: `redis://${env.REDIS_HOST}:${env.REDIS_PORT}`,
-  },
   storage: {
     endpoint: env.STORE_ENDPOINT,
     publicEndpoint: env.STORE_PUBLIC_ENDPOINT ?? env.STORE_ENDPOINT,
@@ -140,12 +121,6 @@ export default {
     publicBaseUrl:
       env.STORE_PUBLIC_BASE_URL ??
       `${env.STORE_PUBLIC_ENDPOINT ?? env.STORE_ENDPOINT}/${env.STORE_BUCKET}`,
-  },
-  galapagos: {
-    endpoint: env.GALAPAGOS_ENDPOINT,
-  },
-  netlogoServices: {
-    endpoint: env.NETLOGO_SERVICES_ENDPOINT,
   },
   cors: {
     allowedOrigins: envVariableToList(env.ALLOWED_ORIGINS),
@@ -160,7 +135,6 @@ export default {
   product: {
     name: env.PRODUCT_NAME,
     version: env.PRODUCT_VERSION,
-    website: env.PRODUCT_WEBSITE,
     logoUrl: env.PRODUCT_LOGO_URL,
     brandColor: env.PRODUCT_BRAND_COLOR,
     supportEmail: env.PRODUCT_SUPPORT_EMAIL,
@@ -172,7 +146,6 @@ export default {
     password: env.SMTP_PASSWORD,
     secure: env.SMTP_SECURE,
     senderAddress: env.SENDER_ADDRESS,
-    mailpitUrl: env.MAILPIT_URL,
   },
   workers: {
     enabled: serverCapabilities.worker,

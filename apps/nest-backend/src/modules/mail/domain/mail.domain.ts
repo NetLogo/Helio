@@ -1,11 +1,5 @@
 import env from '#src/config/env.ts';
-import {
-  createRenderer,
-  type EmailModel,
-  type EmailRenderer,
-  type NotificationSummaryItem,
-} from '@repo/emails';
-import type Mail from 'nodemailer/lib/mailer/index.js';
+import { createRenderer, type EmailRenderer } from '@repo/emails';
 
 let _renderer: EmailRenderer | null = null;
 function getRenderer(): EmailRenderer {
@@ -27,16 +21,6 @@ export type MailContent = {
   text: string;
 };
 
-type CommentEmailOptions = {
-  userEmail: string;
-  userName: string;
-  actorName: string;
-  model: EmailModel;
-  commentPreview: string;
-  commentUrl: string;
-  unsubscribeUrl: string;
-};
-
 export default function mailDomain() {
   const sender = `${env.product.name} <${env.smtp.senderAddress}>`;
   const renderer = getRenderer();
@@ -49,16 +33,6 @@ export default function mailDomain() {
     };
 
   return {
-    withOneClickUnsubscribe(content: Mail.Options, unsubscribeUrl: string): Mail.Options {
-      return {
-        ...content,
-        headers: {
-          'List-Unsubscribe': `<${unsubscribeUrl}>`,
-          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-        },
-      };
-    },
-
     async createVerificationEmail(userEmail: string, userName: string, verificationLink: string) {
       return wrap(userEmail)(renderer.renderVerifyEmail({ userName, verificationLink }));
     },
@@ -75,69 +49,6 @@ export default function mailDomain() {
     ) {
       return wrap(userEmail)(
         renderer.renderAccountEmailChangeRequestEmail({ userName, newEmail, approveLink }),
-      );
-    },
-
-    async createNotificationSummaryEmail(
-      userEmail: string,
-      userName: string,
-      notifications: Array<NotificationSummaryItem>,
-      moreCount: number,
-      feedUrl: string,
-      unsubscribeUrl: string,
-      preferencesUrl: string,
-    ) {
-      return wrap(userEmail)(
-        renderer.renderNotificationSummaryEmail({
-          userName,
-          notifications,
-          moreCount,
-          feedUrl,
-          unsubscribeUrl,
-          preferencesUrl,
-        }),
-      );
-    },
-
-    async createCommentedOnModelEmail({
-      userEmail,
-      userName,
-      actorName,
-      model,
-      commentPreview,
-      commentUrl,
-      unsubscribeUrl,
-    }: CommentEmailOptions) {
-      return wrap(userEmail)(
-        renderer.renderCommentedOnModelEmail({
-          userName,
-          commenterName: actorName,
-          model,
-          commentPreview,
-          commentUrl,
-          unsubscribeUrl,
-        }),
-      );
-    },
-
-    async createRepliedToCommentEmail({
-      userEmail,
-      userName,
-      actorName,
-      model,
-      commentPreview,
-      commentUrl,
-      unsubscribeUrl,
-    }: CommentEmailOptions) {
-      return wrap(userEmail)(
-        renderer.renderRepliedToCommentEmail({
-          userName,
-          replierName: actorName,
-          model,
-          replyPreview: commentPreview,
-          commentUrl,
-          unsubscribeUrl,
-        }),
       );
     },
   };
