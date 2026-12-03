@@ -1,0 +1,25 @@
+import type { FastifyInstance } from 'fastify';
+import env from '#src/config/env.ts';
+import { startEmailSender } from '#src/workers/email-sender.ts';
+import { startSubmissionProcessor } from '#src/workers/submission-processor.ts';
+
+export async function startWorkers(fastify: FastifyInstance): Promise<void> {
+  if (!env.workers.enabled) {
+    fastify.log.info({
+      name: 'workers',
+      message: 'Workers are disabled by configuration, skipping initialization.',
+    });
+    return;
+  }
+
+  const { mailService, boss } = fastify.diContainer.cradle;
+
+  await Promise.all([
+    startSubmissionProcessor({ boss, logger: fastify.log }),
+    startEmailSender({
+      boss,
+      mailService,
+      logger: fastify.log,
+    }),
+  ]);
+}

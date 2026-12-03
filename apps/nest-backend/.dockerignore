@@ -1,0 +1,61 @@
+# Dependencies
+node_modules
+
+# Version control
+.git
+.gitignore
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Documentation
+*.md
+doc/
+
+# Tests
+tests/
+coverage/
+reports/
+screenshots/
+
+# IDE / Editor
+.vscode/
+.idea/
+.cursor/
+.DS_Store
+
+# Dev tooling
+.dependency-cruiser.cjs
+.specstory
+.history
+
+# Docker
+docker-compose.yml
+docker-compose.override.yml
+docker-build.sh
+Dockerfile
+
+# DB migrations (run separately)
+db/
+
+# Misc
+*.log
+.cache
+traces
+.nvmrc
+client.schema.d.ts
+
+# Exclude other apps (only need this backend)
+apps/*
+!apps/nest-backend/
+
+packages/*
+!packages/modeling-commons-shared/
+!packages/emails/
+!packages/eslint-config/
+!packages/typescript-config/
+
+# Node modules (handled by Dockerfile)
+node_modules/

@@ -1,0 +1,107 @@
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../generated/prisma"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SystemRole {
+  admin
+  moderator
+  user
+}
+
+model User {
+  id            String    @id @default(nanoid())
+  name          String?
+  email         String?   @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @db.Timestamptz(3) @default(now())
+  updatedAt     DateTime  @db.Timestamptz(3) @updatedAt
+
+  systemRole    SystemRole @default(user)
+  deletedAt     DateTime?
+
+  accounts      Account[]
+  sessions      Session[]
+  verifications Verification[]
+  events        Event[]
+
+  // Better Auth Admin plugin
+  role String?
+  banned Boolean?
+  banReason String?
+  banExpires DateTime? @db.Timestamptz(3)
+}
+
+model Account {
+  id                     String   @id @default(nanoid())
+  userId                 String
+  accountId              String
+  providerId             String
+  accessToken            String?
+  refreshToken           String?
+  accessTokenExpiresAt   DateTime? @db.Timestamptz(3)
+  refreshTokenExpiresAt  DateTime? @db.Timestamptz(3)
+  scope                  String?
+  idToken                String?
+  password               String?
+  createdAt              DateTime  @db.Timestamptz(3) @default(now())
+  updatedAt              DateTime  @db.Timestamptz(3) @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Session {
+  id        String   @id @default(nanoid())
+  userId    String
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @db.Timestamptz(3) @default(now())
+  updatedAt DateTime @db.Timestamptz(3) @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Better Auth Admin plugin fields
+  impersonatedBy String?
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String    @id @default(nanoid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime? @db.Timestamptz(3) @default(now())
+  updatedAt  DateTime? @db.Timestamptz(3) @updatedAt
+
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String?
+
+  @@index([userId])
+}
+
+model Event {
+  id           String   @id @default(nanoid())
+  type         String
+  actorId      String
+  resourceType String
+  resourceId   String
+  payload      Json
+  createdAt    DateTime @default(now())
+
+  actor User @relation(fields: [actorId], references: [id])
+
+  @@index([actorId])
+  @@index([resourceType, resourceId])
+  @@index([type])
+}

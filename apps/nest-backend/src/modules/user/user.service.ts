@@ -1,0 +1,12 @@
+import { UserNotFoundError } from '#src/modules/user/domain/user.errors.ts';
+import type { UserEntity } from '#src/modules/user/domain/user.types.ts';
+
+export default function makeUserService({ userRepository }: Dependencies) {
+  return {
+    async findById(userId: string): Promise<UserEntity> {
+      const user = await userRepository.findOneById(userId);
+      if (!user || user.deletedAt) throw new UserNotFoundError(userId);
+      return user;
+    },
+  };
+}

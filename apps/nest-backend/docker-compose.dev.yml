@@ -1,0 +1,61 @@
+# Development services only
+# Usage: docker-compose -f docker-compose.dev.yml up
+# Run the app locally: yarn dev
+
+networks:
+  app_network:
+    driver: bridge
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16-bookworm
+    ports:
+      - 5432:5432
+    env_file:
+      - path: ./.env
+        required: true
+    environment:
+      - PGDATA=/var/lib/postgresql/16/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - ${XDG_DATA_HOME:-$HOME/.local/share}/com.netlogo.nest/postgresql:/var/lib/postgresql
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.27
+    command: "mini -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -s3.defaultFileMode=0644 -ip.bind=0.0.0.0"
+    ports:
+      - 9333:9333   # master
+      - 8080:8080   # volume
+      - 8888:8888   # filer
+      - 8333:8333   # S3
+    volumes:
+      - ${XDG_DATA_HOME:-$HOME/.local/share}/com.netlogo.nest/seaweedfs/data:/data
+      - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8888/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - app_network
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - 1025:1025 # SMTP
+      - 8025:8025 # Web UI
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8025/api/v1/info"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - ${XDG_DATA_HOME:-$HOME/.local/share}/com.netlogo.nest/mailpit:/data
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    networks:
+      - app_network

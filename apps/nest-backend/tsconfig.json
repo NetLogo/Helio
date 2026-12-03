@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/typescript-config/fastify",
+  "compilerOptions": {
+    "paths": {
+      "#src/*": ["./src/*"],
+      "#modules/*": ["./src/modules/*"],
+      "#prisma/*": ["./generated/prisma/*"]
+    }
+  },
+  "include": ["src", "prisma"],
+  "exclude": ["**/*.k6.ts", "src/shared/db/date-range-query.args.ts"]
+}
