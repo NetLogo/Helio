@@ -1,0 +1,73 @@
+name: Test Nest
+
+on:
+  push:
+    branches: [main, staging/nest]
+    paths:
+      - 'apps/nest-backend/**'
+      - 'apps/nest-frontend/**'
+      - 'packages/**'
+      - 'yarn.lock'
+      - '.github/workflows/build-and-push-nest.yml'
+      - '.github/workflows/test-nest.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: nest-testing
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: netlogo1
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+          cache: yarn
+
+      - uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: ${{ runner.os }}-turbo-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-${{ hashFiles('yarn.lock') }}-
+            ${{ runner.os }}-turbo-
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            apps/*/node_modules
+            packages/*/node_modules
+          key: node-modules-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: |
+            node-modules-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: yarn run init
+        env:
+          HELIO_SKIP_CHECKS: '1'
+          NUXT_TELEMETRY_DISABLED: '1'
+
+      - name: Check types
+        run: yarn run check-types
+        working-directory: apps/nest-backend
+
+      - name: Run backend unit tests
+        run: yarn run test:unit
+        working-directory: apps/nest-backend
+
+  deploy-staging:
+    needs: test
+    if: github.ref == 'refs/heads/staging/nest'
+    uses: ./.github/workflows/build-and-push-nest.yml
+    with:
+      environment: nest-staging
