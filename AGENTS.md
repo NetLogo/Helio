@@ -12,6 +12,3 @@ Node Version: 24.x (LTS)
 
 ## Dev Servers
 - Do not start dev servers
-
-## Updating files
-- If you make a critical decision, add it to .Codex/DECISIONS.md
