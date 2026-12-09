@@ -1,4 +1,5 @@
 import { env } from '#src/config/index.ts';
+import { initStorage } from '#src/lib/storage.ts';
 import { checkServicesHealth } from '#src/server/healthcheck.ts';
 import server from '#src/server/index.ts';
 import { prisma } from '#src/shared/db/prisma.client.ts';
@@ -69,6 +70,7 @@ async function init(): Promise<void> {
   });
 
   try {
+    await initStorage();
     await checkServicesHealth(fastify.log);
     await server(fastify);
     await fastify.listen({ port: env.server.port, host: env.server.host });

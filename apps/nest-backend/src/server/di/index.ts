@@ -1,4 +1,3 @@
-import { initStorage } from '#src/lib/storage.ts';
 import { makeDependencies } from '#src/modules/index.ts';
 import { formatName } from '#src/server/di/util.ts';
 import { diContainer, fastifyAwilixPlugin } from '@fastify/awilix';
@@ -31,7 +30,6 @@ export async function loadDependencies(
 }
 
 export async function di(fastify: FastifyInstance): Promise<void> {
-  await initStorage();
   await loadDependencies(diContainer, { logger: fastify.log });
 
   // Create a dependency injection container
