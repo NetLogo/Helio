@@ -15,10 +15,15 @@ vi.mock('#src/config/env.ts', () => ({
 }));
 
 const startSubmissionProcessor = vi.fn();
+const startSubmissionDeadLetter = vi.fn();
 const startEmailSender = vi.fn();
 
 vi.mock('#src/workers/submission-processor.ts', () => ({
   startSubmissionProcessor: (...args: unknown[]) => startSubmissionProcessor(...args),
+}));
+
+vi.mock('#src/workers/submission-dead-letter.ts', () => ({
+  startSubmissionDeadLetter: (...args: unknown[]) => startSubmissionDeadLetter(...args),
 }));
 
 vi.mock('#src/workers/email-sender.ts', () => ({
@@ -33,12 +38,14 @@ function makeFastify(): {
   cradle: {
     mailService: unknown;
     boss: unknown;
+    submissionProcessingService: unknown;
   };
 } {
   const hooks = new Map<string, () => Promise<void>>();
   const cradle = {
     mailService: { tag: 'ms' },
     boss: { tag: 'boss' },
+    submissionProcessingService: { tag: 'sps' },
   };
   const fastify = {
     log: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
@@ -61,6 +68,7 @@ describe('startWorkers', () => {
     await startWorkers(fastify);
 
     expect(startSubmissionProcessor).not.toHaveBeenCalled();
+    expect(startSubmissionDeadLetter).not.toHaveBeenCalled();
     expect(startEmailSender).not.toHaveBeenCalled();
   });
 
@@ -70,6 +78,12 @@ describe('startWorkers', () => {
 
     expect(startSubmissionProcessor).toHaveBeenCalledWith({
       boss: cradle.boss,
+      submissionProcessingService: cradle.submissionProcessingService,
+      logger: fastify.log,
+    });
+    expect(startSubmissionDeadLetter).toHaveBeenCalledWith({
+      boss: cradle.boss,
+      submissionProcessingService: cradle.submissionProcessingService,
       logger: fastify.log,
     });
     expect(startEmailSender).toHaveBeenCalledWith({
