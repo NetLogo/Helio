@@ -89,7 +89,7 @@ export default async function createServer(fastify: FastifyInstance): Promise<Fa
 
   const { boss } = fastify.diContainer.cradle;
   await boss.start();
-  await registerQueues(boss);
+  await registerQueues(boss, fastify.log);
   fastify.addHook('onClose', async () => {
     await boss.stop({ graceful: true });
   });
