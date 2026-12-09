@@ -1,6 +1,6 @@
 // The same key in the private and the public bucket, so a public object can always be re-copied from the private one
 // and two writers can never target one key with different bytes.
-const OBJECT_KEY_PREFIX = 'objects/sha256/';
+export const OBJECT_KEY_PREFIX = 'objects/sha256/';
 const SHA256_HEX_PATTERN = /^[0-9a-f]{64}$/;
 
 export function generateObjectKey(sha256Hex: string): string {

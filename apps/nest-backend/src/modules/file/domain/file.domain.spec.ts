@@ -4,7 +4,6 @@ import {
   FileTooLargeError,
   FileTypeNotAllowedError,
 } from '#src/modules/file/domain/file.errors.ts';
-import { PUBLIC_PREFIX } from '#src/modules/file/domain/file.types.ts';
 import rules from '#src/config/rules.ts';
 
 const MAX_FILE_SIZE = rules.limits.fileUpload.maxSizeBytes;
@@ -13,41 +12,27 @@ const domain = fileDomain();
 
 describe('fileDomain', () => {
   describe('createFile', () => {
-    it('defaults to private access and no public prefix', () => {
+    it('builds the entity from the buffer with a sanitized filename', () => {
       const file = domain.createFile({
         buffer: Buffer.from('test') as Buffer<ArrayBuffer>,
         filename: 'bundle.zip',
         contentType: 'application/zip',
       });
 
-      expect(file.access).toBe('private');
-      expect(file.key.startsWith(`${PUBLIC_PREFIX}/`)).toBe(false);
       expect(file.metadata.filename).toBe('bundle.zip');
       expect(file.sizeBytes).toBe(BigInt(4));
+      expect(file.contentType).toBe('application/zip');
     });
 
-    it('places public-read files under the shared public prefix', () => {
-      const file = domain.createFile({
-        buffer: Buffer.from('zip') as Buffer<ArrayBuffer>,
-        filename: 'logo.zip',
-        contentType: 'application/zip',
-        access: 'public-read',
-      });
-
-      expect(file.access).toBe('public-read');
-      expect(file.key.startsWith(`${PUBLIC_PREFIX}/`)).toBe(true);
-    });
-
-    it('appends pathPrefix after the public prefix', () => {
+    it('places the key under pathPrefix', () => {
       const file = domain.createFile({
         buffer: Buffer.from('zip') as Buffer<ArrayBuffer>,
         filename: 'a.zip',
         contentType: 'application/zip',
-        access: 'public-read',
         pathPrefix: 'bundles',
       });
 
-      expect(file.key.startsWith(`${PUBLIC_PREFIX}/bundles/`)).toBe(true);
+      expect(file.key.startsWith('bundles/')).toBe(true);
     });
 
     it('throws FileTooLargeError for oversized file', () => {

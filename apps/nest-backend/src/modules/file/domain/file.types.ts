@@ -3,10 +3,6 @@ import Type, { type Static } from 'typebox';
 import { idSchema } from '#src/shared/utils/id.ts';
 import { FileNotFoundError } from './file.errors.ts';
 
-export const PUBLIC_PREFIX = 'files/public';
-
-export type FileAccess = 'public-read' | 'private';
-
 export const fileMetadata = Type.Object({
   filename: Type.String(),
   userId: Type.Optional(idSchema()),
@@ -58,9 +54,4 @@ export type FileEntity = {
   sizeBytes: bigint;
   blob: Buffer;
   metadata: FileMetadata;
-  access: FileAccess;
 };
-
-export function isPublicKey(key: string): boolean {
-  return key.startsWith(`${PUBLIC_PREFIX}/`);
-}

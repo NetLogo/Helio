@@ -1,8 +1,4 @@
-import {
-  PUBLIC_PREFIX,
-  type FileAccess,
-  type FileEntity,
-} from '#src/modules/file/domain/file.types.ts';
+import type { FileEntity } from '#src/modules/file/domain/file.types.ts';
 import {
   FileTooLargeError,
   FileTypeNotAllowedError,
@@ -16,7 +12,6 @@ export default function fileDomain() {
       buffer: Buffer;
       filename: string;
       contentType: string;
-      access?: FileAccess;
       pathPrefix?: string;
       userId?: string;
     }): FileEntity {
@@ -34,19 +29,8 @@ export default function fileDomain() {
         throw new FileTooLargeError(props.buffer.length, maxSize);
       }
 
-      const access: FileAccess = props.access ?? 'private';
-      const basePrefix = props.pathPrefix ?? '';
-      // Public files live under a shared prefix so a CDN can cache the
-      // entire subtree with one rule.
-      const pathPrefix =
-        access === 'public-read'
-          ? basePrefix
-            ? `${PUBLIC_PREFIX}/${basePrefix.replace(/^\/+|\/+$/g, '')}`
-            : PUBLIC_PREFIX
-          : basePrefix;
-
       return {
-        key: createStorageKey(props.filename, pathPrefix),
+        key: createStorageKey(props.filename, props.pathPrefix ?? ''),
         contentType: props.contentType,
         sizeBytes: BigInt(props.buffer.length),
         blob: props.buffer,
@@ -55,7 +39,6 @@ export default function fileDomain() {
           userId: props.userId,
           createdAt: new Date().toISOString(),
         },
-        access,
       };
     },
   };
