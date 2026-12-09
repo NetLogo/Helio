@@ -69,3 +69,15 @@ jobs:
         run: yarn run test:warn
         working-directory: apps/nest-backend
         continue-on-error: true
+
+      - name: Check frontend types
+        run: yarn run check-types
+        working-directory: apps/nest-frontend
+        env:
+          NUXT_TELEMETRY_DISABLED: '1'
+
+      - name: Run frontend tests
+        run: yarn run test:in-process
+        working-directory: apps/nest-frontend
+        env:
+          NUXT_TELEMETRY_DISABLED: '1'
