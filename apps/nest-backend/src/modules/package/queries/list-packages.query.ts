@@ -15,7 +15,6 @@ function escapeLikePattern(keyword: string): string {
   return `%${keyword.replace(/[\\%_]/g, '\\$&')}%`;
 }
 
-// Contains, case insensitive, on the name and the latest display name only.
 function buildKeywordWhere(keyword: string | undefined): Prisma.Sql {
   const trimmed = keyword?.trim();
   if (!trimmed) return Prisma.empty;
@@ -28,7 +27,6 @@ export default function makeListPackagesQuery({ db }: Dependencies) {
     async execute(query: ListPackagesFilters): Promise<Paginated<PackageListItem>> {
       const params = paginatedQueryBase(query);
 
-      // The lateral joins are inner, so a package with no published version never lists.
       // id breaks publishedAt ties so "latest" and the page order are the same on every read.
       const rows = await db.$queryRaw<Array<PackageListRow>>`
         SELECT

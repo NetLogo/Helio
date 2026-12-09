@@ -10,7 +10,6 @@ export type SubmissionRecord = Submission & { author: Pick<User, 'id' | 'name' |
 
 const include = { author: { select: { id: true, name: true, banned: true } } } as const;
 
-// require-role guards the decide routes; this guards reads
 function buildScopeWhere(viewer: Viewer): Prisma.SubmissionWhereInput {
   if (viewer.systemRole === 'admin' || viewer.systemRole === 'moderator') return {};
   return { authorId: viewer.id };
@@ -45,12 +44,10 @@ export default function makeSubmissionRepository() {
       return move(ctx, submissionId, to, data, {});
     },
 
-    // Unscoped: for the moderator decisions, which require-role already guards
     async findByIdOrThrow(ctx: TransactionContext, submissionId: string): Promise<SubmissionRecord> {
       return resolveTransaction(ctx).submission.findUniqueOrThrow({ where: { id: submissionId }, include });
     },
 
-    // Out of scope reads as null, so a user cannot tell another author's submission from a missing one
     async findById(ctx: TransactionContext, viewer: Viewer, submissionId: string): Promise<SubmissionRecord | null> {
       return resolveTransaction(ctx).submission.findFirst({
         where: { AND: [buildScopeWhere(viewer), { id: submissionId }] },
@@ -58,7 +55,6 @@ export default function makeSubmissionRepository() {
       });
     },
 
-    // The ban hook in lib/auth.ts; sources from the state table, so only open submissions move
     async cancelOpenByAuthor(ctx: TransactionContext, authorId: string): Promise<void> {
       await resolveTransaction(ctx).submission.updateMany({
         where: { authorId, status: { in: [...submissionTransitions.canceled] } },
@@ -66,7 +62,6 @@ export default function makeSubmissionRepository() {
       });
     },
 
-    // The author guard is in the WHERE, so the route cannot forget it
     async cancel(ctx: TransactionContext, submissionId: string, authorId: string): Promise<SubmissionRecord> {
       return move(ctx, submissionId, 'canceled', {}, { authorId });
     },
@@ -75,7 +70,6 @@ export default function makeSubmissionRepository() {
       return resolveTransaction(ctx).submission.create({ data, include });
     },
 
-    // The open limits of submission-policy.ts
     async countOpen(ctx: TransactionContext, by: { authorId: string } | { name: string }): Promise<number> {
       return resolveTransaction(ctx).submission.count({
         where: { ...by, status: { in: ['pending', 'processing', 'in_review'] } },
@@ -98,7 +92,6 @@ export default function makeSubmissionRepository() {
       return paginate(rows, params, count);
     },
 
-    // For the file reconciler: every bundle and lockfile hash any submission holds, whatever its status
     async listReferencedHashes(ctx: TransactionContext): Promise<Set<string>> {
       const rows = await resolveTransaction(ctx).submission.findMany({ select: { bundleHash: true, lockfileHash: true } });
       return new Set(rows.flatMap((row) => (row.lockfileHash ? [row.bundleHash, row.lockfileHash] : [row.bundleHash])));

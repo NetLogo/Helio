@@ -1,10 +1,8 @@
-// The name ends up in URLs, so it stays lowercase, digits and hyphens.
 export const PACKAGE_NAME_PATTERN = '^[a-z0-9]+(-[a-z0-9]+)*$';
 
 // NetLogo's LibraryManager parses versions with (\d+)\.(\d+)(?:\.(\d+))?(.*)? and throws on anything else.
 export const PACKAGE_VERSION_PATTERN = '^\\d+\\.\\d+(\\.\\d+)?[0-9A-Za-z.+-]*$';
 
-// What the browser saves: set as Content-Disposition, never part of the object key.
 export function generateBundleDownloadName(name: string, version: string): string {
   return `${name}-${version}.zip`;
 }

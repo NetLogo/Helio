@@ -23,7 +23,6 @@ export class PackageVersionNotPublishedError extends ConflictException {
   }
 }
 
-// A version row is never reusable: unpublish keeps it.
 export class PackageVersionTakenError extends ConflictException {
   constructor(name: string, version: string) {
     super(`Package ${name} already has version ${version}`, undefined, { name, version });

@@ -32,7 +32,6 @@ type ProcessingOutcome =
 
 export function makeProcessingClient({ serviceUrl }: { serviceUrl: string }) {
   return {
-    // submissionId doubles as the idempotency key so a retry gets the earlier result.
     async process(
       input: { submissionId: string; bundleKey: string },
       signal: AbortSignal,

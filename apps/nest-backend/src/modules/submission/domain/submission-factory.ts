@@ -5,7 +5,6 @@ import type { NewSubmissionInput } from '#src/modules/submission/domain/submissi
 import { UnexpectedBehaviorException } from '#src/shared/exceptions/index.ts';
 import { newId } from '#src/shared/utils/id.ts';
 
-// status is left to the schema default, pending
 export function newSubmission(
   authorId: string,
   input: NewSubmissionInput,

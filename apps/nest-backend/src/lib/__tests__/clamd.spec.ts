@@ -2,7 +2,6 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { createServer, type AddressInfo, type Server } from 'node:net';
 import { makeClamdScanner } from '#src/lib/clamd.ts';
 
-// Reply bytes as clamd 1.x sends them to n-prefixed commands: one line ending in a newline, no NUL.
 const replies = {
   clean: Buffer.from('stream: OK\n'),
   infected: Buffer.from('stream: Eicar-Test-Signature FOUND\n'),

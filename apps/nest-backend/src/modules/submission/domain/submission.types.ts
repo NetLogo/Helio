@@ -2,7 +2,6 @@ import type { Prisma, SubmissionStatus, SystemRole } from '#prisma/index';
 
 export type Viewer = { id: string; systemRole: SystemRole };
 
-// The repository ANDs these with the viewer's scope, so a filter can narrow what a viewer sees but never widen it.
 export type SubmissionFilters = { status?: SubmissionStatus; authorId?: string };
 
 export type BundleUpload = { filename: string; buffer: Buffer; contentType: string };
@@ -35,7 +34,6 @@ export type SubmissionEntity = {
   lockfileHash: string | null;
   processingResult: unknown;
   scanResult: unknown;
-  // decidedById null means the note is automated
   note: string | null;
   decidedById: string | null;
   decidedAt: Date | null;
@@ -45,7 +43,6 @@ export type SubmissionEntity = {
 
 export type SubmissionDetail = SubmissionEntity & {
   bundleUrl: string;
-  // null until processing stores a lockfile
   lockfileUrl: string | null;
 };
 

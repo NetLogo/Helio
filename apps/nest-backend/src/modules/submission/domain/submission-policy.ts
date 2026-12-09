@@ -26,7 +26,6 @@ export function checkVersionFree(
   return err(new PackageVersionTakenError(submission.name, submission.version));
 }
 
-// Open means pending, processing or in_review.
 export function checkOpenLimits(
   history: PublishingHistory,
   submission: { name: string; authorId: string },
@@ -42,7 +41,6 @@ export function checkOpenLimits(
   return ok(undefined);
 }
 
-// banned is null for most users, so only true fails.
 export function checkAuthorNotBanned(author: { id: string; banned: boolean | null }): Result<void, AuthorBannedError> {
   if (author.banned !== true) return ok(undefined);
   return err(new AuthorBannedError(author.id));

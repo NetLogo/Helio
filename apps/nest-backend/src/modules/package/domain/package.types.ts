@@ -5,7 +5,6 @@ export type PackageListItem = {
   displayName: string;
   shortDescription: string;
   author: PackageAuthor;
-  // published versions, newest first
   versions: Array<string>;
   publishedAt: Date;
 };
@@ -28,7 +27,6 @@ export type PackageDetail = {
   name: string;
   author: PackageAuthor;
   latest: PackageVersionDetail;
-  // published versions, newest first
   versions: Array<{ version: string; publishedAt: Date }>;
 };
 
@@ -52,7 +50,6 @@ export type PublishingHistory = {
   nameOwnerId: string | null;
   nameHasPublished: boolean;
   authorHasPublished: boolean;
-  // Any PackageVersion row, whatever its status: unpublish keeps the row, so the version is never reusable.
   versionTaken: boolean;
 };
 

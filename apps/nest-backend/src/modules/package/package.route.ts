@@ -31,7 +31,6 @@ export default async function packageRoutes(fastify: FastifyInstance) {
       },
     },
     async (request) => {
-      // request.query carries no explicit undefined: paginatedQueryBase spreads it over its defaults.
       const result = await packageService.list(request.query);
       return { ...result, data: result.data.map((item) => packageMapper.toListItemResponse(item)) };
     },

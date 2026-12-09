@@ -12,13 +12,11 @@ export type VersionObjects = Pick<PackageVersion, 'id' | 'status' | 'bundleHash'
 export type PublishedPackage = {
   name: string;
   author: PackageAuthor;
-  // newest first
   versions: Array<PackageVersion>;
 };
 
 export default function makePackageRepository() {
   return {
-    // An object, not positional: name and authorId are both strings.
     async findPublishingHistory(
       ctx: TransactionContext,
       query: { name: string; authorId: string; version?: string },
@@ -64,7 +62,6 @@ export default function makePackageRepository() {
       return count === 0 ? null : id;
     },
 
-    // null for a version unpublished by a moderator: it must never come back by itself
     async findVersionToPublish(ctx: TransactionContext, versionId: string): Promise<VersionToPublish | null> {
       const row = await resolveTransaction(ctx).packageVersion.findUniqueOrThrow({
         where: { id: versionId },
@@ -80,7 +77,6 @@ export default function makePackageRepository() {
       });
     },
 
-    // null when the version was not published (pending, already unpublished)
     async unpublish(
       ctx: TransactionContext,
       versionId: string,
@@ -104,14 +100,12 @@ export default function makePackageRepository() {
       return count > 0;
     },
 
-    // For the file reconciler: every version with the columns its rules read
     async listReferencedHashes(ctx: TransactionContext): Promise<Array<VersionObjects>> {
       return resolveTransaction(ctx).packageVersion.findMany({
         select: { id: true, status: true, bundleHash: true, lockfileHash: true, createdAt: true },
       });
     },
 
-    // Any status: unpublish resolves the id first and reports a version that is not published on its own
     async findVersionId(ctx: TransactionContext, name: string, version: string): Promise<string | null> {
       const row = await resolveTransaction(ctx).packageVersion.findFirst({
         where: { version, package: { name } },
@@ -120,7 +114,6 @@ export default function makePackageRepository() {
       return row?.id ?? null;
     },
 
-    // null when the name has no published version, so a package with only pending or unpublished versions is not found
     async findPublishedPackage(ctx: TransactionContext, name: string): Promise<PublishedPackage | null> {
       const pkg = await resolveTransaction(ctx).package.findUnique({
         where: { name },

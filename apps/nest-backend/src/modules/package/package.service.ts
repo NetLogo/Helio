@@ -26,7 +26,6 @@ import type { Paginated } from '#src/shared/db/repository.port.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 import { UnexpectedBehaviorException } from '#src/shared/exceptions/index.ts';
 
-// markPublished sets status and publishedAt in one update, so a published row without one is corrupt data.
 function readPublishedAt(row: PackageVersion): Date {
   if (row.publishedAt === null) {
     throw new UnexpectedBehaviorException(`Published version ${row.id} has no publishedAt`);
@@ -82,7 +81,6 @@ export default function makePackageService({
       return toVersionDetail(name, row);
     },
 
-    // Same facts as create's policy; approve's unique (packageId, version) is the guard.
     async checkAvailability(viewerId: string, name: string, version?: string): Promise<Availability> {
       const history = await transactionManager.run(async (ctx) =>
         packageRepository.findPublishingHistory(ctx, { name, authorId: viewerId, version }),
@@ -100,7 +98,6 @@ export default function makePackageService({
       return packageRepository.findPublishingHistory(ctx, query);
     },
 
-    // Runs inside approve's transaction: the pending row and its publish-version job commit or roll back together.
     async publish(ctx: TransactionContext, { name, authorId, ...version }: PublishInput): Promise<void> {
       const pkg = await packageRepository.ensurePackage(ctx, name, authorId);
       const versionId = await packageRepository.insertVersion(ctx, pkg.id, version);

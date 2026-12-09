@@ -1,7 +1,6 @@
 import type { Prisma, SubmissionStatus } from '#prisma/index';
 import type { TransitionData } from '#src/modules/submission/domain/submission.types.ts';
 
-// How each processing result ends, as data, so the service applies an Outcome in one place.
 export type Outcome = { to: SubmissionStatus; data: TransitionData };
 
 export function rejectedByScanner(verdict: { infected: true; signature: string }): Outcome {

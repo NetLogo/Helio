@@ -12,7 +12,6 @@ import {
 
 const namePattern = new RegExp(PACKAGE_NAME_PATTERN);
 const versionPattern = new RegExp(PACKAGE_VERSION_PATTERN);
-// Anchored copy of the regex NetLogo's LibraryManager uses; a version it does not match makes NetLogo throw.
 const libraryManagerPattern = /^(\d+)\.(\d+)(?:\.(\d+))?(.*)?$/;
 
 describe('PACKAGE_NAME_PATTERN', () => {

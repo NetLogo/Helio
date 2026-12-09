@@ -4,7 +4,6 @@ import type { SubmissionStatus } from '#prisma/index';
 // table, so a change that is not listed cannot happen anywhere in the app.
 export const submissionTransitions: Record<SubmissionStatus, ReadonlyArray<SubmissionStatus>> = {
   pending: [],
-  // A retry re-enters from processing: the first run was aborted at expiry.
   processing: ['pending', 'processing'],
   in_review: ['processing'],
   failed: ['processing'],
@@ -16,7 +15,6 @@ export const submissionTransitions: Record<SubmissionStatus, ReadonlyArray<Submi
   canceled: ['pending', 'processing', 'in_review'],
 };
 
-// The repository uses the table directly in SQL, so this and the WHERE can never disagree.
 export function canTransition(from: SubmissionStatus, to: SubmissionStatus): boolean {
   return submissionTransitions[to].includes(from);
 }

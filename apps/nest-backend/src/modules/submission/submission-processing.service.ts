@@ -7,8 +7,6 @@ import {
   rejectedByValidator,
 } from '#src/modules/submission/domain/submission-outcomes.ts';
 
-// Every write is one transition applied from a domain Outcome, and the job's AbortSignal reaches fetch and clamd.
-// A conflict propagates; the workers end the job on it.
 export default function makeSubmissionProcessingService({
   transactionManager,
   fileService,
@@ -44,7 +42,6 @@ export default function makeSubmissionProcessingService({
       return apply(submissionId, readyForReview(hash, result.result));
     },
 
-    // Dead letter: pending or processing to error, email the submitter.
     async markErrored(submissionId: string): Promise<void> {
       return apply(submissionId, processingGaveUp());
     },

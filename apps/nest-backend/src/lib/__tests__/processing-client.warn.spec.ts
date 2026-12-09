@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { makeProcessingClient } from '#src/lib/processing-client.ts';
 
-// Issac's processing service contract. A failure means the request or response shape changed on one side.
 const input = { submissionId: 'submission-1', bundleKey: 'objects/ab/abc' };
 const fetchMock = vi.fn<typeof fetch>();
 

@@ -7,7 +7,6 @@ import { v5 as uuidv5 } from 'uuid';
 // Any fixed UUID. Changing it changes every id, so jobs queued before the change stop deduplicating.
 const MAIL_ID_NAMESPACE = '6f1c2c0e-3b6a-4e1d-9a4e-0d4b2b7c1a11';
 
-// Deterministic, so a second enqueue for the same submission, status and recipient inserts nothing in pg-boss
 function generateMailJobId(submissionId: string, status: SubmissionStatus, recipient: string): string {
   return uuidv5(`${submissionId}:${status}:${recipient}`, MAIL_ID_NAMESPACE);
 }

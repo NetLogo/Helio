@@ -8,7 +8,6 @@ function sentForm(): URLSearchParams {
   return new URLSearchParams(String(fetchMock.mock.calls[0]?.[1]?.body));
 }
 
-// Mirrors Cloudflare's siteverify: a known token passes once, then answers timeout-or-duplicate.
 function fakeSiteverify(validTokens: Array<string>) {
   const unused = new Set(validTokens);
   fetchMock.mockImplementation(async (_url, init) => {

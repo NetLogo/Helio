@@ -81,7 +81,6 @@ export default function makeSubmissionService({
       return { ...page, data: page.data.map((record) => submissionMapper.toEntity(record)) };
     },
 
-    // Presigned on the private bucket: a submission's objects are public only once a version of it is published.
     async findById(viewer: Viewer, id: string): Promise<SubmissionDetail> {
       const record = await transactionManager.run(async (ctx) => submissionRepository.findById(ctx, viewer, id));
       if (!record) throw new SubmissionNotFoundError(id);
@@ -96,8 +95,6 @@ export default function makeSubmissionService({
       return { ...submissionMapper.toEntity(record), bundleUrl, lockfileUrl };
     },
 
-    // The ban policy reads the record first; after it each step takes the previous step's result, so the order is the data
-    // flow. All share one transaction: a second moderator, a taken version or a rival name owner rolls back everything.
     async approve(id: string, moderatorId: string, note?: string): Promise<SubmissionEntity> {
       const record = await transactionManager.run(async (ctx) => {
         const current = await submissionRepository.findByIdOrThrow(ctx, id);
@@ -130,8 +127,6 @@ export default function makeSubmissionService({
       return submissionMapper.toEntity(record);
     },
 
-    // Author only, enforced in the repository's WHERE; from pending, processing or in_review. A worker mid flight finds
-    // its next transition conflicting and stops. Also how a newcomer frees their one open submission: cancel, then create.
     async cancel(id: string, actorId: string): Promise<SubmissionEntity> {
       const record = await transactionManager.run(async (ctx) => {
         checkCanMove(await submissionRepository.findByIdOrThrow(ctx, id), 'canceled');
