@@ -40,10 +40,27 @@ const workersConfig = {
       localConcurrency: 2,
     },
   },
+  publishVersion: {
+    queueName: 'publish-version',
+    options: {
+      retryLimit: 5,
+      retryDelay: 30,
+      retryBackoff: true,
+      retryDelayMax: 10 * 60,
+      expireInSeconds: 5 * 60,
+    },
+    work: {
+      localConcurrency: 2,
+    },
+  },
 } as const;
 
 export const subscriberQueues: ReadonlyArray<SubscriberQueueConfig> = [];
 
-export const workerQueues = [workersConfig.sendEmail, workersConfig.processSubmission];
+export const workerQueues = [
+  workersConfig.sendEmail,
+  workersConfig.processSubmission,
+  workersConfig.publishVersion,
+];
 
 export default workersConfig;

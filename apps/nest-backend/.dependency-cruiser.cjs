@@ -81,6 +81,14 @@ module.exports = {
       },
     },
 
+    {
+      name: 'package-no-submission',
+      comment: 'package never imports submission; submission builds PublishInput and calls package',
+      severity: 'error',
+      from: { path: '^src/modules/package/' },
+      to: { path: '^src/modules/submission/' },
+    },
+
     /* rules from the 'recommended' preset: */
     {
       name: 'no-circular',

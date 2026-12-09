@@ -1,0 +1,135 @@
+import type { PackageVersion } from '#prisma/index';
+import workersConfig from '#src/config/workers.ts';
+import { generateObjectKey } from '#src/modules/file/domain/object-key.ts';
+import {
+  describeNameOwnership,
+  generateBundleDownloadName,
+  LOCKFILE_DOWNLOAD_NAME,
+  splitContributors,
+} from '#src/modules/package/domain/package.domain.ts';
+import {
+  PackageNotFoundError,
+  PackageVersionNotPublishedError,
+  PackageVersionTakenError,
+} from '#src/modules/package/domain/package.errors.ts';
+import type {
+  Availability,
+  PackageDetail,
+  PackageVersionDetail,
+  PublishingHistory,
+  PublishInput,
+  PublishVersionJob,
+} from '#src/modules/package/domain/package.types.ts';
+import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
+import { UnexpectedBehaviorException } from '#src/shared/exceptions/index.ts';
+
+// markPublished sets status and publishedAt in one update, so a published row without one is corrupt data.
+function readPublishedAt(row: PackageVersion): Date {
+  if (row.publishedAt === null) {
+    throw new UnexpectedBehaviorException(`Published version ${row.id} has no publishedAt`);
+  }
+  return row.publishedAt;
+}
+
+export default function makePackageService({
+  transactionManager,
+  jobQueue,
+  fileService,
+  packageRepository,
+}: Dependencies) {
+  function toVersionDetail(name: string, row: PackageVersion): PackageVersionDetail {
+    return {
+      name,
+      version: row.version,
+      displayName: row.displayName,
+      shortDescription: row.shortDescription,
+      longDescription: row.longDescription,
+      homepage: row.homepage,
+      license: row.license,
+      contributors: splitContributors(row.contributors),
+      publishedAt: readPublishedAt(row),
+      bundleUrl: fileService.getPublicUrl(generateObjectKey(row.bundleHash)),
+      lockfileUrl: fileService.getPublicUrl(generateObjectKey(row.lockfileHash)),
+    };
+  }
+
+  return {
+    async findByName(name: string): Promise<PackageDetail> {
+      const pkg = await transactionManager.run(async (ctx) => packageRepository.findPublishedPackage(ctx, name));
+      const [latest] = pkg?.versions ?? [];
+      if (!pkg || !latest) throw new PackageNotFoundError(name);
+      return {
+        name: pkg.name,
+        author: pkg.author,
+        latest: toVersionDetail(pkg.name, latest),
+        versions: pkg.versions.map((row) => ({ version: row.version, publishedAt: readPublishedAt(row) })),
+      };
+    },
+
+    async findVersion(name: string, version: string): Promise<PackageVersionDetail> {
+      const row = await transactionManager.run(async (ctx) =>
+        packageRepository.findPublishedVersion(ctx, name, version),
+      );
+      if (!row) throw new PackageNotFoundError(name, version);
+      return toVersionDetail(name, row);
+    },
+
+    // Same facts as create's policy; approve's unique (packageId, version) is the guard.
+    async checkAvailability(viewerId: string, name: string, version?: string): Promise<Availability> {
+      const history = await transactionManager.run(async (ctx) =>
+        packageRepository.findPublishingHistory(ctx, { name, authorId: viewerId, version }),
+      );
+      return {
+        name: describeNameOwnership(history.nameOwnerId, viewerId),
+        ...(version !== undefined && { version: history.versionTaken ? 'taken' : 'free' }),
+      };
+    },
+
+    async findPublishingHistory(
+      ctx: TransactionContext,
+      query: { name: string; authorId: string; version: string },
+    ): Promise<PublishingHistory> {
+      return packageRepository.findPublishingHistory(ctx, query);
+    },
+
+    // Runs inside approve's transaction: the pending row and its publish-version job commit or roll back together.
+    async publish(ctx: TransactionContext, { name, authorId, ...version }: PublishInput): Promise<void> {
+      const pkg = await packageRepository.ensurePackage(ctx, name, authorId);
+      const versionId = await packageRepository.insertVersion(ctx, pkg.id, version);
+      if (!versionId) throw new PackageVersionTakenError(name, version.version);
+      const job: PublishVersionJob = { versionId };
+      await jobQueue.sendTx(ctx, workersConfig.publishVersion.queueName, job, { singletonKey: versionId });
+    },
+
+    // The publish-version job body, also the reconciler's repair for a published version whose public object is missing.
+    // Idempotent: copies land on the same keys and the flip is guarded on pending. No storage call runs inside a transaction.
+    async publishVersion(versionId: string): Promise<void> {
+      const row = await transactionManager.run(async (ctx) => packageRepository.findVersionToPublish(ctx, versionId));
+      if (!row) return;
+      await fileService.copyToPublic(generateObjectKey(row.bundleHash), {
+        contentType: 'application/zip',
+        downloadName: generateBundleDownloadName(row.package.name, row.version),
+      });
+      await fileService.copyToPublic(generateObjectKey(row.lockfileHash), {
+        contentType: 'application/json',
+        downloadName: LOCKFILE_DOWNLOAD_NAME,
+      });
+      await transactionManager.run(async (ctx) => packageRepository.markPublished(ctx, versionId));
+    },
+
+    // The row stays so the version is never reused. The public copy goes after commit, and the reconciler removes it
+    // if a crash lands between the two. Private objects stay while the row references them.
+    async unpublish(name: string, version: string): Promise<void> {
+      const freed = await transactionManager.run(async (ctx) => {
+        const versionId = await packageRepository.findVersionId(ctx, name, version);
+        if (!versionId) throw new PackageNotFoundError(name, version);
+        const hashes = await packageRepository.unpublish(ctx, versionId);
+        if (!hashes) throw new PackageVersionNotPublishedError(versionId);
+        const candidates = [hashes.bundleHash, hashes.lockfileHash];
+        const shared = await Promise.all(candidates.map(async (hash) => packageRepository.isHashPublished(ctx, hash)));
+        return candidates.filter((_, index) => !shared[index]);
+      });
+      for (const hash of freed) await fileService.deletePublic(generateObjectKey(hash));
+    },
+  };
+}
