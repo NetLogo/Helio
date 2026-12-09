@@ -38,7 +38,7 @@ describe('submission mail job id namespace', () => {
     await service.notify(record, Object.create(null) as TransactionContext);
 
     expect(jobQueue.sendTx.mock.calls[0]?.[3]).toEqual({
-      id: 'a2aae533-4bca-5167-9d66-3f401faefd3c',
+      id: '12dfa899-9978-5168-9ad9-f032b468fe25',
     });
   });
 });

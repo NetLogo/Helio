@@ -12,7 +12,7 @@ function generateMailJobId(
   status: SubmissionStatus,
   recipient: string,
 ): string {
-  return uuidv5(`${submissionId}:${status}:${recipient}`, MAIL_ID_NAMESPACE);
+  return uuidv5(JSON.stringify([submissionId, status, recipient]), MAIL_ID_NAMESPACE);
 }
 
 function buildSubmissionUrl(submissionId: string): string {

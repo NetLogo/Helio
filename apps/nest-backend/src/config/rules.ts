@@ -20,9 +20,7 @@ const rules = {
       maxContributors: 32,
     },
     submission: {
-      // for an author with no published version
       newcomerOpenMax: 1,
-      // for a name with no published version, across authors
       unpublishedNameOpenMax: 1,
     },
     auth: {
