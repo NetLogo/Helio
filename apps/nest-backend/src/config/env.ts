@@ -36,6 +36,9 @@ const schema = Type.Object({
   STORE_PUBLIC_BUCKET_URL: Type.String(),
   // Creates both buckets and the public read policy at startup; local SeaweedFS only, never R2.
   STORE_BOOTSTRAP_BUCKETS: Type.Boolean({ default: false }),
+  // The clamd that already serves mail; unset means bundles are not scanned.
+  CLAMD_HOST: Type.Optional(Type.String()),
+  CLAMD_PORT: Type.Integer({ default: 3310 }),
   LOG_LEVEL: Type.Enum(LogLevel),
   NODE_ENV: Type.Enum(NodeEnv),
   HOST: Type.String({ default: 'localhost' }),
@@ -153,6 +156,7 @@ export default {
     secure: env.SMTP_SECURE,
     senderAddress: env.SENDER_ADDRESS,
   },
+  scanner: env.CLAMD_HOST ? { host: env.CLAMD_HOST, port: env.CLAMD_PORT } : null,
   workers: {
     enabled: serverCapabilities.worker,
   },

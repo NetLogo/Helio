@@ -15,6 +15,7 @@ import type { FastifyBaseLogger } from 'fastify';
 import type { Bucket, S3Client } from '@aws-sdk/client-s3';
 import storage, { bucket, publicBucket } from '#src/lib/storage.ts';
 import { makeFileDependencies } from '#src/modules/file/index.ts';
+import { makeClamdScanner } from '#src/lib/clamd.ts';
 
 type Resolvers<T> = {
   [K in keyof T]: Resolver<T[K]>;
@@ -32,6 +33,7 @@ declare global {
     transactionManager: TransactionManager;
     boss: PgBoss;
     jobQueue: JobQueue;
+    scanner: ReturnType<typeof makeClamdScanner> | null;
   }
 }
 
@@ -51,6 +53,7 @@ export function makeDependencies({
     transactionManager: asFunction(makePrismaTransactionManager),
     boss: asFunction(() => makeBoss({ logger, workersEnabled: env.workers.enabled })).singleton(),
     jobQueue: asFunction(makePgBossJobQueue).singleton(),
+    scanner: asValue(env.scanner ? makeClamdScanner(env.scanner) : null),
     ...makeFileDependencies(),
   };
 }
