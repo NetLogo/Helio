@@ -2,12 +2,14 @@ import { describe, it, expect } from 'vitest';
 
 import rules from '#src/config/rules.ts';
 import {
+  PackageNameReservedError,
   PackageNameTakenError,
   PackageVersionTakenError,
 } from '#src/modules/package/domain/package.errors.ts';
 import type { PublishingHistory } from '#src/modules/package/domain/package.types.ts';
 import {
   checkAuthorNotBanned,
+  checkNameNotReserved,
   checkNameOwnership,
   checkOpenLimits,
   checkVersionFree,
@@ -31,6 +33,20 @@ function buildHistory(overrides: Partial<PublishingHistory> = {}): PublishingHis
 }
 
 const submission = { name: 'nw-ext', version: '1.0.0', authorId: 'me' };
+
+describe('checkNameNotReserved', () => {
+  it.each(['availability', 'search'])('refuses %s as a 400', (name) => {
+    const result = checkNameNotReserved({ name });
+
+    expect(result.ok).toBe(false);
+    expect(!result.ok && result.error).toBeInstanceOf(PackageNameReservedError);
+    expect(!result.ok && result.error.statusCode).toBe(400);
+  });
+
+  it('takes a name no route uses', () => {
+    expect(checkNameNotReserved(submission).ok).toBe(true);
+  });
+});
 
 describe('checkNameOwnership', () => {
   it("refuses another author's name", () => {

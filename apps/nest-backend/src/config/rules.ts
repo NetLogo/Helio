@@ -44,6 +44,7 @@ const rules = {
       dispatchStateMaxEventIdsPerQueue: 1_000,
     },
   },
+  reservedPackageNames: ['availability', 'search'] as Array<string>,
   mime: {
     deniedTypes: [
       'application/x-msdownload',

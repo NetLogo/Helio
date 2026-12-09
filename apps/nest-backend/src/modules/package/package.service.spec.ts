@@ -229,7 +229,7 @@ describe('packageService.unpublish', () => {
   it('deletes the public objects no other published version shares', async () => {
     deps.packageRepository.findVersionId.mockResolvedValue('version-1');
     deps.packageRepository.unpublish.mockResolvedValue({ bundleHash, lockfileHash });
-    deps.packageRepository.isHashPublished.mockImplementation(
+    deps.packageRepository.isHashPublishedOrPending.mockImplementation(
       async (_ctx: unknown, hash: string) => hash === lockfileHash,
     );
 
@@ -244,9 +244,13 @@ describe('packageService.unpublish', () => {
     deps.packageRepository.findVersionId.mockResolvedValue('version-1');
     deps.packageRepository.unpublish.mockResolvedValue(null);
 
-    await expect(deps.service.unpublish('my-extension', '1.0.0')).rejects.toBeInstanceOf(
-      PackageVersionNotPublishedError,
-    );
+    const result = deps.service.unpublish('my-extension', '1.0.0');
+
+    await expect(result).rejects.toBeInstanceOf(PackageVersionNotPublishedError);
+    await expect(result).rejects.toMatchObject({
+      message: 'Package my-extension version 1.0.0 is not published',
+      metadata: { name: 'my-extension', version: '1.0.0' },
+    });
     expect(deps.fileService.deletePublic).not.toHaveBeenCalled();
   });
 

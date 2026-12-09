@@ -112,9 +112,12 @@ export default function makePackageRepository() {
       });
     },
 
-    async isHashPublished(ctx: TransactionContext, hash: string): Promise<boolean> {
+    async isHashPublishedOrPending(ctx: TransactionContext, hash: string): Promise<boolean> {
       const count = await resolveTransaction(ctx).packageVersion.count({
-        where: { status: 'published', OR: [{ bundleHash: hash }, { lockfileHash: hash }] },
+        where: {
+          status: { in: ['pending', 'published'] },
+          OR: [{ bundleHash: hash }, { lockfileHash: hash }],
+        },
       });
       return count > 0;
     },

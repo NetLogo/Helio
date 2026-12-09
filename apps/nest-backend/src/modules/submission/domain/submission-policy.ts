@@ -1,6 +1,7 @@
 import rules from '#src/config/rules.ts';
 import { isOwnedByAnother } from '#src/modules/package/domain/package.domain.ts';
 import {
+  PackageNameReservedError,
   PackageNameTakenError,
   PackageVersionTakenError,
 } from '#src/modules/package/domain/package.errors.ts';
@@ -11,6 +12,13 @@ import {
   UnpublishedNameOpenLimitError,
 } from '#src/modules/submission/domain/submission.errors.ts';
 import { err, ok, type Result } from '#src/shared/utils/result.ts';
+
+export function checkNameNotReserved(submission: {
+  name: string;
+}): Result<void, PackageNameReservedError> {
+  if (!rules.reservedPackageNames.includes(submission.name)) return ok(undefined);
+  return err(new PackageNameReservedError(submission.name));
+}
 
 export function checkNameOwnership(
   history: PublishingHistory,

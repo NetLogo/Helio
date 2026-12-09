@@ -145,10 +145,10 @@ export default function makePackageService({
         const versionId = await packageRepository.findVersionId(ctx, name, version);
         if (!versionId) throw new PackageNotFoundError(name, version);
         const hashes = await packageRepository.unpublish(ctx, versionId);
-        if (!hashes) throw new PackageVersionNotPublishedError(versionId);
+        if (!hashes) throw new PackageVersionNotPublishedError(name, version);
         const candidates = [hashes.bundleHash, hashes.lockfileHash];
         const shared = await Promise.all(
-          candidates.map(async (hash) => packageRepository.isHashPublished(ctx, hash)),
+          candidates.map(async (hash) => packageRepository.isHashPublishedOrPending(ctx, hash)),
         );
         return candidates.filter((_, index) => !shared[index]);
       });

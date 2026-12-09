@@ -200,14 +200,23 @@ describe('packageRepository.unpublish', () => {
   });
 });
 
-describe('packageRepository.isHashPublished', () => {
-  it('matches the hash as a bundle or a lockfile of a published version', async () => {
+describe('packageRepository.isHashPublishedOrPending', () => {
+  it('matches the hash as a bundle or a lockfile of a pending or published version', async () => {
     packageVersion.count.mockResolvedValue(1);
 
-    await expect(repository.isHashPublished(ctx, 'a')).resolves.toBe(true);
+    await expect(repository.isHashPublishedOrPending(ctx, 'a')).resolves.toBe(true);
     expect(packageVersion.count).toHaveBeenCalledWith({
-      where: { status: 'published', OR: [{ bundleHash: 'a' }, { lockfileHash: 'a' }] },
+      where: {
+        status: { in: ['pending', 'published'] },
+        OR: [{ bundleHash: 'a' }, { lockfileHash: 'a' }],
+      },
     });
+  });
+
+  it('reports a hash no pending or published version uses as free', async () => {
+    packageVersion.count.mockResolvedValue(0);
+
+    await expect(repository.isHashPublishedOrPending(ctx, 'a')).resolves.toBe(false);
   });
 });
 

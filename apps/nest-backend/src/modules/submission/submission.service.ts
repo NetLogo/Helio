@@ -12,6 +12,7 @@ import {
 } from '#src/modules/submission/domain/submission-factory.ts';
 import {
   checkAuthorNotBanned,
+  checkNameNotReserved,
   checkNameOwnership,
   checkOpenLimits,
   checkVersionFree,
@@ -69,6 +70,7 @@ export default function makeSubmissionService({
         ]);
         const submission = { name: input.name, version: input.version, authorId };
         for (const result of [
+          checkNameNotReserved(submission),
           checkNameOwnership(history, submission),
           checkVersionFree(history, submission),
           checkOpenLimits(history, submission, { byAuthor, byName }),

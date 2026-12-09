@@ -3,6 +3,7 @@ import type { SubmissionStatus } from '#prisma/index';
 import workersConfig from '#src/config/workers.ts';
 import { generateObjectKey } from '#src/modules/file/domain/object-key.ts';
 import {
+  PackageNameReservedError,
   PackageNameTakenError,
   PackageVersionTakenError,
 } from '#src/modules/package/domain/package.errors.ts';
@@ -175,6 +176,13 @@ describe('submissionService.create', () => {
     await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(
       PackageVersionTakenError,
     );
+    expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
+  });
+
+  it('fails a submission for a reserved route name with PackageNameReservedError and no row', async () => {
+    await expect(
+      deps.service.create('user-1', { ...input, name: 'availability' }, bundle),
+    ).rejects.toBeInstanceOf(PackageNameReservedError);
     expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
   });
 });
