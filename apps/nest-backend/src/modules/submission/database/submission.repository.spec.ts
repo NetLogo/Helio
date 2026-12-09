@@ -12,10 +12,11 @@ const submission = {
   count: vi.fn(),
   create: vi.fn(),
 };
+const userDelegate = { findUniqueOrThrow: vi.fn() };
 
 vi.mock('#src/shared/db/prisma-transaction.manager.ts', async (importOriginal) => {
   const actual = await importOriginal<object>();
-  return { ...actual, resolveTransaction: () => ({ submission }) };
+  return { ...actual, resolveTransaction: () => ({ submission, user: userDelegate }) };
 });
 
 const ctx = {} as TransactionContext;
@@ -31,6 +32,19 @@ const page = {
 
 beforeEach(() => {
   vi.resetAllMocks();
+});
+
+describe('submissionRepository.findAuthor', () => {
+  it('reads the author with the same fields a submission record carries', async () => {
+    const author = { id: 'user-1', name: 'Ada', banned: true };
+    userDelegate.findUniqueOrThrow.mockResolvedValue(author);
+
+    await expect(repository.findAuthor(ctx, 'user-1')).resolves.toBe(author);
+    expect(userDelegate.findUniqueOrThrow).toHaveBeenCalledWith({
+      where: { id: 'user-1' },
+      select: { id: true, name: true, banned: true },
+    });
+  });
 });
 
 describe('submissionRepository.transition', () => {

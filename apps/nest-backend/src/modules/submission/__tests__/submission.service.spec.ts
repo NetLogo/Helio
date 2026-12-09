@@ -91,6 +91,7 @@ function setup() {
   );
   packageService.findPublishingHistory.mockResolvedValue(freshHistory);
   submissionRepository.countOpen.mockResolvedValue(0);
+  submissionRepository.findAuthor.mockResolvedValue({ id: 'user-1', name: 'Ada', banned: null });
   submissionRepository.insert.mockImplementation(async (_ctx, data: { id: string }) =>
     makeRecord({ id: data.id, status: 'pending', lockfileHash: null }),
   );
@@ -177,6 +178,21 @@ describe('submissionService.create', () => {
       PackageVersionTakenError,
     );
     expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
+  });
+
+  it('fails a submission by a banned author with AuthorBannedError and no row or job', async () => {
+    deps.submissionRepository.findAuthor.mockResolvedValue({
+      id: 'user-1',
+      name: 'Ada',
+      banned: true,
+    });
+
+    await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(
+      AuthorBannedError,
+    );
+    expect(deps.submissionRepository.findAuthor).toHaveBeenCalledWith(expect.anything(), 'user-1');
+    expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
+    expect(deps.jobQueue.sendTx).not.toHaveBeenCalled();
   });
 
   it('fails a submission for a reserved route name with PackageNameReservedError and no row', async () => {

@@ -64,12 +64,14 @@ export default function makeSubmissionService({
           authorId,
           version: input.version,
         });
-        const [byAuthor, byName] = await Promise.all([
+        const [author, byAuthor, byName] = await Promise.all([
+          submissionRepository.findAuthor(ctx, authorId),
           submissionRepository.countOpen(ctx, { authorId }),
           submissionRepository.countOpen(ctx, { name: input.name }),
         ]);
         const submission = { name: input.name, version: input.version, authorId };
         for (const result of [
+          checkAuthorNotBanned(author),
           checkNameNotReserved(submission),
           checkNameOwnership(history, submission),
           checkVersionFree(history, submission),

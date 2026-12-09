@@ -88,6 +88,16 @@ export default function makeSubmissionRepository() {
       return move(ctx, submissionId, 'canceled', {}, { authorId });
     },
 
+    async findAuthor(
+      ctx: TransactionContext,
+      authorId: string,
+    ): Promise<SubmissionRecord['author']> {
+      return resolveTransaction(ctx).user.findUniqueOrThrow({
+        where: { id: authorId },
+        select: include.author.select,
+      });
+    },
+
     async insert(
       ctx: TransactionContext,
       data: Prisma.SubmissionUncheckedCreateInput,
