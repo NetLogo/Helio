@@ -205,6 +205,30 @@ describe('fileService', () => {
     });
   });
 
+  describe('headPrivate', () => {
+    const lastModified = new Date('2026-12-01T00:00:00Z');
+
+    it('reads the last modified time from the private bucket', async () => {
+      storage.send.mockResolvedValue({ LastModified: lastModified });
+
+      await expect(service.headPrivate('objects/sha256/abc')).resolves.toEqual({ lastModified });
+      expect(sentInputs()).toEqual([{ Bucket: 'private-bucket', Key: 'objects/sha256/abc' }]);
+    });
+
+    it('maps NotFound to null', async () => {
+      storage.send.mockRejectedValue(new NotFound({ message: 'NotFound', $metadata: {} }));
+
+      await expect(service.headPrivate('objects/sha256/abc')).resolves.toBeNull();
+    });
+
+    it('rethrows any other storage error', async () => {
+      const failure = new Error('connection reset');
+      storage.send.mockRejectedValue(failure);
+
+      await expect(service.headPrivate('objects/sha256/abc')).rejects.toBe(failure);
+    });
+  });
+
   describe('deletePublic', () => {
     it('deletes the key from the public bucket only', async () => {
       storage.send.mockResolvedValue({});

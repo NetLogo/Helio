@@ -61,6 +61,10 @@ function setup() {
     recordStorageCall();
     return [];
   });
+  fileService.headPrivate.mockImplementation(async () => {
+    recordStorageCall();
+    return { lastModified: old };
+  });
   fileService.deletePublic.mockImplementation(async () => recordStorageCall());
   fileService.delete.mockImplementation(async () => recordStorageCall());
   packageRepository.listReferencedHashes.mockResolvedValue([]);
@@ -159,6 +163,31 @@ describe('fileReconcilerService.reconcile', () => {
 
     expect(deps.fileService.delete.mock.calls).toEqual([[generateObjectKey(hash('d'))]]);
     expect(counts.purgedPrivate).toBe(1);
+  });
+
+  it('keeps a listed orphan that a new create re-put before the delete', async () => {
+    deps.fileService.listPrivate.mockResolvedValue([
+      storedObject(hash('c')),
+      storedObject(hash('d')),
+    ]);
+    deps.fileService.headPrivate.mockImplementation(async (key: string) =>
+      key === generateObjectKey(hash('c')) ? { lastModified: fresh } : { lastModified: old },
+    );
+
+    const counts = await deps.service.reconcile(now);
+
+    expect(deps.fileService.delete.mock.calls).toEqual([[generateObjectKey(hash('d'))]]);
+    expect(counts.purgedPrivate).toBe(1);
+  });
+
+  it('skips a listed orphan that is already gone', async () => {
+    deps.fileService.listPrivate.mockResolvedValue([storedObject(hash('c'))]);
+    deps.fileService.headPrivate.mockResolvedValue(null);
+
+    const counts = await deps.service.reconcile(now);
+
+    expect(deps.fileService.delete).not.toHaveBeenCalled();
+    expect(counts.purgedPrivate).toBe(0);
   });
 
   it('copies again a published version whose public object is missing', async () => {

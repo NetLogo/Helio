@@ -168,6 +168,16 @@ export default function makeFileService({
       }
     },
 
+    async headPrivate(key: string): Promise<{ lastModified: Date } | null> {
+      try {
+        const head = await storage.send(new HeadObjectCommand({ Bucket: bucket.Name, Key: key }));
+        return head.LastModified ? { lastModified: head.LastModified } : null;
+      } catch (error: unknown) {
+        if (error instanceof NotFound) return null;
+        throw error;
+      }
+    },
+
     async deletePublic(key: string): Promise<void> {
       await storage.send(new DeleteObjectCommand({ Bucket: publicBucket.Name, Key: key }));
     },

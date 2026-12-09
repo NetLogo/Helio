@@ -75,6 +75,14 @@ export default function makeFileReconcilerService({
     return orphans.length;
   }
 
+  // A create with the same bytes re-puts the object between the list and the delete, so its age is read again first.
+  async function deletePrivateIfStale(key: string, graceBefore: Date): Promise<boolean> {
+    const head = await fileService.headPrivate(key);
+    if (!head || head.lastModified >= graceBefore) return false;
+    await fileService.delete(key);
+    return true;
+  }
+
   async function purgePrivate(
     versions: Array<VersionObjects>,
     submissionHashes: Set<string>,
@@ -82,8 +90,11 @@ export default function makeFileReconcilerService({
   ): Promise<number> {
     const referenced = new Set([...collectHashes(versions), ...submissionHashes]);
     const orphans = selectOrphans(await fileService.listPrivate(), referenced, graceBefore);
-    for (const orphan of orphans) await fileService.delete(generateObjectKey(orphan.hash));
-    return orphans.length;
+    let purged = 0;
+    for (const orphan of orphans) {
+      if (await deletePrivateIfStale(generateObjectKey(orphan.hash), graceBefore)) purged += 1;
+    }
+    return purged;
   }
 
   return {
