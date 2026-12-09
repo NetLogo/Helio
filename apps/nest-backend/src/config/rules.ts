@@ -8,6 +8,24 @@ const rules = {
       filesPerUpload: { max: 10 } as MinMax,
       allowedContentTypes: ['application/zip', 'application/octet-stream'] as Array<string>,
     },
+    package: {
+      nameMaxLength: 64,
+      versionMaxLength: 64,
+      displayNameMaxLength: 120,
+      shortDescriptionMaxLength: 280,
+      longDescriptionMaxLength: 20_000,
+      homepageMaxLength: 2_048,
+      licenseMaxLength: 64,
+      contributorMaxLength: 128,
+      maxContributors: 32,
+    },
+    // Open means pending, processing or in_review.
+    submission: {
+      // for an author with no published version
+      newcomerOpenMax: 1,
+      // for a name with no published version, across authors
+      unpublishedNameOpenMax: 1,
+    },
     auth: {
       window: 10,
       max: 100,
