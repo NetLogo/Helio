@@ -4,6 +4,7 @@ import makeUserService from '#src/modules/user/user.service.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockPort } from '#src/shared/test/mock-port.ts';
 import type { UserRepository } from '#src/modules/user/database/user.repository.port.ts';
+import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 
 function makeUser(overrides: Partial<UserEntity> = {}): UserEntity {
   return {
@@ -43,6 +44,17 @@ describe('userService', () => {
       userRepository.findOneById.mockResolvedValue(undefined);
 
       await expect(service.findById('missing')).rejects.toThrow(UserNotFoundError);
+    });
+  });
+
+  describe('listModerators', () => {
+    it('reads moderators and admins in the caller transaction', async () => {
+      const ctx = Object.create(null) as TransactionContext;
+      const moderators = [makeUser({ systemRole: 'moderator' }), makeUser({ id: 'user-2', systemRole: 'admin' })];
+      userRepository.findByRoles.mockResolvedValue(moderators);
+
+      await expect(service.listModerators(ctx)).resolves.toBe(moderators);
+      expect(userRepository.findByRoles).toHaveBeenCalledWith(ctx, ['moderator', 'admin']);
     });
   });
 });
