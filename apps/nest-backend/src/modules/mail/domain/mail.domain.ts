@@ -51,5 +51,26 @@ export default function mailDomain() {
         renderer.renderAccountEmailChangeRequestEmail({ userName, newEmail, approveLink }),
       );
     },
+
+    async createSubmissionReceivedEmail(
+      moderatorEmail: string,
+      args: { packageName: string; version: string; submitterName: string; submissionUrl: string },
+    ) {
+      return wrap(moderatorEmail)(renderer.renderSubmissionReceivedEmail(args));
+    },
+
+    async createSubmissionStatusChangedEmail(
+      userEmail: string,
+      args: {
+        userName: string;
+        packageName: string;
+        version: string;
+        status: string;
+        moderatorNote?: string;
+        submissionUrl: string;
+      },
+    ) {
+      return wrap(userEmail)(renderer.renderSubmissionStatusChangedEmail(args));
+    },
   };
 }

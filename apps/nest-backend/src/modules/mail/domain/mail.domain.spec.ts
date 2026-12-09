@@ -16,3 +16,37 @@ describe('mailDomain createVerificationEmail', () => {
     expect(email.html).toContain('href="https://example.test/verify?token=abc"');
   });
 });
+
+describe('mailDomain submission emails', () => {
+  const domain = mailDomain();
+  const submissionUrl = 'https://example.test/submissions/sub-1';
+
+  it('addresses the review request to the moderator and links the submission', async () => {
+    const email = await domain.createSubmissionReceivedEmail('moderator@example.test', {
+      packageName: 'gis',
+      version: '1.2.0',
+      submitterName: 'Author',
+      submissionUrl,
+    });
+
+    expect(email.to).toBe('moderator@example.test');
+    expect(email.subject).toContain('gis 1.2.0');
+    expect(email.html).toContain(`href="${submissionUrl}"`);
+  });
+
+  it('tells the submitter the new status with the note and links the submission', async () => {
+    const email = await domain.createSubmissionStatusChangedEmail('author@example.test', {
+      userName: 'Author',
+      packageName: 'gis',
+      version: '1.2.0',
+      status: 'rejected',
+      moderatorNote: 'Missing license file',
+      submissionUrl,
+    });
+
+    expect(email.to).toBe('author@example.test');
+    expect(email.subject).toContain('rejected');
+    expect(email.text).toContain('Missing license file');
+    expect(email.html).toContain(`href="${submissionUrl}"`);
+  });
+});
