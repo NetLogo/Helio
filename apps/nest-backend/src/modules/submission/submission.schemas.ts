@@ -2,15 +2,16 @@ import { Type, type Static } from 'typebox';
 import { SubmissionStatus } from '#prisma/index';
 import { paginatedQueryRequestDtoSchema } from '#src/shared/api/paginated-query.request.dto.ts';
 
-export const submissionListQuerySchema = Type.Intersect([
-  paginatedQueryRequestDtoSchema,
-  Type.Object({
+export const submissionListQuerySchema = Type.Object(
+  {
+    ...paginatedQueryRequestDtoSchema.properties,
     status: Type.Optional(Type.Enum(SubmissionStatus)),
     authorId: Type.Optional(
       Type.String({ description: 'Narrows the list; never widens what the viewer may see' }),
     ),
-  }),
-]);
+  },
+  { additionalProperties: false },
+);
 
 export const submissionIdParamsSchema = Type.Object({
   id: Type.String({ minLength: 1 }),

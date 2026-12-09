@@ -80,10 +80,10 @@ export default async function submissionRoutes(fastify: FastifyInstance) {
     },
     async (request) => {
       const viewer = readViewer(request);
-      const { limit, page, ...filters } = request.query;
+      const { limit, page, status, authorId } = request.query;
       const result = await submissionService.list(
         viewer,
-        filters,
+        { status, authorId },
         paginatedQueryBase({ limit, page }),
       );
       return {
