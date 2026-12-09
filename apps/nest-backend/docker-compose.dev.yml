@@ -1,5 +1,6 @@
 # Development services only
 # Usage: docker-compose -f docker-compose.dev.yml up
+# With clamd: docker-compose -f docker-compose.dev.yml --profile scan up (the first start downloads the virus database)
 # Run the app locally: yarn dev
 
 networks:
@@ -57,5 +58,32 @@ services:
       - ${XDG_DATA_HOME:-$HOME/.local/share}/com.netlogo.nest/mailpit:/data
     environment:
       MP_DATABASE: /data/mailpit.db
+    networks:
+      - app_network
+
+  processing-stub:
+    image: node:24-alpine
+    command: ["node", "/stub/server.mjs"]
+    init: true
+    ports:
+      - 4010:4010
+    volumes:
+      - ./docker/processing-stub:/stub:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4010/requests"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - app_network
+
+  clamav:
+    image: clamav/clamav:1.4
+    profiles: [scan]
+    ports:
+      - 3310:3310
+    volumes:
+      - ${XDG_DATA_HOME:-$HOME/.local/share}/com.netlogo.nest/clamav:/var/lib/clamav
+      - ./docker/clamav/clamd.conf:/etc/clamav/clamd.conf:ro
     networks:
       - app_network
