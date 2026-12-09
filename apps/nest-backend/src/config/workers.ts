@@ -1,4 +1,4 @@
-import { DAY_S } from '#src/shared/utils/consts.ts';
+import { DAY_S, HOUR_MS } from '#src/shared/utils/consts.ts';
 
 type SubscriberQueueConfig = {
   queueName: string;
@@ -59,6 +59,17 @@ const workersConfig = {
       localConcurrency: 2,
     },
   },
+  fileReconciler: {
+    queueName: 'file-reconciler',
+    cronExpression: '30 3 * * *',
+    graceMs: 6 * HOUR_MS,
+    options: {
+      retryLimit: 2,
+      retryDelay: 10 * 60,
+      expireInSeconds: 30 * 60,
+      deleteAfterSeconds: 7 * DAY_S,
+    },
+  },
 } as const;
 
 export const subscriberQueues: ReadonlyArray<SubscriberQueueConfig> = [];
@@ -67,6 +78,7 @@ export const workerQueues = [
   workersConfig.sendEmail,
   workersConfig.processSubmission,
   workersConfig.publishVersion,
+  workersConfig.fileReconciler,
 ];
 
 export default workersConfig;
