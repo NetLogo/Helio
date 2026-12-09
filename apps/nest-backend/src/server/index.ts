@@ -15,6 +15,7 @@ import { isHealthy, listHealthChecks } from '#src/server/healthcheck.ts';
 import { isRouteFileServed } from '#src/server/route-files.ts';
 import { startWorkers } from '#src/workers/index.ts';
 import { registerQueues } from '#src/workers/queues.ts';
+import { TURNSTILE_TOKEN_HEADER } from '#src/shared/hooks/require-turnstile.ts';
 
 export default async function createServer(fastify: FastifyInstance): Promise<FastifyInstance> {
   // Announce server mode and environment
@@ -74,7 +75,7 @@ export default async function createServer(fastify: FastifyInstance): Promise<Fa
       cb(new Error('Not allowed'), false);
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', TURNSTILE_TOKEN_HEADER],
     credentials: true,
     maxAge: 86400,
   });
