@@ -1,9 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import type { SubmissionStatus } from '#prisma/index';
 import type { SubmissionRecord } from '#src/modules/submission/database/submission.repository.ts';
+import type { Viewer } from '#src/modules/submission/domain/submission.types.ts';
 import makeSubmissionMapper from '#src/modules/submission/submission.mapper.ts';
 
 const mapper = makeSubmissionMapper();
+
+const author: Viewer = { id: 'user-1', systemRole: 'user' };
+const moderator: Viewer = { id: 'mod-1', systemRole: 'moderator' };
+const admin: Viewer = { id: 'admin-1', systemRole: 'admin' };
+const stranger: Viewer = { id: 'user-2', systemRole: 'user' };
 
 function makeRecord(overrides: Partial<SubmissionRecord> = {}): SubmissionRecord {
   return {
@@ -49,9 +55,11 @@ describe('submissionMapper.toEntity', () => {
 describe('submissionMapper.toResponse', () => {
   it('carries every entity field with dates as ISO strings', () => {
     const decidedAt = new Date('2026-12-03T10:00:00Z');
-    const entity = mapper.toEntity(makeRecord({ status: 'approved', decidedById: 'mod-1', decidedAt, note: 'ok' }));
+    const entity = mapper.toEntity(
+      makeRecord({ status: 'approved', decidedById: 'mod-1', decidedAt, note: 'ok' }),
+    );
 
-    const response = mapper.toResponse(entity);
+    const response = mapper.toResponse(entity, author);
 
     expect(response).toEqual({
       ...entity,
@@ -63,20 +71,51 @@ describe('submissionMapper.toResponse', () => {
     });
   });
 
-  it.each<[SubmissionStatus, boolean, boolean]>([
-    ['pending', true, false],
-    ['processing', true, false],
-    ['in_review', true, true],
-    ['failed', false, false],
-    ['error', false, false],
-    ['approved', false, false],
-    ['rejected', false, false],
-    ['canceled', false, false],
-  ])('a %s submission has canCancel %s and canDecide %s', (status, canCancel, canDecide) => {
-    const response = mapper.toResponse(mapper.toEntity(makeRecord({ status })));
+  it.each<[SubmissionStatus, boolean]>([
+    ['pending', true],
+    ['processing', true],
+    ['in_review', true],
+    ['failed', false],
+    ['error', false],
+    ['approved', false],
+    ['rejected', false],
+    ['canceled', false],
+  ])('the author of a %s submission has canCancel %s', (status, canCancel) => {
+    expect(mapper.toResponse(mapper.toEntity(makeRecord({ status })), author).canCancel).toBe(
+      canCancel,
+    );
+  });
 
-    expect(response.canCancel).toBe(canCancel);
-    expect(response.canDecide).toBe(canDecide);
+  it.each([moderator, admin, stranger])(
+    '$systemRole $id who is not the author cannot cancel',
+    (viewer) => {
+      expect(
+        mapper.toResponse(mapper.toEntity(makeRecord({ status: 'pending' })), viewer).canCancel,
+      ).toBe(false);
+    },
+  );
+
+  it.each<[SubmissionStatus, boolean]>([
+    ['pending', false],
+    ['processing', false],
+    ['in_review', true],
+    ['failed', false],
+    ['error', false],
+    ['approved', false],
+    ['rejected', false],
+    ['canceled', false],
+  ])('a moderator viewing a %s submission has canDecide %s', (status, canDecide) => {
+    expect(mapper.toResponse(mapper.toEntity(makeRecord({ status })), moderator).canDecide).toBe(
+      canDecide,
+    );
+  });
+
+  it('an admin may decide an in review submission', () => {
+    expect(mapper.toResponse(mapper.toEntity(makeRecord()), admin).canDecide).toBe(true);
+  });
+
+  it.each([author, stranger])('a plain user $id cannot decide, even as the author', (viewer) => {
+    expect(mapper.toResponse(mapper.toEntity(makeRecord()), viewer).canDecide).toBe(false);
   });
 });
 
@@ -85,8 +124,8 @@ describe('submissionMapper.toDetailResponse', () => {
     const entity = mapper.toEntity(makeRecord());
     const detail = { ...entity, bundleUrl: 'https://private.test/bundle', lockfileUrl: null };
 
-    expect(mapper.toDetailResponse(detail)).toEqual({
-      ...mapper.toResponse(entity),
+    expect(mapper.toDetailResponse(detail, moderator)).toEqual({
+      ...mapper.toResponse(entity, moderator),
       bundleUrl: 'https://private.test/bundle',
       lockfileUrl: null,
     });

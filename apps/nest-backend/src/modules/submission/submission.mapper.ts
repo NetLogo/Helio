@@ -1,28 +1,32 @@
 import { splitContributors } from '#src/modules/package/domain/package.domain.ts';
 import type { SubmissionRecord } from '#src/modules/submission/database/submission.repository.ts';
 import { canTransition } from '#src/modules/submission/domain/submission-state.ts';
-import type { SubmissionDetail, SubmissionEntity } from '#src/modules/submission/domain/submission.types.ts';
+import type {
+  SubmissionDetail,
+  SubmissionEntity,
+  Viewer,
+} from '#src/modules/submission/domain/submission.types.ts';
+import type {
+  SubmissionDetailResponseDto,
+  SubmissionResponseDto,
+} from '#src/modules/submission/dtos/submission.response.dto.ts';
 
-export type SubmissionResponse = Omit<SubmissionEntity, 'decidedAt' | 'createdAt' | 'updatedAt'> & {
-  decidedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
-  // From the state table only: the routes still decide who may act, these only drive the frontend's buttons.
-  canCancel: boolean;
-  canDecide: boolean;
-};
-
-export type SubmissionDetailResponse = SubmissionResponse & { bundleUrl: string; lockfileUrl: string | null };
+function canModerate(viewer: Viewer): boolean {
+  return viewer.systemRole === 'moderator' || viewer.systemRole === 'admin';
+}
 
 export default function makeSubmissionMapper() {
-  function toResponse(entity: SubmissionEntity): SubmissionResponse {
+  function toResponse(entity: SubmissionEntity, viewer: Viewer): SubmissionResponseDto {
     return {
       ...entity,
       decidedAt: entity.decidedAt?.toISOString() ?? null,
       createdAt: entity.createdAt.toISOString(),
       updatedAt: entity.updatedAt.toISOString(),
-      canCancel: canTransition(entity.status, 'canceled'),
-      canDecide: canTransition(entity.status, 'approved') && canTransition(entity.status, 'rejected'),
+      canCancel: entity.author.id === viewer.id && canTransition(entity.status, 'canceled'),
+      canDecide:
+        canModerate(viewer) &&
+        canTransition(entity.status, 'approved') &&
+        canTransition(entity.status, 'rejected'),
     };
   }
 
@@ -54,8 +58,12 @@ export default function makeSubmissionMapper() {
 
     toResponse,
 
-    toDetailResponse(detail: SubmissionDetail): SubmissionDetailResponse {
-      return { ...toResponse(detail), bundleUrl: detail.bundleUrl, lockfileUrl: detail.lockfileUrl };
+    toDetailResponse(detail: SubmissionDetail, viewer: Viewer): SubmissionDetailResponseDto {
+      return {
+        ...toResponse(detail, viewer),
+        bundleUrl: detail.bundleUrl,
+        lockfileUrl: detail.lockfileUrl,
+      };
     },
   };
 }
