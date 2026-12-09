@@ -18,7 +18,10 @@ export async function startSubmissionDeadLetter({
 }): Promise<void> {
   await boss.work<ProcessSubmissionJob>(getDeadLetterQueueName(config.queueName), async (jobs) => {
     for (const job of jobs) {
-      logger.error({ submissionId: job.data.submissionId, jobId: job.id }, 'Submission processing gave up');
+      logger.error(
+        { submissionId: job.data.submissionId, jobId: job.id },
+        'Submission processing gave up',
+      );
       await submissionProcessingService.markErrored(job.data.submissionId).catch(ignoreConflict);
     }
   });

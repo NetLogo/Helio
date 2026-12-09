@@ -1,6 +1,9 @@
 import rules from '#src/config/rules.ts';
 import { isOwnedByAnother } from '#src/modules/package/domain/package.domain.ts';
-import { PackageNameTakenError, PackageVersionTakenError } from '#src/modules/package/domain/package.errors.ts';
+import {
+  PackageNameTakenError,
+  PackageVersionTakenError,
+} from '#src/modules/package/domain/package.errors.ts';
 import type { PublishingHistory } from '#src/modules/package/domain/package.types.ts';
 import {
   AuthorBannedError,
@@ -41,7 +44,10 @@ export function checkOpenLimits(
   return ok(undefined);
 }
 
-export function checkAuthorNotBanned(author: { id: string; banned: boolean | null }): Result<void, AuthorBannedError> {
+export function checkAuthorNotBanned(author: {
+  id: string;
+  banned: boolean | null;
+}): Result<void, AuthorBannedError> {
   if (author.banned !== true) return ok(undefined);
   return err(new AuthorBannedError(author.id));
 }

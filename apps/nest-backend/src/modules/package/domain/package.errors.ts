@@ -3,7 +3,9 @@ import { ConflictException, NotFoundException } from '#src/shared/exceptions/ind
 export class PackageNotFoundError extends NotFoundException {
   constructor(name: string, version?: string) {
     super(
-      version === undefined ? `Package ${name} not found` : `Package ${name} has no version ${version}`,
+      version === undefined
+        ? `Package ${name} not found`
+        : `Package ${name} has no version ${version}`,
       undefined,
       { name, version },
     );

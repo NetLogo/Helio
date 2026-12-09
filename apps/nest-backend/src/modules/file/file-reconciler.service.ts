@@ -13,8 +13,14 @@ function collectHashes(versions: Array<VersionObjects>): Array<string> {
   return versions.flatMap((version) => [version.bundleHash, version.lockfileHash]);
 }
 
-function selectOrphans(objects: Array<StoredObject>, referenced: Set<string>, graceBefore: Date): Array<StoredObject> {
-  return objects.filter((object) => !referenced.has(object.hash) && object.lastModified < graceBefore);
+function selectOrphans(
+  objects: Array<StoredObject>,
+  referenced: Set<string>,
+  graceBefore: Date,
+): Array<StoredObject> {
+  return objects.filter(
+    (object) => !referenced.has(object.hash) && object.lastModified < graceBefore,
+  );
 }
 
 export default function makeFileReconcilerService({
@@ -27,7 +33,9 @@ export default function makeFileReconcilerService({
   async function requeue(versionId: string): Promise<void> {
     const job: PublishVersionJob = { versionId };
     await transactionManager.run(async (ctx) =>
-      jobQueue.sendTx(ctx, workersConfig.publishVersion.queueName, job, { singletonKey: versionId }),
+      jobQueue.sendTx(ctx, workersConfig.publishVersion.queueName, job, {
+        singletonKey: versionId,
+      }),
     );
   }
 
@@ -44,7 +52,10 @@ export default function makeFileReconcilerService({
     return false;
   }
 
-  async function requeuePublishes(versions: Array<VersionObjects>, graceBefore: Date): Promise<number> {
+  async function requeuePublishes(
+    versions: Array<VersionObjects>,
+    graceBefore: Date,
+  ): Promise<number> {
     let requeued = 0;
     for (const version of versions) {
       if (!(await needsPublish(version, graceBefore))) continue;
@@ -56,7 +67,9 @@ export default function makeFileReconcilerService({
 
   // Grace applies here too: a version committed after the read has its public copy made before its row is visible.
   async function purgePublic(versions: Array<VersionObjects>, graceBefore: Date): Promise<number> {
-    const live = new Set(collectHashes(versions.filter((version) => version.status !== 'unpublished')));
+    const live = new Set(
+      collectHashes(versions.filter((version) => version.status !== 'unpublished')),
+    );
     const orphans = selectOrphans(await fileService.listPublic(), live, graceBefore);
     for (const orphan of orphans) await fileService.deletePublic(generateObjectKey(orphan.hash));
     return orphans.length;

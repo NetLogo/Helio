@@ -43,7 +43,8 @@ export default async function packageRoutes(fastify: FastifyInstance) {
         querystring: packageAvailabilityQuerySchema,
         response: { 200: packageAvailabilityResponseDtoSchema },
         tags: ['Package'],
-        description: 'Check whether a package name, and optionally a version, is free for the current user.',
+        description:
+          'Check whether a package name, and optionally a version, is free for the current user.',
       },
       preHandler: [requireAuth],
     },
@@ -64,7 +65,8 @@ export default async function packageRoutes(fastify: FastifyInstance) {
         description: 'Get a published package with its latest version.',
       },
     },
-    async (request) => packageMapper.toDetailResponse(await packageService.findByName(request.params.name)),
+    async (request) =>
+      packageMapper.toDetailResponse(await packageService.findByName(request.params.name)),
   );
 
   routes.get(

@@ -249,7 +249,10 @@ module.exports = {
         'from.pathNot re of the not-to-dev-dep rule in the dependency-cruiser configuration',
       from: {
         path: '^(src)',
-        pathNot: ['[.](?:spec|test|mock)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$', '^src/shared/test/'],
+        pathNot: [
+          '[.](?:spec|test|mock)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$',
+          '^src/shared/test/',
+        ],
       },
       to: {
         dependencyTypes: ['npm-dev'],

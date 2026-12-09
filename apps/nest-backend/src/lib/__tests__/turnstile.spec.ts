@@ -60,7 +60,9 @@ describe('makeTurnstile', () => {
   it('throws when siteverify answers a non 2xx status', async () => {
     fetchMock.mockResolvedValue(new Response('', { status: 502 }));
 
-    await expect(turnstile.verify('good', '203.0.113.7')).rejects.toThrow('turnstile siteverify 502');
+    await expect(turnstile.verify('good', '203.0.113.7')).rejects.toThrow(
+      'turnstile siteverify 502',
+    );
   });
 
   it('posts the secret, the token and the client ip to the configured URL', async () => {

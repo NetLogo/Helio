@@ -22,7 +22,9 @@ export async function startSubmissionProcessor({
       // Accepted race: the download and the final transaction ignore the signal, so a write after a timeout can land.
       // The state table turns it into a conflict or a repeat of a finished move.
       for (const job of jobs) {
-        await submissionProcessingService.process(job.data.submissionId, job.signal).catch(ignoreConflict);
+        await submissionProcessingService
+          .process(job.data.submissionId, job.signal)
+          .catch(ignoreConflict);
       }
     },
   );

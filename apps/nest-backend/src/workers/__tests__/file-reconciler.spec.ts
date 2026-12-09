@@ -17,7 +17,8 @@ async function start() {
   const fileReconcilerService = { reconcile: vi.fn().mockResolvedValue(counts) };
   await startFileReconciler({
     boss,
-    fileReconcilerService: fileReconcilerService as unknown as Dependencies['fileReconcilerService'],
+    fileReconcilerService:
+      fileReconcilerService as unknown as Dependencies['fileReconcilerService'],
     logger,
   });
   const handler = bossInstance.work.mock.calls[0]![1] as Handler;

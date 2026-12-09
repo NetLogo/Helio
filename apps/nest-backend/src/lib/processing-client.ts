@@ -23,7 +23,10 @@ const resultSchema = Type.Record(Type.String(), jsonValue);
 
 // The lockfile comes back as its text, never as a hash or key: Nest hashes and stores it, so a response cannot point
 // approve at another submitter's object. A hash field in the body is dropped by the parse.
-const acceptedSchema = Type.Object({ lockfile: Type.String({ minLength: 1 }), result: resultSchema });
+const acceptedSchema = Type.Object({
+  lockfile: Type.String({ minLength: 1 }),
+  result: resultSchema,
+});
 const rejectedSchema = Type.Object({ result: resultSchema });
 
 type ProcessingOutcome =

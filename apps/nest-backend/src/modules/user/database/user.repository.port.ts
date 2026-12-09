@@ -5,5 +5,8 @@ import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 
 export interface UserRepository extends RepositoryPort<UserEntity> {
   // Banned users and users without an email are left out: they cannot act on a notification
-  findByRoles: (ctx: TransactionContext, roles: ReadonlyArray<SystemRole>) => Promise<Array<UserEntity>>;
+  findByRoles: (
+    ctx: TransactionContext,
+    roles: ReadonlyArray<SystemRole>,
+  ) => Promise<Array<UserEntity>>;
 }

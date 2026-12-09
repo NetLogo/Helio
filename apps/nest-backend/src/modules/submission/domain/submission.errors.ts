@@ -27,12 +27,18 @@ export class AuthorBannedError extends ConflictException {
 
 export class NewcomerOpenLimitError extends ConflictException {
   constructor(authorId: string, max: number) {
-    super(`An author with no published version may have ${max} open submission`, undefined, { authorId, max });
+    super(`An author with no published version may have ${max} open submission`, undefined, {
+      authorId,
+      max,
+    });
   }
 }
 
 export class UnpublishedNameOpenLimitError extends ConflictException {
   constructor(name: string, max: number) {
-    super(`A name with no published version may have ${max} open submission`, undefined, { name, max });
+    super(`A name with no published version may have ${max} open submission`, undefined, {
+      name,
+      max,
+    });
   }
 }

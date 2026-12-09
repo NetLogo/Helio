@@ -35,7 +35,11 @@ describe('packageRepository.findPublishingHistory', () => {
     packageVersion.count.mockResolvedValue(0);
 
     await expect(
-      repository.findPublishingHistory(ctx, { name: 'my-extension', authorId: 'user-1', version: '1.0.0' }),
+      repository.findPublishingHistory(ctx, {
+        name: 'my-extension',
+        authorId: 'user-1',
+        version: '1.0.0',
+      }),
     ).resolves.toEqual({
       nameOwnerId: null,
       nameHasPublished: false,
@@ -53,7 +57,9 @@ describe('packageRepository.findPublishingHistory', () => {
     expect(packageVersion.count).toHaveBeenCalledWith({
       where: { status: 'published', package: { name: 'my-extension' } },
     });
-    expect(packageVersion.count).toHaveBeenCalledWith({ where: { status: 'published', package: { authorId: 'user-1' } } });
+    expect(packageVersion.count).toHaveBeenCalledWith({
+      where: { status: 'published', package: { authorId: 'user-1' } },
+    });
   });
 
   it('takes a version on any row of name@version, whatever its status', async () => {
@@ -69,14 +75,21 @@ describe('packageRepository.findPublishingHistory', () => {
     expect(packageVersion.count).toHaveBeenLastCalledWith({
       where: { version: '1.0.0', package: { name: 'my-extension' } },
     });
-    expect(history).toMatchObject({ nameOwnerId: 'user-1', nameHasPublished: false, versionTaken: true });
+    expect(history).toMatchObject({
+      nameOwnerId: 'user-1',
+      nameHasPublished: false,
+      versionTaken: true,
+    });
   });
 
   it('never takes a version when none is asked for', async () => {
     pkg.findUnique.mockResolvedValue({ authorId: 'user-1' });
     packageVersion.count.mockResolvedValue(5);
 
-    const history = await repository.findPublishingHistory(ctx, { name: 'my-extension', authorId: 'user-1' });
+    const history = await repository.findPublishingHistory(ctx, {
+      name: 'my-extension',
+      authorId: 'user-1',
+    });
 
     expect(history.versionTaken).toBe(false);
     expect(packageVersion.count).toHaveBeenCalledTimes(2);
@@ -87,7 +100,9 @@ describe('packageRepository.ensurePackage', () => {
   it('inserts without failing on an existing name and returns the row of the same author', async () => {
     pkg.findUniqueOrThrow.mockResolvedValue({ id: 'pkg-1', authorId: 'user-1' });
 
-    await expect(repository.ensurePackage(ctx, 'my-extension', 'user-1')).resolves.toEqual({ id: 'pkg-1' });
+    await expect(repository.ensurePackage(ctx, 'my-extension', 'user-1')).resolves.toEqual({
+      id: 'pkg-1',
+    });
     expect(pkg.createMany).toHaveBeenCalledWith({
       data: [{ name: 'my-extension', authorId: 'user-1' }],
       skipDuplicates: true,
@@ -97,7 +112,9 @@ describe('packageRepository.ensurePackage', () => {
   it('throws PackageNameTakenError when another author owns the name', async () => {
     pkg.findUniqueOrThrow.mockResolvedValue({ id: 'pkg-1', authorId: 'user-2' });
 
-    await expect(repository.ensurePackage(ctx, 'my-extension', 'user-1')).rejects.toBeInstanceOf(PackageNameTakenError);
+    await expect(repository.ensurePackage(ctx, 'my-extension', 'user-1')).rejects.toBeInstanceOf(
+      PackageNameTakenError,
+    );
   });
 });
 
@@ -136,7 +153,10 @@ describe('packageRepository.findVersionToPublish', () => {
   it.each(['pending', 'published'])('returns a %s version', async (status) => {
     packageVersion.findUniqueOrThrow.mockResolvedValue({ id: 'ver-1', status });
 
-    await expect(repository.findVersionToPublish(ctx, 'ver-1')).resolves.toEqual({ id: 'ver-1', status });
+    await expect(repository.findVersionToPublish(ctx, 'ver-1')).resolves.toEqual({
+      id: 'ver-1',
+      status,
+    });
   });
 
   it('returns null for an unpublished version, so it never comes back by itself', async () => {
@@ -162,7 +182,10 @@ describe('packageRepository.unpublish', () => {
     packageVersion.updateMany.mockResolvedValue({ count: 1 });
     packageVersion.findUniqueOrThrow.mockResolvedValue({ bundleHash: 'a', lockfileHash: 'b' });
 
-    await expect(repository.unpublish(ctx, 'ver-1')).resolves.toEqual({ bundleHash: 'a', lockfileHash: 'b' });
+    await expect(repository.unpublish(ctx, 'ver-1')).resolves.toEqual({
+      bundleHash: 'a',
+      lockfileHash: 'b',
+    });
     expect(packageVersion.updateMany).toHaveBeenCalledWith({
       where: { id: 'ver-1', status: 'published' },
       data: { status: 'unpublished' },

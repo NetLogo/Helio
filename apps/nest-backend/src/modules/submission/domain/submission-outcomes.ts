@@ -4,7 +4,10 @@ import type { TransitionData } from '#src/modules/submission/domain/submission.t
 export type Outcome = { to: SubmissionStatus; data: TransitionData };
 
 export function rejectedByScanner(verdict: { infected: true; signature: string }): Outcome {
-  return { to: 'failed', data: { scanResult: verdict, note: `Rejected by the virus scanner: ${verdict.signature}` } };
+  return {
+    to: 'failed',
+    data: { scanResult: verdict, note: `Rejected by the virus scanner: ${verdict.signature}` },
+  };
 }
 
 export function rejectedByValidator(result: Prisma.InputJsonValue): Outcome {

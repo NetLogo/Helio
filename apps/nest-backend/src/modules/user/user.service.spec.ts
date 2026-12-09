@@ -50,7 +50,10 @@ describe('userService', () => {
   describe('listModerators', () => {
     it('reads moderators and admins in the caller transaction', async () => {
       const ctx = Object.create(null) as TransactionContext;
-      const moderators = [makeUser({ systemRole: 'moderator' }), makeUser({ id: 'user-2', systemRole: 'admin' })];
+      const moderators = [
+        makeUser({ systemRole: 'moderator' }),
+        makeUser({ id: 'user-2', systemRole: 'admin' }),
+      ];
       userRepository.findByRoles.mockResolvedValue(moderators);
 
       await expect(service.listModerators(ctx)).resolves.toBe(moderators);

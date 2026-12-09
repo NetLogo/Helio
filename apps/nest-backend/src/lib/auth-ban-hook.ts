@@ -10,5 +10,7 @@ export async function cancelOpenSubmissionsOnBan(
   { transactionManager, submissionRepository }: BanHookDependencies,
 ): Promise<void> {
   if (user.banned !== true) return;
-  await transactionManager.run(async (ctx) => submissionRepository.cancelOpenByAuthor(ctx, user.id));
+  await transactionManager.run(async (ctx) =>
+    submissionRepository.cancelOpenByAuthor(ctx, user.id),
+  );
 }

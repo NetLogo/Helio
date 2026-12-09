@@ -2,7 +2,10 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import type { SubmissionStatus } from '#prisma/index';
 import workersConfig from '#src/config/workers.ts';
 import { generateObjectKey } from '#src/modules/file/domain/object-key.ts';
-import { PackageNameTakenError, PackageVersionTakenError } from '#src/modules/package/domain/package.errors.ts';
+import {
+  PackageNameTakenError,
+  PackageVersionTakenError,
+} from '#src/modules/package/domain/package.errors.ts';
 import type { PublishingHistory } from '#src/modules/package/domain/package.types.ts';
 import type { SubmissionRecord } from '#src/modules/submission/database/submission.repository.ts';
 import {
@@ -11,7 +14,11 @@ import {
   SubmissionConflictError,
   SubmissionNotFoundError,
 } from '#src/modules/submission/domain/submission.errors.ts';
-import type { BundleUpload, NewSubmissionInput, Viewer } from '#src/modules/submission/domain/submission.types.ts';
+import type {
+  BundleUpload,
+  NewSubmissionInput,
+  Viewer,
+} from '#src/modules/submission/domain/submission.types.ts';
 import makeSubmissionMapper from '#src/modules/submission/submission.mapper.ts';
 import makeSubmissionService from '#src/modules/submission/submission.service.ts';
 import { mockPort } from '#src/shared/test/mock-port.ts';
@@ -30,7 +37,11 @@ const input: NewSubmissionInput = {
   license: 'MIT',
 };
 
-const bundle: BundleUpload = { filename: 'bundle.zip', buffer: Buffer.from('zip'), contentType: 'application/zip' };
+const bundle: BundleUpload = {
+  filename: 'bundle.zip',
+  buffer: Buffer.from('zip'),
+  contentType: 'application/zip',
+};
 
 const freshHistory: PublishingHistory = {
   nameOwnerId: null,
@@ -73,8 +84,9 @@ function setup() {
   const submissionRepository = mockPort<Dependencies['submissionRepository']>();
   const submissionMailService = mockPort<Dependencies['submissionMailService']>();
   fileService.upload.mockResolvedValue({ hash: bundleHash });
-  fileService.getUrl.mockImplementation(async (key: string, { downloadName }: { downloadName: string }) =>
-    `https://private.test/${key}?name=${downloadName}`,
+  fileService.getUrl.mockImplementation(
+    async (key: string, { downloadName }: { downloadName: string }) =>
+      `https://private.test/${key}?name=${downloadName}`,
   );
   packageService.findPublishingHistory.mockResolvedValue(freshHistory);
   submissionRepository.countOpen.mockResolvedValue(0);
@@ -90,7 +102,14 @@ function setup() {
     submissionMailService,
     submissionMapper: makeSubmissionMapper(),
   } as never);
-  return { service, jobQueue, fileService, packageService, submissionRepository, submissionMailService };
+  return {
+    service,
+    jobQueue,
+    fileService,
+    packageService,
+    submissionRepository,
+    submissionMailService,
+  };
 }
 
 let deps: ReturnType<typeof setup>;
@@ -105,7 +124,12 @@ describe('submissionService.create', () => {
 
     expect(deps.fileService.upload).toHaveBeenCalledWith(bundle);
     const [, data] = deps.submissionRepository.insert.mock.calls[0] ?? [];
-    expect(data).toMatchObject({ authorId: 'user-1', name: 'my-extension', contributors: 'Ada, Grace', bundleHash });
+    expect(data).toMatchObject({
+      authorId: 'user-1',
+      name: 'my-extension',
+      contributors: 'Ada, Grace',
+      bundleHash,
+    });
     expect(deps.jobQueue.sendTx).toHaveBeenCalledWith(
       expect.anything(),
       workersConfig.processSubmission.queueName,
@@ -118,17 +142,26 @@ describe('submissionService.create', () => {
   });
 
   it('fails a second open submission by a newcomer with NewcomerOpenLimitError and no row', async () => {
-    deps.submissionRepository.countOpen.mockImplementation(async (_ctx, by: object) => ('authorId' in by ? 1 : 0));
+    deps.submissionRepository.countOpen.mockImplementation(async (_ctx, by: object) =>
+      'authorId' in by ? 1 : 0,
+    );
 
-    await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(NewcomerOpenLimitError);
+    await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(
+      NewcomerOpenLimitError,
+    );
     expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
     expect(deps.jobQueue.sendTx).not.toHaveBeenCalled();
   });
 
   it("fails a submission for another author's name with PackageNameTakenError and no row", async () => {
-    deps.packageService.findPublishingHistory.mockResolvedValue({ ...freshHistory, nameOwnerId: 'user-2' });
+    deps.packageService.findPublishingHistory.mockResolvedValue({
+      ...freshHistory,
+      nameOwnerId: 'user-2',
+    });
 
-    await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(PackageNameTakenError);
+    await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(
+      PackageNameTakenError,
+    );
     expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
   });
 
@@ -139,7 +172,9 @@ describe('submissionService.create', () => {
       versionTaken: true,
     });
 
-    await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(PackageVersionTakenError);
+    await expect(deps.service.create('user-1', input, bundle)).rejects.toBeInstanceOf(
+      PackageVersionTakenError,
+    );
     expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
   });
 });
@@ -147,12 +182,27 @@ describe('submissionService.create', () => {
 describe('submissionService.list', () => {
   it('passes the viewer scope and filters to the repository and maps every row', async () => {
     const viewer: Viewer = { id: 'user-1', systemRole: 'user' };
-    const params = { limit: 10, page: 0, offset: 0, orderBy: { field: 'createdAt', param: 'desc' as const } };
-    deps.submissionRepository.list.mockResolvedValue({ count: 1, limit: 10, page: 0, data: [makeRecord()] });
+    const params = {
+      limit: 10,
+      page: 0,
+      offset: 0,
+      orderBy: { field: 'createdAt', param: 'desc' as const },
+    };
+    deps.submissionRepository.list.mockResolvedValue({
+      count: 1,
+      limit: 10,
+      page: 0,
+      data: [makeRecord()],
+    });
 
     const page = await deps.service.list(viewer, { status: 'in_review' }, params as never);
 
-    expect(deps.submissionRepository.list).toHaveBeenCalledWith(expect.anything(), viewer, { status: 'in_review' }, params);
+    expect(deps.submissionRepository.list).toHaveBeenCalledWith(
+      expect.anything(),
+      viewer,
+      { status: 'in_review' },
+      params,
+    );
     expect(page.count).toBe(1);
     expect(page.data[0]?.author).toEqual({ id: 'user-1', name: 'Ada' });
   });
@@ -164,7 +214,9 @@ describe('submissionService.findById', () => {
   it('is SubmissionNotFoundError when the row is missing or out of scope', async () => {
     deps.submissionRepository.findById.mockResolvedValue(null);
 
-    await expect(deps.service.findById(viewer, 'submission-1')).rejects.toBeInstanceOf(SubmissionNotFoundError);
+    await expect(deps.service.findById(viewer, 'submission-1')).rejects.toBeInstanceOf(
+      SubmissionNotFoundError,
+    );
   });
 
   it('presigns the bundle and lockfile under readable download names', async () => {
@@ -172,12 +224,18 @@ describe('submissionService.findById', () => {
 
     const detail = await deps.service.findById(viewer, 'submission-1');
 
-    expect(detail.bundleUrl).toBe(`https://private.test/${generateObjectKey(bundleHash)}?name=my-extension-1.0.0.zip`);
-    expect(detail.lockfileUrl).toBe(`https://private.test/${generateObjectKey(lockfileHash)}?name=lockfile.json`);
+    expect(detail.bundleUrl).toBe(
+      `https://private.test/${generateObjectKey(bundleHash)}?name=my-extension-1.0.0.zip`,
+    );
+    expect(detail.lockfileUrl).toBe(
+      `https://private.test/${generateObjectKey(lockfileHash)}?name=lockfile.json`,
+    );
   });
 
   it('has no lockfile URL before processing stores one', async () => {
-    deps.submissionRepository.findById.mockResolvedValue(makeRecord({ status: 'pending', lockfileHash: null }));
+    deps.submissionRepository.findById.mockResolvedValue(
+      makeRecord({ status: 'pending', lockfileHash: null }),
+    );
 
     const detail = await deps.service.findById(viewer, 'submission-1');
 
@@ -194,11 +252,16 @@ describe('submissionService.approve', () => {
 
     const entity = await deps.service.approve('submission-1', 'mod-1', 'nice');
 
-    expect(deps.submissionRepository.transition).toHaveBeenCalledWith(expect.anything(), 'submission-1', 'approved', {
-      decidedById: 'mod-1',
-      decidedAt: expect.any(Date),
-      note: 'nice',
-    });
+    expect(deps.submissionRepository.transition).toHaveBeenCalledWith(
+      expect.anything(),
+      'submission-1',
+      'approved',
+      {
+        decidedById: 'mod-1',
+        decidedAt: expect.any(Date),
+        note: 'nice',
+      },
+    );
     expect(deps.packageService.publish).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ submissionId: 'submission-1', bundleHash, lockfileHash }),
@@ -212,7 +275,9 @@ describe('submissionService.approve', () => {
     async (status) => {
       deps.submissionRepository.findByIdOrThrow.mockResolvedValue(makeRecord({ status }));
 
-      await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(SubmissionConflictError);
+      await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(
+        SubmissionConflictError,
+      );
       expect(deps.submissionRepository.transition).not.toHaveBeenCalled();
       expect(deps.packageService.publish).not.toHaveBeenCalled();
       expect(deps.submissionMailService.notify).not.toHaveBeenCalled();
@@ -224,24 +289,34 @@ describe('submissionService.approve', () => {
       makeRecord({ author: { id: 'user-1', name: 'Ada', banned: true } }),
     );
 
-    await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(AuthorBannedError);
+    await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(
+      AuthorBannedError,
+    );
     expect(deps.submissionRepository.transition).not.toHaveBeenCalled();
   });
 
   it('propagates the conflict of a second moderator who lost the guarded update', async () => {
     deps.submissionRepository.findByIdOrThrow.mockResolvedValue(makeRecord());
-    deps.submissionRepository.transition.mockRejectedValue(new SubmissionConflictError('submission-1', 'approved'));
+    deps.submissionRepository.transition.mockRejectedValue(
+      new SubmissionConflictError('submission-1', 'approved'),
+    );
 
-    await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(SubmissionConflictError);
+    await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(
+      SubmissionConflictError,
+    );
     expect(deps.packageService.publish).not.toHaveBeenCalled();
   });
 
   it('is a 409 with no email when the version is already taken at publish', async () => {
     deps.submissionRepository.findByIdOrThrow.mockResolvedValue(makeRecord());
     deps.submissionRepository.transition.mockResolvedValue(makeRecord({ status: 'approved' }));
-    deps.packageService.publish.mockRejectedValue(new PackageVersionTakenError('my-extension', '1.0.0'));
+    deps.packageService.publish.mockRejectedValue(
+      new PackageVersionTakenError('my-extension', '1.0.0'),
+    );
 
-    await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(PackageVersionTakenError);
+    await expect(deps.service.approve('submission-1', 'mod-1')).rejects.toBeInstanceOf(
+      PackageVersionTakenError,
+    );
     expect(deps.submissionMailService.notify).not.toHaveBeenCalled();
   });
 });
@@ -249,15 +324,22 @@ describe('submissionService.approve', () => {
 describe('submissionService.reject', () => {
   it('moves in_review to rejected with the note and emails the submitter', async () => {
     deps.submissionRepository.findByIdOrThrow.mockResolvedValue(makeRecord());
-    deps.submissionRepository.transition.mockResolvedValue(makeRecord({ status: 'rejected', note: 'no' }));
+    deps.submissionRepository.transition.mockResolvedValue(
+      makeRecord({ status: 'rejected', note: 'no' }),
+    );
 
     const entity = await deps.service.reject('submission-1', 'mod-1', 'no');
 
-    expect(deps.submissionRepository.transition).toHaveBeenCalledWith(expect.anything(), 'submission-1', 'rejected', {
-      decidedById: 'mod-1',
-      decidedAt: expect.any(Date),
-      note: 'no',
-    });
+    expect(deps.submissionRepository.transition).toHaveBeenCalledWith(
+      expect.anything(),
+      'submission-1',
+      'rejected',
+      {
+        decidedById: 'mod-1',
+        decidedAt: expect.any(Date),
+        note: 'no',
+      },
+    );
     expect(deps.submissionMailService.notify).toHaveBeenCalledOnce();
     expect(entity.status).toBe('rejected');
   });
@@ -267,7 +349,9 @@ describe('submissionService.reject', () => {
     async (status) => {
       deps.submissionRepository.findByIdOrThrow.mockResolvedValue(makeRecord({ status }));
 
-      await expect(deps.service.reject('submission-1', 'mod-1', 'no')).rejects.toBeInstanceOf(SubmissionConflictError);
+      await expect(deps.service.reject('submission-1', 'mod-1', 'no')).rejects.toBeInstanceOf(
+        SubmissionConflictError,
+      );
       expect(deps.submissionRepository.transition).not.toHaveBeenCalled();
       expect(deps.submissionMailService.notify).not.toHaveBeenCalled();
     },
@@ -283,7 +367,11 @@ describe('submissionService.cancel', () => {
 
       const entity = await deps.service.cancel('submission-1', 'user-1');
 
-      expect(deps.submissionRepository.cancel).toHaveBeenCalledWith(expect.anything(), 'submission-1', 'user-1');
+      expect(deps.submissionRepository.cancel).toHaveBeenCalledWith(
+        expect.anything(),
+        'submission-1',
+        'user-1',
+      );
       expect(deps.submissionMailService.notify).not.toHaveBeenCalled();
       expect(entity.status).toBe('canceled');
     },
@@ -294,15 +382,21 @@ describe('submissionService.cancel', () => {
     async (status) => {
       deps.submissionRepository.findByIdOrThrow.mockResolvedValue(makeRecord({ status }));
 
-      await expect(deps.service.cancel('submission-1', 'user-1')).rejects.toBeInstanceOf(SubmissionConflictError);
+      await expect(deps.service.cancel('submission-1', 'user-1')).rejects.toBeInstanceOf(
+        SubmissionConflictError,
+      );
       expect(deps.submissionRepository.cancel).not.toHaveBeenCalled();
     },
   );
 
   it("propagates the repository's conflict when the actor is not the author", async () => {
     deps.submissionRepository.findByIdOrThrow.mockResolvedValue(makeRecord());
-    deps.submissionRepository.cancel.mockRejectedValue(new SubmissionConflictError('submission-1', 'canceled'));
+    deps.submissionRepository.cancel.mockRejectedValue(
+      new SubmissionConflictError('submission-1', 'canceled'),
+    );
 
-    await expect(deps.service.cancel('submission-1', 'user-2')).rejects.toBeInstanceOf(SubmissionConflictError);
+    await expect(deps.service.cancel('submission-1', 'user-2')).rejects.toBeInstanceOf(
+      SubmissionConflictError,
+    );
   });
 });

@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 
 import { SubmissionStatus } from '#prisma/index';
-import { canTransition, submissionTransitions } from '#src/modules/submission/domain/submission-state.ts';
+import {
+  canTransition,
+  submissionTransitions,
+} from '#src/modules/submission/domain/submission-state.ts';
 
 const statuses = Object.values(SubmissionStatus);
 const sources = new Set(Object.values(submissionTransitions).flat());

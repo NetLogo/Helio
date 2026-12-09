@@ -38,14 +38,18 @@ describe('processing service contract', () => {
 
   it('accepts { lockfile, result } as a 2xx body', async () => {
     fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ lockfile: '{"a":1}', result: { nested: { list: [1, 'two', null] } } })),
+      new Response(
+        JSON.stringify({ lockfile: '{"a":1}', result: { nested: { list: [1, 'two', null] } } }),
+      ),
     );
 
     await expect(processInput()).resolves.toMatchObject({ ok: true, lockfile: '{"a":1}' });
   });
 
   it('reads 422 { result } as the rejection', async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ result: { reason: 'invalid' } }), { status: 422 }));
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ result: { reason: 'invalid' } }), { status: 422 }),
+    );
 
     await expect(processInput()).resolves.toEqual({ ok: false, result: { reason: 'invalid' } });
   });

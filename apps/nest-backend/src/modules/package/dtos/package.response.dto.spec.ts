@@ -83,12 +83,13 @@ describe('packagePaginatedResponseSchema', () => {
 });
 
 describe('packageAvailabilityResponseDtoSchema', () => {
-  it.each([{ name: 'available' }, { name: 'owned', version: 'free' }, { name: 'taken', version: 'taken' }])(
-    'accepts %o',
-    (availability) => {
-      expect(Value.Check(packageAvailabilityResponseDtoSchema, availability)).toBe(true);
-    },
-  );
+  it.each([
+    { name: 'available' },
+    { name: 'owned', version: 'free' },
+    { name: 'taken', version: 'taken' },
+  ])('accepts %o', (availability) => {
+    expect(Value.Check(packageAvailabilityResponseDtoSchema, availability)).toBe(true);
+  });
 
   it('rejects a name state the service never returns', () => {
     expect(Value.Check(packageAvailabilityResponseDtoSchema, { name: 'free' })).toBe(false);

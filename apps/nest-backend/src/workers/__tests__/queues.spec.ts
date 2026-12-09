@@ -12,10 +12,13 @@ function makeBoss(storedPolicies: Record<string, QueuePolicy> = {}) {
   const created = new Map<string, QueuePolicy>();
   const stub = {
     createQueue: vi.fn(async (name: string, options?: { policy?: QueuePolicy }) => {
-      if (!created.has(name)) created.set(name, storedPolicies[name] ?? options?.policy ?? 'standard');
+      if (!created.has(name))
+        created.set(name, storedPolicies[name] ?? options?.policy ?? 'standard');
     }),
     updateQueue: vi.fn().mockResolvedValue(undefined),
-    getQueue: vi.fn(async (name: string) => (created.has(name) ? { name, policy: created.get(name) } : null)),
+    getQueue: vi.fn(async (name: string) =>
+      created.has(name) ? { name, policy: created.get(name) } : null,
+    ),
     subscribe: vi.fn().mockResolvedValue(undefined),
   };
   return { boss: stub as unknown as PgBoss, stub };
@@ -50,10 +53,7 @@ describe('upsertQueueWithDeadLetter', () => {
 
     await upsertQueueWithDeadLetter(boss, queueConfig);
 
-    expect(stub.updateQueue).toHaveBeenCalledWith(
-      'send-email-dead',
-      workersConfig.deadLetter,
-    );
+    expect(stub.updateQueue).toHaveBeenCalledWith('send-email-dead', workersConfig.deadLetter);
     expect(stub.updateQueue).toHaveBeenCalledWith('send-email', queueOptions);
   });
 
@@ -67,7 +67,8 @@ describe('upsertQueueWithDeadLetter', () => {
       policy: 'stately',
     });
     expect(stub.updateQueue).toHaveBeenCalledWith('process-submission', statelyOptions);
-    for (const [, options] of stub.updateQueue.mock.calls) expect(options).not.toHaveProperty('policy');
+    for (const [, options] of stub.updateQueue.mock.calls)
+      expect(options).not.toHaveProperty('policy');
   });
 
   it('fails with a named error when an existing queue has another policy', async () => {

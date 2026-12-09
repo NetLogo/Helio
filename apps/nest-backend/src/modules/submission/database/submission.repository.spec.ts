@@ -22,7 +22,12 @@ const ctx = {} as TransactionContext;
 const repository = makeSubmissionRepository();
 const user: Viewer = { id: 'user-1', systemRole: 'user' };
 const moderator: Viewer = { id: 'moderator-1', systemRole: 'moderator' };
-const page = { limit: 20, page: 0, offset: 0, orderBy: { field: 'createdAt', param: 'desc' as const } };
+const page = {
+  limit: 20,
+  page: 0,
+  offset: 0,
+  orderBy: { field: 'createdAt', param: 'desc' as const },
+};
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -33,7 +38,9 @@ describe('submissionRepository.transition', () => {
     submission.updateMany.mockResolvedValue({ count: 1 });
     submission.findUniqueOrThrow.mockResolvedValue({ id: 'sub-1', status: 'approved' });
 
-    const record = await repository.transition(ctx, 'sub-1', 'approved', { decidedById: 'moderator-1' });
+    const record = await repository.transition(ctx, 'sub-1', 'approved', {
+      decidedById: 'moderator-1',
+    });
 
     expect(submission.updateMany).toHaveBeenCalledWith({
       where: { id: 'sub-1', status: { in: ['in_review'] } },
@@ -45,7 +52,9 @@ describe('submissionRepository.transition', () => {
   it('throws SubmissionConflictError and reads nothing back when no row is in an allowed source', async () => {
     submission.updateMany.mockResolvedValue({ count: 0 });
 
-    await expect(repository.transition(ctx, 'sub-1', 'approved')).rejects.toBeInstanceOf(SubmissionConflictError);
+    await expect(repository.transition(ctx, 'sub-1', 'approved')).rejects.toBeInstanceOf(
+      SubmissionConflictError,
+    );
     expect(submission.updateMany).toHaveBeenCalledTimes(1);
     expect(submission.findUniqueOrThrow).not.toHaveBeenCalled();
   });
@@ -55,9 +64,15 @@ describe('submissionRepository.cancel', () => {
   it("puts the author in the WHERE, so another user's cancel is a conflict", async () => {
     submission.updateMany.mockResolvedValue({ count: 0 });
 
-    await expect(repository.cancel(ctx, 'sub-1', 'user-2')).rejects.toBeInstanceOf(SubmissionConflictError);
+    await expect(repository.cancel(ctx, 'sub-1', 'user-2')).rejects.toBeInstanceOf(
+      SubmissionConflictError,
+    );
     expect(submission.updateMany).toHaveBeenCalledWith({
-      where: { authorId: 'user-2', id: 'sub-1', status: { in: ['pending', 'processing', 'in_review'] } },
+      where: {
+        authorId: 'user-2',
+        id: 'sub-1',
+        status: { in: ['pending', 'processing', 'in_review'] },
+      },
       data: { status: 'canceled' },
     });
     expect(submission.findUniqueOrThrow).not.toHaveBeenCalled();
@@ -78,14 +93,17 @@ describe('submissionRepository.cancelOpenByAuthor', () => {
 });
 
 describe('submissionRepository.countOpen', () => {
-  it.each([{ authorId: 'user-1' }, { name: 'my-extension' }])('counts open statuses only by %o', async (by) => {
-    submission.count.mockResolvedValue(3);
+  it.each([{ authorId: 'user-1' }, { name: 'my-extension' }])(
+    'counts open statuses only by %o',
+    async (by) => {
+      submission.count.mockResolvedValue(3);
 
-    await expect(repository.countOpen(ctx, by)).resolves.toBe(3);
-    expect(submission.count).toHaveBeenCalledWith({
-      where: { ...by, status: { in: ['pending', 'processing', 'in_review'] } },
-    });
-  });
+      await expect(repository.countOpen(ctx, by)).resolves.toBe(3);
+      expect(submission.count).toHaveBeenCalledWith({
+        where: { ...by, status: { in: ['pending', 'processing', 'in_review'] } },
+      });
+    },
+  );
 });
 
 describe('submissionRepository.list', () => {
@@ -105,7 +123,9 @@ describe('submissionRepository.list', () => {
   it("lets a moderator see and filter every author's submissions", async () => {
     await repository.list(ctx, moderator, { authorId: 'user-2' }, page);
 
-    expect(submission.findMany.mock.calls[0]![0].where).toEqual({ AND: [{}, { authorId: 'user-2' }] });
+    expect(submission.findMany.mock.calls[0]![0].where).toEqual({
+      AND: [{}, { authorId: 'user-2' }],
+    });
   });
 
   it('pages newest first', async () => {
@@ -114,7 +134,11 @@ describe('submissionRepository.list', () => {
 
     const result = await repository.list(ctx, user, {}, { ...page, page: 2, offset: 40 });
 
-    expect(submission.findMany.mock.calls[0]![0]).toMatchObject({ orderBy: { createdAt: 'desc' }, take: 20, skip: 40 });
+    expect(submission.findMany.mock.calls[0]![0]).toMatchObject({
+      orderBy: { createdAt: 'desc' },
+      take: 20,
+      skip: 40,
+    });
     expect(result).toEqual({ count: 41, limit: 20, page: 2, data: [{ id: 'sub-1' }] });
   });
 });
@@ -124,7 +148,9 @@ describe('submissionRepository.findById', () => {
     submission.findFirst.mockResolvedValue(null);
 
     await expect(repository.findById(ctx, user, 'sub-1')).resolves.toBeNull();
-    expect(submission.findFirst.mock.calls[0]![0].where).toEqual({ AND: [{ authorId: 'user-1' }, { id: 'sub-1' }] });
+    expect(submission.findFirst.mock.calls[0]![0].where).toEqual({
+      AND: [{ authorId: 'user-1' }, { id: 'sub-1' }],
+    });
   });
 
   it('reads any submission for a moderator', async () => {

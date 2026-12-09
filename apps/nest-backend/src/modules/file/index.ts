@@ -6,7 +6,9 @@ declare global {
   export interface Dependencies {
     fileDomain: ReturnType<typeof fileDomain>;
     fileService: ReturnType<typeof import('#src/modules/file/file.service.ts').default>;
-    fileReconcilerService: ReturnType<typeof import('#src/modules/file/file-reconciler.service.ts').default>;
+    fileReconcilerService: ReturnType<
+      typeof import('#src/modules/file/file-reconciler.service.ts').default
+    >;
     publicBucketUrl: string;
   }
 }

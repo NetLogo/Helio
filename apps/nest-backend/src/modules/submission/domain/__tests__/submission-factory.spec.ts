@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 
 import type { Submission } from '#prisma/index';
-import { newSubmission, toPublishInput } from '#src/modules/submission/domain/submission-factory.ts';
+import {
+  newSubmission,
+  toPublishInput,
+} from '#src/modules/submission/domain/submission-factory.ts';
 import type { NewSubmissionInput } from '#src/modules/submission/domain/submission.types.ts';
 import { UnexpectedBehaviorException } from '#src/shared/exceptions/index.ts';
 
@@ -43,7 +46,9 @@ function buildRecord(overrides: Partial<Submission> = {}): Submission {
 
 describe('newSubmission', () => {
   it('joins the contributors into the stored column', () => {
-    expect(newSubmission('author-1', input, 'a'.repeat(64)).contributors).toBe('Ada Lovelace, Alan Turing');
+    expect(newSubmission('author-1', input, 'a'.repeat(64)).contributors).toBe(
+      'Ada Lovelace, Alan Turing',
+    );
   });
 
   it('stores a missing homepage as null', () => {
@@ -51,7 +56,11 @@ describe('newSubmission', () => {
   });
 
   it('keeps a given homepage', () => {
-    const created = newSubmission('author-1', { ...input, homepage: 'https://example.org' }, 'a'.repeat(64));
+    const created = newSubmission(
+      'author-1',
+      { ...input, homepage: 'https://example.org' },
+      'a'.repeat(64),
+    );
 
     expect(created.homepage).toBe('https://example.org');
   });
@@ -59,7 +68,11 @@ describe('newSubmission', () => {
   it('sets the author and the bundle, and leaves the status to the schema default', () => {
     const created = newSubmission('author-1', input, 'a'.repeat(64));
 
-    expect(created).toMatchObject({ authorId: 'author-1', bundleHash: 'a'.repeat(64), name: 'nw-ext' });
+    expect(created).toMatchObject({
+      authorId: 'author-1',
+      bundleHash: 'a'.repeat(64),
+      name: 'nw-ext',
+    });
     expect(created.status).toBeUndefined();
     expect(created.id).toEqual(expect.any(String));
   });
@@ -84,6 +97,8 @@ describe('toPublishInput', () => {
   });
 
   it('throws a server error for a record without a lockfile', () => {
-    expect(() => toPublishInput(buildRecord({ lockfileHash: null }))).toThrow(UnexpectedBehaviorException);
+    expect(() => toPublishInput(buildRecord({ lockfileHash: null }))).toThrow(
+      UnexpectedBehaviorException,
+    );
   });
 });

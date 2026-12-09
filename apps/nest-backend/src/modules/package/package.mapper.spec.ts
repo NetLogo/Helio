@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import packageMapper from '#src/modules/package/package.mapper.ts';
-import type { PackageDetail, PackageVersionDetail } from '#src/modules/package/domain/package.types.ts';
+import type {
+  PackageDetail,
+  PackageVersionDetail,
+} from '#src/modules/package/domain/package.types.ts';
 
 const mapper = packageMapper();
 
@@ -32,9 +35,12 @@ describe('packageMapper', () => {
       expect(response.lockfileUrl).toBe(lockfileUrl);
     });
 
-    it.each(['1.0', '1.0.0', '2.1.0-beta+build.7'])('passes the version string %s through untouched', (version) => {
-      expect(mapper.toVersionResponse(makeVersion({ version })).version).toBe(version);
-    });
+    it.each(['1.0', '1.0.0', '2.1.0-beta+build.7'])(
+      'passes the version string %s through untouched',
+      (version) => {
+        expect(mapper.toVersionResponse(makeVersion({ version })).version).toBe(version);
+      },
+    );
 
     it('serialises publishedAt as an ISO string', () => {
       expect(mapper.toVersionResponse(makeVersion()).publishedAt).toBe('2026-12-01T10:00:00.000Z');

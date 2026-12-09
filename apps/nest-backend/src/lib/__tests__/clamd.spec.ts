@@ -49,7 +49,10 @@ describe('makeClamdScanner', () => {
     it('reports a clean bundle for stream: OK', async () => {
       const clamd = await startFakeClamd(replies.clean);
 
-      const verdict = await scannerFor(clamd.port).scan(Buffer.from('bundle'), new AbortController().signal);
+      const verdict = await scannerFor(clamd.port).scan(
+        Buffer.from('bundle'),
+        new AbortController().signal,
+      );
 
       expect(verdict).toEqual({ infected: false });
     });
@@ -57,7 +60,10 @@ describe('makeClamdScanner', () => {
     it('reports the signature for stream: <name> FOUND', async () => {
       const clamd = await startFakeClamd(replies.infected);
 
-      const verdict = await scannerFor(clamd.port).scan(Buffer.from('bundle'), new AbortController().signal);
+      const verdict = await scannerFor(clamd.port).scan(
+        Buffer.from('bundle'),
+        new AbortController().signal,
+      );
 
       expect(verdict).toEqual({ infected: true, signature: 'Eicar-Test-Signature' });
     });
@@ -108,7 +114,9 @@ describe('makeClamdScanner', () => {
     it('resolves when clamd answers PONG', async () => {
       const clamd = await startFakeClamd(replies.pong);
 
-      await expect(scannerFor(clamd.port).ping(new AbortController().signal)).resolves.toBeUndefined();
+      await expect(
+        scannerFor(clamd.port).ping(new AbortController().signal),
+      ).resolves.toBeUndefined();
       expect(clamd.received().toString()).toBe('nPING\n');
     });
 

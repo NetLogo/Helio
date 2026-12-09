@@ -86,8 +86,14 @@ beforeEach(() => {
 describe('fileReconcilerService.reconcile', () => {
   it('never deletes an object referenced by a published version', async () => {
     deps.packageRepository.listReferencedHashes.mockResolvedValue([makeVersion()]);
-    deps.fileService.listPublic.mockResolvedValue([storedObject(hash('a')), storedObject(hash('b'))]);
-    deps.fileService.listPrivate.mockResolvedValue([storedObject(hash('a')), storedObject(hash('b'))]);
+    deps.fileService.listPublic.mockResolvedValue([
+      storedObject(hash('a')),
+      storedObject(hash('b')),
+    ]);
+    deps.fileService.listPrivate.mockResolvedValue([
+      storedObject(hash('a')),
+      storedObject(hash('b')),
+    ]);
 
     await deps.service.reconcile(now);
 
@@ -97,8 +103,19 @@ describe('fileReconcilerService.reconcile', () => {
 
   it('deletes a public object no published or pending version references', async () => {
     deps.packageRepository.listReferencedHashes.mockResolvedValue([
-      makeVersion({ id: 'version-2', status: 'unpublished', bundleHash: hash('c'), lockfileHash: hash('d') }),
-      makeVersion({ id: 'version-3', status: 'pending', bundleHash: hash('e'), lockfileHash: hash('f'), createdAt: fresh }),
+      makeVersion({
+        id: 'version-2',
+        status: 'unpublished',
+        bundleHash: hash('c'),
+        lockfileHash: hash('d'),
+      }),
+      makeVersion({
+        id: 'version-3',
+        status: 'pending',
+        bundleHash: hash('e'),
+        lockfileHash: hash('f'),
+        createdAt: fresh,
+      }),
     ]);
     deps.fileService.listPublic.mockResolvedValue([
       storedObject(hash('c')),
@@ -127,7 +144,9 @@ describe('fileReconcilerService.reconcile', () => {
   });
 
   it('deletes a private object past the grace period that no version or submission references', async () => {
-    deps.packageRepository.listReferencedHashes.mockResolvedValue([makeVersion({ status: 'unpublished' })]);
+    deps.packageRepository.listReferencedHashes.mockResolvedValue([
+      makeVersion({ status: 'unpublished' }),
+    ]);
     deps.submissionRepository.listReferencedHashes.mockResolvedValue(new Set([hash('c')]));
     deps.fileService.listPrivate.mockResolvedValue([
       storedObject(hash('a')),
@@ -144,7 +163,9 @@ describe('fileReconcilerService.reconcile', () => {
 
   it('copies again a published version whose public object is missing', async () => {
     deps.packageRepository.listReferencedHashes.mockResolvedValue([makeVersion()]);
-    deps.fileService.existsPublic.mockImplementation(async (key: string) => key !== generateObjectKey(hash('b')));
+    deps.fileService.existsPublic.mockImplementation(
+      async (key: string) => key !== generateObjectKey(hash('b')),
+    );
 
     const counts = await deps.service.reconcile(now);
 
@@ -168,7 +189,9 @@ describe('fileReconcilerService.reconcile', () => {
 
     const counts = await deps.service.reconcile(now);
 
-    expect(deps.jobQueue.sendTx.mock.calls.map((call) => call[2])).toEqual([{ versionId: 'stale' }]);
+    expect(deps.jobQueue.sendTx.mock.calls.map((call) => call[2])).toEqual([
+      { versionId: 'stale' },
+    ]);
     expect(deps.fileService.existsPublic).not.toHaveBeenCalled();
     expect(counts.requeued).toBe(1);
   });
@@ -176,7 +199,12 @@ describe('fileReconcilerService.reconcile', () => {
   it('makes no storage call inside the read transaction', async () => {
     deps.packageRepository.listReferencedHashes.mockResolvedValue([
       makeVersion(),
-      makeVersion({ id: 'version-2', status: 'pending', bundleHash: hash('c'), lockfileHash: hash('d') }),
+      makeVersion({
+        id: 'version-2',
+        status: 'pending',
+        bundleHash: hash('c'),
+        lockfileHash: hash('d'),
+      }),
     ]);
     deps.fileService.listPublic.mockImplementation(async () => {
       if (deps.state.inTransaction) deps.state.storageCallsInTransaction += 1;

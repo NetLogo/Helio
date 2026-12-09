@@ -18,7 +18,7 @@ services:
     environment:
       - PGDATA=/var/lib/postgresql/16/docker
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
       interval: 5s
       timeout: 3s
       retries: 5
@@ -27,17 +27,17 @@ services:
 
   seaweedfs:
     image: chrislusf/seaweedfs:4.27
-    command: "mini -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -s3.defaultFileMode=0644 -ip.bind=0.0.0.0"
+    command: 'mini -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -s3.defaultFileMode=0644 -ip.bind=0.0.0.0'
     ports:
-      - 9333:9333   # master
-      - 8080:8080   # volume
-      - 8888:8888   # filer
-      - 8333:8333   # S3
+      - 9333:9333 # master
+      - 8080:8080 # volume
+      - 8888:8888 # filer
+      - 8333:8333 # S3
     volumes:
       - ${XDG_DATA_HOME:-$HOME/.local/share}/com.netlogo.nest/seaweedfs/data:/data
       - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:8888/"]
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:8888/']
       interval: 5s
       timeout: 3s
       retries: 10
@@ -50,7 +50,7 @@ services:
       - 1025:1025 # SMTP
       - 8025:8025 # Web UI
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:8025/api/v1/info"]
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:8025/api/v1/info']
       interval: 10s
       timeout: 3s
       retries: 5
@@ -63,14 +63,14 @@ services:
 
   processing-stub:
     image: node:24-alpine
-    command: ["node", "/stub/server.mjs"]
+    command: ['node', '/stub/server.mjs']
     init: true
     ports:
       - 4010:4010
     volumes:
       - ./docker/processing-stub:/stub:ro
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:4010/requests"]
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:4010/requests']
       interval: 5s
       timeout: 3s
       retries: 5

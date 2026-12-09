@@ -32,7 +32,10 @@ function makeUser(overrides: Partial<UserEntity>): UserEntity {
   };
 }
 
-function makeRecord(status: SubmissionStatus, overrides: Partial<SubmissionRecord> = {}): SubmissionRecord {
+function makeRecord(
+  status: SubmissionStatus,
+  overrides: Partial<SubmissionRecord> = {},
+): SubmissionRecord {
   return {
     id: 'sub-1',
     status,
@@ -87,7 +90,10 @@ describe('submissionMailService', () => {
   it('asks every moderator to review a submission that reaches in_review', async () => {
     await service.notify(makeRecord('in_review'), ctx);
 
-    expect(listEnqueued().map((mail) => mail.to)).toEqual(['mod@example.test', 'admin@example.test']);
+    expect(listEnqueued().map((mail) => mail.to)).toEqual([
+      'mod@example.test',
+      'admin@example.test',
+    ]);
     expect(userRepository.findByRoles).toHaveBeenCalledWith(ctx, ['moderator', 'admin']);
   });
 
@@ -105,11 +111,14 @@ describe('submissionMailService', () => {
     },
   );
 
-  it.each<SubmissionStatus>(['pending', 'processing', 'canceled'])('sends nothing on %s', async (status) => {
-    await service.notify(makeRecord(status), ctx);
+  it.each<SubmissionStatus>(['pending', 'processing', 'canceled'])(
+    'sends nothing on %s',
+    async (status) => {
+      await service.notify(makeRecord(status), ctx);
 
-    expect(jobQueue.sendTx).not.toHaveBeenCalled();
-  });
+      expect(jobQueue.sendTx).not.toHaveBeenCalled();
+    },
+  );
 
   it('skips a submitter without an email', async () => {
     userRepository.findOneById.mockResolvedValue(makeUser({ email: null }));

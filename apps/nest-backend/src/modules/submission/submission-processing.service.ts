@@ -17,7 +17,12 @@ export default function makeSubmissionProcessingService({
 }: Dependencies) {
   async function apply(submissionId: string, outcome: Outcome): Promise<void> {
     await transactionManager.run(async (ctx) => {
-      const record = await submissionRepository.transition(ctx, submissionId, outcome.to, outcome.data);
+      const record = await submissionRepository.transition(
+        ctx,
+        submissionId,
+        outcome.to,
+        outcome.data,
+      );
       await submissionMailService.notify(record, ctx);
     });
   }

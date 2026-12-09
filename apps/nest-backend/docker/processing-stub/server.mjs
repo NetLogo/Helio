@@ -36,7 +36,10 @@ function send(response, status, body) {
 
 function decide(input) {
   if (mode === 'reject') {
-    return { status: 422, body: { result: { stub: true, verdict: 'rejected', reason: 'rejected by the stub' } } };
+    return {
+      status: 422,
+      body: { result: { stub: true, verdict: 'rejected', reason: 'rejected by the stub' } },
+    };
   }
   const lockfile = JSON.stringify({ stub: true, bundleKey: input.bundleKey, dependencies: {} });
   return { status: 200, body: { lockfile, result: { stub: true, verdict: 'accepted' } } };
@@ -44,7 +47,8 @@ function decide(input) {
 
 async function handleProcess(request, response) {
   const key = request.headers['idempotency-key'];
-  if (typeof key !== 'string' || key === '') return send(response, 400, { error: 'idempotency-key header required' });
+  if (typeof key !== 'string' || key === '')
+    return send(response, 400, { error: 'idempotency-key header required' });
   const input = await readJson(request);
   requests.push({ idempotencyKey: key, body: input });
 
@@ -60,7 +64,8 @@ async function handleProcess(request, response) {
 
 async function handleScenario(request, response) {
   const next = (await readJson(request)).mode;
-  if (!modes.has(next)) return send(response, 400, { error: `mode must be one of ${[...modes].join(', ')}` });
+  if (!modes.has(next))
+    return send(response, 400, { error: `mode must be one of ${[...modes].join(', ')}` });
   mode = next;
   requests = [];
   verdicts = new Map();

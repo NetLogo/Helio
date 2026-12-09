@@ -83,7 +83,9 @@ describe('packageService.checkAvailability', () => {
       versionTaken: true,
     });
 
-    await expect(deps.service.checkAvailability('user-1', 'my-extension', '1.0.0')).resolves.toEqual({
+    await expect(
+      deps.service.checkAvailability('user-1', 'my-extension', '1.0.0'),
+    ).resolves.toEqual({
       name: 'owned',
       version: 'taken',
     });
@@ -97,7 +99,9 @@ describe('packageService.checkAvailability', () => {
       versionTaken: false,
     });
 
-    await expect(deps.service.checkAvailability('user-1', 'my-extension', '1.0.0')).resolves.toEqual({
+    await expect(
+      deps.service.checkAvailability('user-1', 'my-extension', '1.0.0'),
+    ).resolves.toEqual({
       name: 'available',
       version: 'free',
     });
@@ -111,7 +115,9 @@ describe('packageService.checkAvailability', () => {
       versionTaken: false,
     });
 
-    await expect(deps.service.checkAvailability('user-1', 'my-extension')).resolves.toEqual({ name: 'taken' });
+    await expect(deps.service.checkAvailability('user-1', 'my-extension')).resolves.toEqual({
+      name: 'taken',
+    });
   });
 });
 
@@ -124,7 +130,11 @@ describe('packageService.publish', () => {
     await deps.service.publish(ctx, publishInput);
 
     const { name: _name, authorId: _authorId, ...version } = publishInput;
-    expect(deps.packageRepository.ensurePackage).toHaveBeenCalledWith(ctx, 'my-extension', 'user-1');
+    expect(deps.packageRepository.ensurePackage).toHaveBeenCalledWith(
+      ctx,
+      'my-extension',
+      'user-1',
+    );
     expect(deps.packageRepository.insertVersion).toHaveBeenCalledWith(ctx, 'package-1', version);
     expect(deps.jobQueue.sendTx).toHaveBeenCalledWith(
       ctx,
@@ -139,14 +149,20 @@ describe('packageService.publish', () => {
     deps.packageRepository.ensurePackage.mockResolvedValue({ id: 'package-1' });
     deps.packageRepository.insertVersion.mockResolvedValue(null);
 
-    await expect(deps.service.publish({} as never, publishInput)).rejects.toBeInstanceOf(PackageVersionTakenError);
+    await expect(deps.service.publish({} as never, publishInput)).rejects.toBeInstanceOf(
+      PackageVersionTakenError,
+    );
     expect(deps.jobQueue.sendTx).not.toHaveBeenCalled();
   });
 
   it('inserts nothing and enqueues no job for a name owned by another author', async () => {
-    deps.packageRepository.ensurePackage.mockRejectedValue(new PackageNameTakenError('my-extension'));
+    deps.packageRepository.ensurePackage.mockRejectedValue(
+      new PackageNameTakenError('my-extension'),
+    );
 
-    await expect(deps.service.publish({} as never, publishInput)).rejects.toBeInstanceOf(PackageNameTakenError);
+    await expect(deps.service.publish({} as never, publishInput)).rejects.toBeInstanceOf(
+      PackageNameTakenError,
+    );
     expect(deps.packageRepository.insertVersion).not.toHaveBeenCalled();
     expect(deps.jobQueue.sendTx).not.toHaveBeenCalled();
   });
@@ -169,7 +185,10 @@ describe('packageService.publishVersion', () => {
       contentType: 'application/json',
       downloadName: 'lockfile.json',
     });
-    expect(deps.packageRepository.markPublished).toHaveBeenCalledWith(expect.anything(), 'version-1');
+    expect(deps.packageRepository.markPublished).toHaveBeenCalledWith(
+      expect.anything(),
+      'version-1',
+    );
   });
 
   it('copies again on a second run, so a crash between the copies and the flip repairs itself', async () => {
@@ -210,7 +229,9 @@ describe('packageService.unpublish', () => {
   it('deletes the public objects no other published version shares', async () => {
     deps.packageRepository.findVersionId.mockResolvedValue('version-1');
     deps.packageRepository.unpublish.mockResolvedValue({ bundleHash, lockfileHash });
-    deps.packageRepository.isHashPublished.mockImplementation(async (_ctx: unknown, hash: string) => hash === lockfileHash);
+    deps.packageRepository.isHashPublished.mockImplementation(
+      async (_ctx: unknown, hash: string) => hash === lockfileHash,
+    );
 
     await deps.service.unpublish('my-extension', '1.0.0');
 
@@ -232,7 +253,9 @@ describe('packageService.unpublish', () => {
   it('reports a missing name@version as not found', async () => {
     deps.packageRepository.findVersionId.mockResolvedValue(null);
 
-    await expect(deps.service.unpublish('my-extension', '9.9.9')).rejects.toBeInstanceOf(PackageNotFoundError);
+    await expect(deps.service.unpublish('my-extension', '9.9.9')).rejects.toBeInstanceOf(
+      PackageNotFoundError,
+    );
     expect(deps.packageRepository.unpublish).not.toHaveBeenCalled();
     expect(deps.fileService.deletePublic).not.toHaveBeenCalled();
   });
@@ -240,7 +263,11 @@ describe('packageService.unpublish', () => {
 
 describe('packageService.findByName', () => {
   it('builds the detail from the newest published version with public URLs', async () => {
-    const latest = makeVersionRow({ id: 'version-2', version: '1.1.0', publishedAt: new Date('2026-12-02T00:00:00Z') });
+    const latest = makeVersionRow({
+      id: 'version-2',
+      version: '1.1.0',
+      publishedAt: new Date('2026-12-02T00:00:00Z'),
+    });
     const older = makeVersionRow();
     deps.packageRepository.findPublishedPackage.mockResolvedValue({
       name: 'my-extension',
@@ -276,13 +303,17 @@ describe('packageService.findByName', () => {
   it('reports a name with no published version as not found', async () => {
     deps.packageRepository.findPublishedPackage.mockResolvedValue(null);
 
-    await expect(deps.service.findByName('my-extension')).rejects.toBeInstanceOf(PackageNotFoundError);
+    await expect(deps.service.findByName('my-extension')).rejects.toBeInstanceOf(
+      PackageNotFoundError,
+    );
   });
 });
 
 describe('packageService.findVersion', () => {
   it('returns the published version with its own fields', async () => {
-    deps.packageRepository.findPublishedVersion.mockResolvedValue(makeVersionRow({ homepage: 'https://example.org' }));
+    deps.packageRepository.findPublishedVersion.mockResolvedValue(
+      makeVersionRow({ homepage: 'https://example.org' }),
+    );
 
     const detail = await deps.service.findVersion('my-extension', '1.0.0');
 
@@ -298,7 +329,9 @@ describe('packageService.findVersion', () => {
   it('reports a pending, unpublished or missing version as not found', async () => {
     deps.packageRepository.findPublishedVersion.mockResolvedValue(null);
 
-    await expect(deps.service.findVersion('my-extension', '1.0.0')).rejects.toBeInstanceOf(PackageNotFoundError);
+    await expect(deps.service.findVersion('my-extension', '1.0.0')).rejects.toBeInstanceOf(
+      PackageNotFoundError,
+    );
   });
 });
 

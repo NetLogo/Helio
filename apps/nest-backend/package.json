@@ -12,7 +12,7 @@
   },
   "license": "UNLICENSED",
   "scripts": {
-    "create:env": "node -e \"const fs = require('fs'); if (fs.existsSync('.env.example')) { if (!fs.existsSync('.env')) { fs.copyFileSync('.env.example', '.env'); console.log('\u2713 .env created from .env.example'); } else { console.log('\u2713 .env already exists'); } } else { console.log('\u26a0 .env.example not found'); }\"",
+    "create:env": "node -e \"const fs = require('fs'); if (fs.existsSync('.env.example')) { if (!fs.existsSync('.env')) { fs.copyFileSync('.env.example', '.env'); console.log('✓ .env created from .env.example'); } else { console.log('✓ .env already exists'); } } else { console.log('⚠ .env.example not found'); }\"",
     "init": "yarn run create:env && yarn run db:generate",
     "app": "node --env-file=.env --import ./src/instrumentation.ts --watch src/index.ts | pino-pretty -clSt",
     "fastify:build": "yarn run db:generate && node scripts/build.cjs",

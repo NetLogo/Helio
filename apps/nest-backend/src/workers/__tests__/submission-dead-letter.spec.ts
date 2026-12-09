@@ -17,7 +17,8 @@ async function start() {
   };
   await startSubmissionDeadLetter({
     boss,
-    submissionProcessingService: submissionProcessingService as unknown as Dependencies['submissionProcessingService'],
+    submissionProcessingService:
+      submissionProcessingService as unknown as Dependencies['submissionProcessingService'],
     logger,
   });
   const handler = bossInstance.work.mock.calls[0]!.at(-1) as Handler;
@@ -48,7 +49,9 @@ describe('startSubmissionDeadLetter', () => {
 
   it('ends the job when the submission was moved by someone else', async () => {
     const { run, submissionProcessingService } = await start();
-    submissionProcessingService.markErrored.mockRejectedValue(new SubmissionConflictError('sub-1', 'error'));
+    submissionProcessingService.markErrored.mockRejectedValue(
+      new SubmissionConflictError('sub-1', 'error'),
+    );
 
     await expect(run()).resolves.toBeUndefined();
   });

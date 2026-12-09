@@ -9,7 +9,9 @@ const bossInstance = { work: vi.fn().mockResolvedValue('worker-1') };
 const boss = bossInstance as unknown as PgBoss;
 const logger = { info: vi.fn(), error: vi.fn() } as unknown as FastifyBaseLogger;
 
-type Handler = (jobs: Array<{ id: string; data: { submissionId: string }; signal: AbortSignal }>) => Promise<unknown>;
+type Handler = (
+  jobs: Array<{ id: string; data: { submissionId: string }; signal: AbortSignal }>,
+) => Promise<unknown>;
 
 async function start() {
   const submissionProcessingService = {
@@ -18,7 +20,8 @@ async function start() {
   };
   await startSubmissionProcessor({
     boss,
-    submissionProcessingService: submissionProcessingService as unknown as Dependencies['submissionProcessingService'],
+    submissionProcessingService:
+      submissionProcessingService as unknown as Dependencies['submissionProcessingService'],
     logger,
   });
   const handler = bossInstance.work.mock.calls[0]![2] as Handler;
@@ -52,7 +55,9 @@ describe('startSubmissionProcessor', () => {
 
   it('ends the job when the submission was moved by someone else', async () => {
     const { run, submissionProcessingService } = await start();
-    submissionProcessingService.process.mockRejectedValue(new SubmissionConflictError('sub-1', 'processing'));
+    submissionProcessingService.process.mockRejectedValue(
+      new SubmissionConflictError('sub-1', 'processing'),
+    );
 
     await expect(run()).resolves.toBeUndefined();
   });

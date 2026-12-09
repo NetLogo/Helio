@@ -23,7 +23,8 @@ export function newSubmission(
 export function toPublishInput(record: Submission): PublishInput {
   // Narrows the type only: in_review is reached from processing with a lockfile, and approved only from in_review.
   // Reaching this is a server bug, so a 500, not a 409.
-  if (!record.lockfileHash) throw new UnexpectedBehaviorException(`approved submission ${record.id} has no lockfile`);
+  if (!record.lockfileHash)
+    throw new UnexpectedBehaviorException(`approved submission ${record.id} has no lockfile`);
   return {
     submissionId: record.id,
     authorId: record.authorId,

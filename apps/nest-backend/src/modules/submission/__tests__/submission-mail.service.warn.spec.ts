@@ -15,7 +15,11 @@ describe('submission mail job id namespace', () => {
   it('keeps the ids of mails already queued, so a repeat still deduplicates', async () => {
     const jobQueue = { sendTx: vi.fn() };
     const userRepository = mockPort<UserRepository>();
-    userRepository.findOneById.mockResolvedValue({ id: 'author-1', name: 'Author', email: 'author@example.test' });
+    userRepository.findOneById.mockResolvedValue({
+      id: 'author-1',
+      name: 'Author',
+      email: 'author@example.test',
+    });
     const service = makeSubmissionMailService({
       mailService: makeMailService({ jobQueue, logger: {} } as never),
       mailDomain: mailDomain(),
@@ -33,6 +37,8 @@ describe('submission mail job id namespace', () => {
 
     await service.notify(record, Object.create(null) as TransactionContext);
 
-    expect(jobQueue.sendTx.mock.calls[0]?.[3]).toEqual({ id: 'a2aae533-4bca-5167-9d66-3f401faefd3c' });
+    expect(jobQueue.sendTx.mock.calls[0]?.[3]).toEqual({
+      id: 'a2aae533-4bca-5167-9d66-3f401faefd3c',
+    });
   });
 });

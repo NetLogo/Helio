@@ -17,7 +17,9 @@ export class QueuePolicyMismatchError extends Error {
   readonly actual: QueuePolicy | null;
 
   constructor(queueName: string, expected: QueuePolicy, actual: QueuePolicy | null) {
-    super(`Queue ${queueName} has policy ${actual} but the config expects ${expected}. Delete the queue to recreate it.`);
+    super(
+      `Queue ${queueName} has policy ${actual} but the config expects ${expected}. Delete the queue to recreate it.`,
+    );
     this.name = 'QueuePolicyMismatchError';
     this.queueName = queueName;
     this.expected = expected;
@@ -29,14 +31,21 @@ export function getDeadLetterQueueName(queueName: string): string {
   return `${queueName}-dead`;
 }
 
-async function assertQueuePolicy(boss: QueueBoss, queueName: string, expected: QueuePolicy): Promise<void> {
+async function assertQueuePolicy(
+  boss: QueueBoss,
+  queueName: string,
+  expected: QueuePolicy,
+): Promise<void> {
   const queue = await boss.getQueue(queueName);
   const actual = queue?.policy ?? null;
   if (actual !== expected) throw new QueuePolicyMismatchError(queueName, expected, actual);
 }
 
 // createQueue skips a queue that exists and updateQueue throws on a policy, so the policy is set once and verified after.
-export async function upsertQueueWithDeadLetter(boss: QueueBoss, queueConfig: QueueConfig): Promise<void> {
+export async function upsertQueueWithDeadLetter(
+  boss: QueueBoss,
+  queueConfig: QueueConfig,
+): Promise<void> {
   const deadLetterOptions = workersConfig.deadLetter;
   const deadLetterQueueName = getDeadLetterQueueName(queueConfig.queueName);
   const queueOptions = { ...queueConfig.options, deadLetter: deadLetterQueueName };

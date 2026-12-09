@@ -1,9 +1,15 @@
 import type { SubmissionStatus } from '#prisma/index';
 import workersConfig from '#src/config/workers.ts';
 import { generateObjectKey } from '#src/modules/file/domain/object-key.ts';
-import { generateBundleDownloadName, LOCKFILE_DOWNLOAD_NAME } from '#src/modules/package/domain/package.domain.ts';
+import {
+  generateBundleDownloadName,
+  LOCKFILE_DOWNLOAD_NAME,
+} from '#src/modules/package/domain/package.domain.ts';
 import type { SubmissionRecord } from '#src/modules/submission/database/submission.repository.ts';
-import { newSubmission, toPublishInput } from '#src/modules/submission/domain/submission-factory.ts';
+import {
+  newSubmission,
+  toPublishInput,
+} from '#src/modules/submission/domain/submission-factory.ts';
 import {
   checkAuthorNotBanned,
   checkNameOwnership,
@@ -11,7 +17,10 @@ import {
   checkVersionFree,
 } from '#src/modules/submission/domain/submission-policy.ts';
 import { canTransition } from '#src/modules/submission/domain/submission-state.ts';
-import { SubmissionConflictError, SubmissionNotFoundError } from '#src/modules/submission/domain/submission.errors.ts';
+import {
+  SubmissionConflictError,
+  SubmissionNotFoundError,
+} from '#src/modules/submission/domain/submission.errors.ts';
 import type {
   BundleUpload,
   NewSubmissionInput,
@@ -41,7 +50,11 @@ export default function makeSubmissionService({
     // Upload first: the object is immutable and content addressed, so a refused create leaves an orphan the reconciler removes.
     // The policy checks read and count inside the insert's transaction. Read committed lets two concurrent creates both
     // pass; accepted.
-    async create(authorId: string, input: NewSubmissionInput, bundle: BundleUpload): Promise<SubmissionEntity> {
+    async create(
+      authorId: string,
+      input: NewSubmissionInput,
+      bundle: BundleUpload,
+    ): Promise<SubmissionEntity> {
       const { hash } = await fileService.upload(bundle);
 
       const record = await transactionManager.run(async (ctx) => {
@@ -63,9 +76,14 @@ export default function makeSubmissionService({
           if (!result.ok) throw result.error;
         }
 
-        const inserted = await submissionRepository.insert(ctx, newSubmission(authorId, input, hash));
+        const inserted = await submissionRepository.insert(
+          ctx,
+          newSubmission(authorId, input, hash),
+        );
         const job: ProcessSubmissionJob = { submissionId: inserted.id };
-        await jobQueue.sendTx(ctx, workersConfig.processSubmission.queueName, job, { singletonKey: inserted.id });
+        await jobQueue.sendTx(ctx, workersConfig.processSubmission.queueName, job, {
+          singletonKey: inserted.id,
+        });
         await submissionMailService.received(inserted, ctx);
         return inserted;
       });
@@ -77,19 +95,25 @@ export default function makeSubmissionService({
       filters: SubmissionFilters,
       params: PaginatedQueryParams,
     ): Promise<Paginated<SubmissionEntity>> {
-      const page = await transactionManager.run(async (ctx) => submissionRepository.list(ctx, viewer, filters, params));
+      const page = await transactionManager.run(async (ctx) =>
+        submissionRepository.list(ctx, viewer, filters, params),
+      );
       return { ...page, data: page.data.map((record) => submissionMapper.toEntity(record)) };
     },
 
     async findById(viewer: Viewer, id: string): Promise<SubmissionDetail> {
-      const record = await transactionManager.run(async (ctx) => submissionRepository.findById(ctx, viewer, id));
+      const record = await transactionManager.run(async (ctx) =>
+        submissionRepository.findById(ctx, viewer, id),
+      );
       if (!record) throw new SubmissionNotFoundError(id);
       const [bundleUrl, lockfileUrl] = await Promise.all([
         fileService.getUrl(generateObjectKey(record.bundleHash), {
           downloadName: generateBundleDownloadName(record.name, record.version),
         }),
         record.lockfileHash
-          ? fileService.getUrl(generateObjectKey(record.lockfileHash), { downloadName: LOCKFILE_DOWNLOAD_NAME })
+          ? fileService.getUrl(generateObjectKey(record.lockfileHash), {
+              downloadName: LOCKFILE_DOWNLOAD_NAME,
+            })
           : null,
       ]);
       return { ...submissionMapper.toEntity(record), bundleUrl, lockfileUrl };

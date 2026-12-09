@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 
 import rules from '#src/config/rules.ts';
-import { PackageNameTakenError, PackageVersionTakenError } from '#src/modules/package/domain/package.errors.ts';
+import {
+  PackageNameTakenError,
+  PackageVersionTakenError,
+} from '#src/modules/package/domain/package.errors.ts';
 import type { PublishingHistory } from '#src/modules/package/domain/package.types.ts';
 import {
   checkAuthorNotBanned,
@@ -18,7 +21,13 @@ import {
 const { newcomerOpenMax, unpublishedNameOpenMax } = rules.limits.submission;
 
 function buildHistory(overrides: Partial<PublishingHistory> = {}): PublishingHistory {
-  return { nameOwnerId: null, nameHasPublished: false, authorHasPublished: false, versionTaken: false, ...overrides };
+  return {
+    nameOwnerId: null,
+    nameHasPublished: false,
+    authorHasPublished: false,
+    versionTaken: false,
+    ...overrides,
+  };
 }
 
 const submission = { name: 'nw-ext', version: '1.0.0', authorId: 'me' };
@@ -49,7 +58,9 @@ describe('checkVersionFree', () => {
   });
 
   it('takes a new version of the same name', () => {
-    expect(checkVersionFree(buildHistory({ nameOwnerId: 'me', nameHasPublished: true }), submission).ok).toBe(true);
+    expect(
+      checkVersionFree(buildHistory({ nameOwnerId: 'me', nameHasPublished: true }), submission).ok,
+    ).toBe(true);
   });
 });
 
@@ -67,7 +78,9 @@ describe('checkOpenLimits', () => {
   it('takes a published author at the newcomer limit', () => {
     const history = buildHistory({ authorHasPublished: true, nameHasPublished: true });
 
-    expect(checkOpenLimits(history, submission, { byAuthor: newcomerOpenMax, byName: 0 }).ok).toBe(true);
+    expect(checkOpenLimits(history, submission, { byAuthor: newcomerOpenMax, byName: 0 }).ok).toBe(
+      true,
+    );
   });
 
   it('refuses an unpublished name at its open limit, whoever holds the open submissions', () => {
@@ -83,7 +96,9 @@ describe('checkOpenLimits', () => {
   it('always takes a published name', () => {
     const history = buildHistory({ authorHasPublished: true, nameHasPublished: true });
 
-    expect(checkOpenLimits(history, submission, { byAuthor: 0, byName: unpublishedNameOpenMax + 5 }).ok).toBe(true);
+    expect(
+      checkOpenLimits(history, submission, { byAuthor: 0, byName: unpublishedNameOpenMax + 5 }).ok,
+    ).toBe(true);
   });
 
   it('takes a newcomer with an unpublished name below both limits', () => {

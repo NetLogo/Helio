@@ -62,14 +62,19 @@ export default function makePackageService({
     },
 
     async findByName(name: string): Promise<PackageDetail> {
-      const pkg = await transactionManager.run(async (ctx) => packageRepository.findPublishedPackage(ctx, name));
+      const pkg = await transactionManager.run(async (ctx) =>
+        packageRepository.findPublishedPackage(ctx, name),
+      );
       const [latest] = pkg?.versions ?? [];
       if (!pkg || !latest) throw new PackageNotFoundError(name);
       return {
         name: pkg.name,
         author: pkg.author,
         latest: toVersionDetail(pkg.name, latest),
-        versions: pkg.versions.map((row) => ({ version: row.version, publishedAt: readPublishedAt(row) })),
+        versions: pkg.versions.map((row) => ({
+          version: row.version,
+          publishedAt: readPublishedAt(row),
+        })),
       };
     },
 
@@ -81,7 +86,11 @@ export default function makePackageService({
       return toVersionDetail(name, row);
     },
 
-    async checkAvailability(viewerId: string, name: string, version?: string): Promise<Availability> {
+    async checkAvailability(
+      viewerId: string,
+      name: string,
+      version?: string,
+    ): Promise<Availability> {
       const history = await transactionManager.run(async (ctx) =>
         packageRepository.findPublishingHistory(ctx, { name, authorId: viewerId, version }),
       );
@@ -98,18 +107,25 @@ export default function makePackageService({
       return packageRepository.findPublishingHistory(ctx, query);
     },
 
-    async publish(ctx: TransactionContext, { name, authorId, ...version }: PublishInput): Promise<void> {
+    async publish(
+      ctx: TransactionContext,
+      { name, authorId, ...version }: PublishInput,
+    ): Promise<void> {
       const pkg = await packageRepository.ensurePackage(ctx, name, authorId);
       const versionId = await packageRepository.insertVersion(ctx, pkg.id, version);
       if (!versionId) throw new PackageVersionTakenError(name, version.version);
       const job: PublishVersionJob = { versionId };
-      await jobQueue.sendTx(ctx, workersConfig.publishVersion.queueName, job, { singletonKey: versionId });
+      await jobQueue.sendTx(ctx, workersConfig.publishVersion.queueName, job, {
+        singletonKey: versionId,
+      });
     },
 
     // The publish-version job body, also the reconciler's repair for a published version whose public object is missing.
     // Idempotent: copies land on the same keys and the flip is guarded on pending. No storage call runs inside a transaction.
     async publishVersion(versionId: string): Promise<void> {
-      const row = await transactionManager.run(async (ctx) => packageRepository.findVersionToPublish(ctx, versionId));
+      const row = await transactionManager.run(async (ctx) =>
+        packageRepository.findVersionToPublish(ctx, versionId),
+      );
       if (!row) return;
       await fileService.copyToPublic(generateObjectKey(row.bundleHash), {
         contentType: 'application/zip',
@@ -131,7 +147,9 @@ export default function makePackageService({
         const hashes = await packageRepository.unpublish(ctx, versionId);
         if (!hashes) throw new PackageVersionNotPublishedError(versionId);
         const candidates = [hashes.bundleHash, hashes.lockfileHash];
-        const shared = await Promise.all(candidates.map(async (hash) => packageRepository.isHashPublished(ctx, hash)));
+        const shared = await Promise.all(
+          candidates.map(async (hash) => packageRepository.isHashPublished(ctx, hash)),
+        );
         return candidates.filter((_, index) => !shared[index]);
       });
       for (const hash of freed) await fileService.deletePublic(generateObjectKey(hash));

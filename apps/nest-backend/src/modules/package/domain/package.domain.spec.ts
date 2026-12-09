@@ -19,12 +19,21 @@ describe('PACKAGE_NAME_PATTERN', () => {
     expect(namePattern.test(name)).toBe(true);
   });
 
-  it.each(['NW-Ext', '-nw', 'nw-', 'nw--ext', 'nw ext', 'nw/ext', 'nw%20', 'nw_ext', 'nw.ext', 'né', ''])(
-    'refuses %j',
-    (name) => {
-      expect(namePattern.test(name)).toBe(false);
-    },
-  );
+  it.each([
+    'NW-Ext',
+    '-nw',
+    'nw-',
+    'nw--ext',
+    'nw ext',
+    'nw/ext',
+    'nw%20',
+    'nw_ext',
+    'nw.ext',
+    'né',
+    '',
+  ])('refuses %j', (name) => {
+    expect(namePattern.test(name)).toBe(false);
+  });
 
   it('takes only names a browser leaves unencoded', () => {
     for (const name of ['nw-ext', 'nw2', 'gis-2-tools']) {
@@ -34,22 +43,34 @@ describe('PACKAGE_NAME_PATTERN', () => {
 });
 
 describe('PACKAGE_VERSION_PATTERN', () => {
-  it.each(['1.0', '1.0.0', '10.20.30', '1.0.0-beta', '1.0-rc.1', '1.0.0+build.5', '1.0.0.1', '2.1beta'])(
-    'takes %s, which LibraryManager parses',
+  it.each([
+    '1.0',
+    '1.0.0',
+    '10.20.30',
+    '1.0.0-beta',
+    '1.0-rc.1',
+    '1.0.0+build.5',
+    '1.0.0.1',
+    '2.1beta',
+  ])('takes %s, which LibraryManager parses', (version) => {
+    expect(libraryManagerPattern.test(version)).toBe(true);
+    expect(versionPattern.test(version)).toBe(true);
+  });
+
+  it.each(['1', 'v1.0', '1.x', '.1.0', 'a.b', '', '1.'])(
+    'refuses %j, which LibraryManager throws on',
     (version) => {
-      expect(libraryManagerPattern.test(version)).toBe(true);
-      expect(versionPattern.test(version)).toBe(true);
+      expect(libraryManagerPattern.test(version)).toBe(false);
+      expect(versionPattern.test(version)).toBe(false);
     },
   );
 
-  it.each(['1', 'v1.0', '1.x', '.1.0', 'a.b', '', '1.'])('refuses %j, which LibraryManager throws on', (version) => {
-    expect(libraryManagerPattern.test(version)).toBe(false);
-    expect(versionPattern.test(version)).toBe(false);
-  });
-
-  it.each(['1.0 beta', '1.0/2', '1.0.0/../x', ' 1.0', '1.0\n'])('refuses %j with a space or slash', (version) => {
-    expect(versionPattern.test(version)).toBe(false);
-  });
+  it.each(['1.0 beta', '1.0/2', '1.0.0/../x', ' 1.0', '1.0\n'])(
+    'refuses %j with a space or slash',
+    (version) => {
+      expect(versionPattern.test(version)).toBe(false);
+    },
+  );
 });
 
 describe('download names', () => {
@@ -80,7 +101,11 @@ describe('contributors column', () => {
   it('splits a joined list back into the trimmed, non-empty names in order', () => {
     const names = ['  Ada Lovelace ', '', 'Alan Turing', '   ', 'Grace Hopper'];
 
-    expect(splitContributors(joinContributors(names))).toEqual(['Ada Lovelace', 'Alan Turing', 'Grace Hopper']);
+    expect(splitContributors(joinContributors(names))).toEqual([
+      'Ada Lovelace',
+      'Alan Turing',
+      'Grace Hopper',
+    ]);
   });
 
   it('reads the empty column as an empty list', () => {

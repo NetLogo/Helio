@@ -5,7 +5,9 @@ export const packageListQuerySchema = Type.Intersect([
   paginatedQueryRequestDtoSchema,
   Type.Object({
     keyword: Type.Optional(
-      Type.String({ description: 'Case insensitive match on the name and the latest display name' }),
+      Type.String({
+        description: 'Case insensitive match on the name and the latest display name',
+      }),
     ),
   }),
 ]);

@@ -1,9 +1,17 @@
 import type { Prisma, Submission, SubmissionStatus, User } from '#prisma/index';
-import type { SubmissionFilters, TransitionData, Viewer } from '#src/modules/submission/domain/submission.types.ts';
+import type {
+  SubmissionFilters,
+  TransitionData,
+  Viewer,
+} from '#src/modules/submission/domain/submission.types.ts';
 import { submissionTransitions } from '#src/modules/submission/domain/submission-state.ts';
 import { SubmissionConflictError } from '#src/modules/submission/domain/submission.errors.ts';
 import { resolveTransaction } from '#src/shared/db/prisma-transaction.manager.ts';
-import { paginate, type Paginated, type PaginatedQueryParams } from '#src/shared/db/repository.port.ts';
+import {
+  paginate,
+  type Paginated,
+  type PaginatedQueryParams,
+} from '#src/shared/db/repository.port.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 
 export type SubmissionRecord = Submission & { author: Pick<User, 'id' | 'name' | 'banned'> };
@@ -44,11 +52,21 @@ export default function makeSubmissionRepository() {
       return move(ctx, submissionId, to, data, {});
     },
 
-    async findByIdOrThrow(ctx: TransactionContext, submissionId: string): Promise<SubmissionRecord> {
-      return resolveTransaction(ctx).submission.findUniqueOrThrow({ where: { id: submissionId }, include });
+    async findByIdOrThrow(
+      ctx: TransactionContext,
+      submissionId: string,
+    ): Promise<SubmissionRecord> {
+      return resolveTransaction(ctx).submission.findUniqueOrThrow({
+        where: { id: submissionId },
+        include,
+      });
     },
 
-    async findById(ctx: TransactionContext, viewer: Viewer, submissionId: string): Promise<SubmissionRecord | null> {
+    async findById(
+      ctx: TransactionContext,
+      viewer: Viewer,
+      submissionId: string,
+    ): Promise<SubmissionRecord | null> {
       return resolveTransaction(ctx).submission.findFirst({
         where: { AND: [buildScopeWhere(viewer), { id: submissionId }] },
         include,
@@ -62,15 +80,25 @@ export default function makeSubmissionRepository() {
       });
     },
 
-    async cancel(ctx: TransactionContext, submissionId: string, authorId: string): Promise<SubmissionRecord> {
+    async cancel(
+      ctx: TransactionContext,
+      submissionId: string,
+      authorId: string,
+    ): Promise<SubmissionRecord> {
       return move(ctx, submissionId, 'canceled', {}, { authorId });
     },
 
-    async insert(ctx: TransactionContext, data: Prisma.SubmissionUncheckedCreateInput): Promise<SubmissionRecord> {
+    async insert(
+      ctx: TransactionContext,
+      data: Prisma.SubmissionUncheckedCreateInput,
+    ): Promise<SubmissionRecord> {
       return resolveTransaction(ctx).submission.create({ data, include });
     },
 
-    async countOpen(ctx: TransactionContext, by: { authorId: string } | { name: string }): Promise<number> {
+    async countOpen(
+      ctx: TransactionContext,
+      by: { authorId: string } | { name: string },
+    ): Promise<number> {
       return resolveTransaction(ctx).submission.count({
         where: { ...by, status: { in: ['pending', 'processing', 'in_review'] } },
       });
@@ -86,15 +114,27 @@ export default function makeSubmissionRepository() {
       const tx = resolveTransaction(ctx);
       const where = { AND: [buildScopeWhere(viewer), filters] };
       const [rows, count] = await Promise.all([
-        tx.submission.findMany({ where, include, orderBy: { createdAt: 'desc' }, take: params.limit, skip: params.offset }),
+        tx.submission.findMany({
+          where,
+          include,
+          orderBy: { createdAt: 'desc' },
+          take: params.limit,
+          skip: params.offset,
+        }),
         tx.submission.count({ where }),
       ]);
       return paginate(rows, params, count);
     },
 
     async listReferencedHashes(ctx: TransactionContext): Promise<Set<string>> {
-      const rows = await resolveTransaction(ctx).submission.findMany({ select: { bundleHash: true, lockfileHash: true } });
-      return new Set(rows.flatMap((row) => (row.lockfileHash ? [row.bundleHash, row.lockfileHash] : [row.bundleHash])));
+      const rows = await resolveTransaction(ctx).submission.findMany({
+        select: { bundleHash: true, lockfileHash: true },
+      });
+      return new Set(
+        rows.flatMap((row) =>
+          row.lockfileHash ? [row.bundleHash, row.lockfileHash] : [row.bundleHash],
+        ),
+      );
     },
   };
 }

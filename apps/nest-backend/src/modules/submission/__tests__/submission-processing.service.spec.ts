@@ -44,12 +44,20 @@ function setup({ withScanner = true } = {}) {
   const processingClient = mockPort<Dependencies['processingClient']>();
   const submissionRepository = mockPort<Dependencies['submissionRepository']>();
   const submissionMailService = mockPort<Dependencies['submissionMailService']>();
-  fileService.download.mockResolvedValue({ blob: bundleBytes, contentType: 'application/zip', filename: bundleHash });
+  fileService.download.mockResolvedValue({
+    blob: bundleBytes,
+    contentType: 'application/zip',
+    filename: bundleHash,
+  });
   fileService.store.mockResolvedValue({ hash: lockfileHash });
   scanner.scan.mockResolvedValue({ infected: false });
-  processingClient.process.mockResolvedValue({ ok: true, lockfile: '{"deps":[]}', result: { checks: 'passed' } });
-  submissionRepository.transition.mockImplementation(async (_ctx, _id, to: SubmissionRecord['status']) =>
-    makeRecord({ status: to }),
+  processingClient.process.mockResolvedValue({
+    ok: true,
+    lockfile: '{"deps":[]}',
+    result: { checks: 'passed' },
+  });
+  submissionRepository.transition.mockImplementation(
+    async (_ctx, _id, to: SubmissionRecord['status']) => makeRecord({ status: to }),
   );
   const service = makeSubmissionProcessingService({
     transactionManager: mockTransactionManager(),
@@ -59,7 +67,14 @@ function setup({ withScanner = true } = {}) {
     submissionRepository,
     submissionMailService,
   } as never);
-  return { service, fileService, scanner, processingClient, submissionRepository, submissionMailService };
+  return {
+    service,
+    fileService,
+    scanner,
+    processingClient,
+    submissionRepository,
+    submissionMailService,
+  };
 }
 
 let deps: ReturnType<typeof setup>;
@@ -77,10 +92,21 @@ describe('submissionProcessingService.process', () => {
   it('scans, validates, stores the lockfile and moves to in_review with its hash', async () => {
     await deps.service.process('submission-1', signal);
 
-    expect(deps.submissionRepository.transition).toHaveBeenNthCalledWith(1, expect.anything(), 'submission-1', 'processing');
+    expect(deps.submissionRepository.transition).toHaveBeenNthCalledWith(
+      1,
+      expect.anything(),
+      'submission-1',
+      'processing',
+    );
     expect(deps.scanner.scan).toHaveBeenCalledWith(bundleBytes, signal);
-    expect(deps.processingClient.process).toHaveBeenCalledWith({ submissionId: 'submission-1', bundleKey }, signal);
-    expect(deps.fileService.store).toHaveBeenCalledWith(Buffer.from('{"deps":[]}'), 'application/json');
+    expect(deps.processingClient.process).toHaveBeenCalledWith(
+      { submissionId: 'submission-1', bundleKey },
+      signal,
+    );
+    expect(deps.fileService.store).toHaveBeenCalledWith(
+      Buffer.from('{"deps":[]}'),
+      'application/json',
+    );
     expect(lastTransition()).toEqual([
       expect.anything(),
       'submission-1',
@@ -91,9 +117,13 @@ describe('submissionProcessingService.process', () => {
   });
 
   it('is a no-op for a canceled or errored submission: no scan, no call, no email', async () => {
-    deps.submissionRepository.transition.mockRejectedValue(new SubmissionConflictError('submission-1', 'processing'));
+    deps.submissionRepository.transition.mockRejectedValue(
+      new SubmissionConflictError('submission-1', 'processing'),
+    );
 
-    await expect(deps.service.process('submission-1', signal)).rejects.toBeInstanceOf(SubmissionConflictError);
+    await expect(deps.service.process('submission-1', signal)).rejects.toBeInstanceOf(
+      SubmissionConflictError,
+    );
     expect(deps.scanner.scan).not.toHaveBeenCalled();
     expect(deps.processingClient.process).not.toHaveBeenCalled();
     expect(deps.submissionMailService.notify).not.toHaveBeenCalled();
@@ -104,7 +134,9 @@ describe('submissionProcessingService.process', () => {
       .mockResolvedValueOnce(makeRecord())
       .mockRejectedValueOnce(new SubmissionConflictError('submission-1', 'in_review'));
 
-    await expect(deps.service.process('submission-1', signal)).rejects.toBeInstanceOf(SubmissionConflictError);
+    await expect(deps.service.process('submission-1', signal)).rejects.toBeInstanceOf(
+      SubmissionConflictError,
+    );
     expect(deps.submissionMailService.notify).not.toHaveBeenCalled();
   });
 
@@ -127,7 +159,10 @@ describe('submissionProcessingService.process', () => {
   });
 
   it('fails a bundle the validator rejects with its result and stores nothing', async () => {
-    deps.processingClient.process.mockResolvedValue({ ok: false, result: { reason: 'bad manifest' } });
+    deps.processingClient.process.mockResolvedValue({
+      ok: false,
+      result: { reason: 'bad manifest' },
+    });
 
     await deps.service.process('submission-1', signal);
 
@@ -165,9 +200,13 @@ describe('submissionProcessingService.markErrored', () => {
   });
 
   it('propagates the conflict for a decided or canceled submission, with no email', async () => {
-    deps.submissionRepository.transition.mockRejectedValue(new SubmissionConflictError('submission-1', 'error'));
+    deps.submissionRepository.transition.mockRejectedValue(
+      new SubmissionConflictError('submission-1', 'error'),
+    );
 
-    await expect(deps.service.markErrored('submission-1')).rejects.toBeInstanceOf(SubmissionConflictError);
+    await expect(deps.service.markErrored('submission-1')).rejects.toBeInstanceOf(
+      SubmissionConflictError,
+    );
     expect(deps.submissionMailService.notify).not.toHaveBeenCalled();
   });
 });

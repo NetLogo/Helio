@@ -1,13 +1,20 @@
 import type { PackageVersion } from '#prisma/index';
 import { PackageNameTakenError } from '#src/modules/package/domain/package.errors.ts';
-import type { PackageAuthor, PublishingHistory, PublishInput } from '#src/modules/package/domain/package.types.ts';
+import type {
+  PackageAuthor,
+  PublishingHistory,
+  PublishInput,
+} from '#src/modules/package/domain/package.types.ts';
 import { resolveTransaction } from '#src/shared/db/prisma-transaction.manager.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 import { newId } from '#src/shared/utils/id.ts';
 
 export type VersionToPublish = PackageVersion & { package: { name: string } };
 
-export type VersionObjects = Pick<PackageVersion, 'id' | 'status' | 'bundleHash' | 'lockfileHash' | 'createdAt'>;
+export type VersionObjects = Pick<
+  PackageVersion,
+  'id' | 'status' | 'bundleHash' | 'lockfileHash' | 'createdAt'
+>;
 
 export type PublishedPackage = {
   name: string;
@@ -27,7 +34,9 @@ export default function makePackageRepository() {
         tx.package.findUnique({ where: { name }, select: { authorId: true } }),
         tx.packageVersion.count({ where: { status: 'published', package: { name } } }),
         tx.packageVersion.count({ where: { status: 'published', package: { authorId } } }),
-        version === undefined ? 0 : tx.packageVersion.count({ where: { version, package: { name } } }),
+        version === undefined
+          ? 0
+          : tx.packageVersion.count({ where: { version, package: { name } } }),
       ]);
       return {
         nameOwnerId: owner?.authorId ?? null,
@@ -38,10 +47,17 @@ export default function makePackageRepository() {
     },
 
     // INSERT ... ON CONFLICT (name) DO NOTHING, then read: two first approvals by one author both get the row, a rival gets 409.
-    async ensurePackage(ctx: TransactionContext, name: string, authorId: string): Promise<{ id: string }> {
+    async ensurePackage(
+      ctx: TransactionContext,
+      name: string,
+      authorId: string,
+    ): Promise<{ id: string }> {
       const tx = resolveTransaction(ctx);
       await tx.package.createMany({ data: [{ name, authorId }], skipDuplicates: true });
-      const pkg = await tx.package.findUniqueOrThrow({ where: { name }, select: { id: true, authorId: true } });
+      const pkg = await tx.package.findUniqueOrThrow({
+        where: { name },
+        select: { id: true, authorId: true },
+      });
       if (pkg.authorId !== authorId) throw new PackageNameTakenError(name);
       return { id: pkg.id };
     },
@@ -62,7 +78,10 @@ export default function makePackageRepository() {
       return count === 0 ? null : id;
     },
 
-    async findVersionToPublish(ctx: TransactionContext, versionId: string): Promise<VersionToPublish | null> {
+    async findVersionToPublish(
+      ctx: TransactionContext,
+      versionId: string,
+    ): Promise<VersionToPublish | null> {
       const row = await resolveTransaction(ctx).packageVersion.findUniqueOrThrow({
         where: { id: versionId },
         include: { package: { select: { name: true } } },
@@ -106,7 +125,11 @@ export default function makePackageRepository() {
       });
     },
 
-    async findVersionId(ctx: TransactionContext, name: string, version: string): Promise<string | null> {
+    async findVersionId(
+      ctx: TransactionContext,
+      name: string,
+      version: string,
+    ): Promise<string | null> {
       const row = await resolveTransaction(ctx).packageVersion.findFirst({
         where: { version, package: { name } },
         select: { id: true },
@@ -114,7 +137,10 @@ export default function makePackageRepository() {
       return row?.id ?? null;
     },
 
-    async findPublishedPackage(ctx: TransactionContext, name: string): Promise<PublishedPackage | null> {
+    async findPublishedPackage(
+      ctx: TransactionContext,
+      name: string,
+    ): Promise<PublishedPackage | null> {
       const pkg = await resolveTransaction(ctx).package.findUnique({
         where: { name },
         select: {
@@ -126,7 +152,11 @@ export default function makePackageRepository() {
       return pkg && pkg.versions.length > 0 ? pkg : null;
     },
 
-    async findPublishedVersion(ctx: TransactionContext, name: string, version: string): Promise<PackageVersion | null> {
+    async findPublishedVersion(
+      ctx: TransactionContext,
+      name: string,
+      version: string,
+    ): Promise<PackageVersion | null> {
       return resolveTransaction(ctx).packageVersion.findFirst({
         where: { version, status: 'published', package: { name } },
       });

@@ -9,7 +9,11 @@ const { queueName } = workersConfig.sendEmail;
 export default function makeMailService({ logger, jobQueue }: Dependencies) {
   return {
     // A repeated id inserts nothing, so a caller that derives the id from its event sends at most once
-    async enqueue(content: Mail.Options, ctx: TransactionContext, options: { id?: string } = {}): Promise<void> {
+    async enqueue(
+      content: Mail.Options,
+      ctx: TransactionContext,
+      options: { id?: string } = {},
+    ): Promise<void> {
       await jobQueue.sendTx(ctx, queueName, content, options);
     },
 
