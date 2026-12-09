@@ -14,6 +14,24 @@ enum SystemRole {
   user
 }
 
+enum SubmissionStatus {
+  pending
+  processing
+  in_review
+  approved
+  rejected
+  failed
+  error
+  canceled
+}
+
+enum PackageVersionStatus {
+  // row exists, objects may not: the publish-version job is copying
+  pending
+  published
+  unpublished
+}
+
 model User {
   id            String   @id @default(nanoid())
   name          String?
@@ -29,6 +47,10 @@ model User {
   sessions      Session[]
   verifications Verification[]
   events        Event[]
+
+  packages           Package[]    @relation("PackageAuthor")
+  submissions        Submission[] @relation("SubmissionAuthor")
+  decidedSubmissions Submission[] @relation("SubmissionDecider")
 
   // Better Auth Admin plugin
   role       String?
@@ -103,4 +125,79 @@ model Event {
   @@index([actorId])
   @@index([resourceType, resourceId])
   @@index([type])
+}
+
+model Package {
+  id        String   @id @default(nanoid())
+  name      String   @unique
+  authorId  String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  author   User             @relation("PackageAuthor", fields: [authorId], references: [id])
+  versions PackageVersion[]
+}
+
+model PackageVersion {
+  id               String               @id @default(nanoid())
+  packageId        String
+  version          String
+  // approve inserts pending, publish-version flips pending to published, unpublish flips published to unpublished
+  status           PackageVersionStatus @default(pending)
+  displayName      String
+  shortDescription String
+  longDescription  String
+  homepage         String?
+  license          String
+  contributors     String
+  submissionId     String               @unique
+  // the object key is objects/sha256/<hash> in both buckets
+  bundleHash       String
+  lockfileHash     String
+  // set by the flip to published, read for ordering only
+  publishedAt      DateTime?            @db.Timestamptz(3)
+  createdAt        DateTime             @default(now()) @db.Timestamptz(3)
+
+  package    Package    @relation(fields: [packageId], references: [id])
+  submission Submission @relation(fields: [submissionId], references: [id])
+
+  // one submission per version: a second approval of name@version is a 409 here, even after unpublish
+  @@unique([packageId, version])
+  @@index([packageId, status, publishedAt])
+}
+
+model Submission {
+  id               String           @id @default(nanoid())
+  status           SubmissionStatus @default(pending)
+  authorId         String
+  contributors     String
+  name             String
+  version          String
+  displayName      String
+  shortDescription String
+  longDescription  String
+  homepage         String?
+  license          String
+  // set at create from the streamed upload
+  bundleHash       String
+  // set by processing at in_review
+  lockfileHash     String?
+  processingResult Json?
+  scanResult       Json?
+  // decidedById null means the note is automated (scanner, validator, dead letter)
+  note             String?
+  decidedById      String?
+  decidedAt        DateTime?        @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  author         User            @relation("SubmissionAuthor", fields: [authorId], references: [id])
+  decidedBy      User?           @relation("SubmissionDecider", fields: [decidedById], references: [id])
+  packageVersion PackageVersion?
+
+  @@index([authorId, createdAt])
+  @@index([status, createdAt])
+  // create counts open submissions by author and by name for the submission policy (submission-policy.ts)
+  @@index([authorId, status])
+  @@index([name, status])
 }

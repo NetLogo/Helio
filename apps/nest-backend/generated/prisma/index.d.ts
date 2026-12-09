@@ -38,6 +38,21 @@ export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
  * 
  */
 export type Event = $Result.DefaultSelection<Prisma.$EventPayload>
+/**
+ * Model Package
+ * 
+ */
+export type Package = $Result.DefaultSelection<Prisma.$PackagePayload>
+/**
+ * Model PackageVersion
+ * 
+ */
+export type PackageVersion = $Result.DefaultSelection<Prisma.$PackageVersionPayload>
+/**
+ * Model Submission
+ * 
+ */
+export type Submission = $Result.DefaultSelection<Prisma.$SubmissionPayload>
 
 /**
  * Enums
@@ -51,11 +66,42 @@ export namespace $Enums {
 
 export type SystemRole = (typeof SystemRole)[keyof typeof SystemRole]
 
+
+export const SubmissionStatus: {
+  pending: 'pending',
+  processing: 'processing',
+  in_review: 'in_review',
+  approved: 'approved',
+  rejected: 'rejected',
+  failed: 'failed',
+  error: 'error',
+  canceled: 'canceled'
+};
+
+export type SubmissionStatus = (typeof SubmissionStatus)[keyof typeof SubmissionStatus]
+
+
+export const PackageVersionStatus: {
+  pending: 'pending',
+  published: 'published',
+  unpublished: 'unpublished'
+};
+
+export type PackageVersionStatus = (typeof PackageVersionStatus)[keyof typeof PackageVersionStatus]
+
 }
 
 export type SystemRole = $Enums.SystemRole
 
 export const SystemRole: typeof $Enums.SystemRole
+
+export type SubmissionStatus = $Enums.SubmissionStatus
+
+export const SubmissionStatus: typeof $Enums.SubmissionStatus
+
+export type PackageVersionStatus = $Enums.PackageVersionStatus
+
+export const PackageVersionStatus: typeof $Enums.PackageVersionStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -227,6 +273,36 @@ export class PrismaClient<
     * ```
     */
   get event(): Prisma.EventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.package`: Exposes CRUD operations for the **Package** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Packages
+    * const packages = await prisma.package.findMany()
+    * ```
+    */
+  get package(): Prisma.PackageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.packageVersion`: Exposes CRUD operations for the **PackageVersion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PackageVersions
+    * const packageVersions = await prisma.packageVersion.findMany()
+    * ```
+    */
+  get packageVersion(): Prisma.PackageVersionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.submission`: Exposes CRUD operations for the **Submission** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Submissions
+    * const submissions = await prisma.submission.findMany()
+    * ```
+    */
+  get submission(): Prisma.SubmissionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -665,7 +741,10 @@ export namespace Prisma {
     Account: 'Account',
     Session: 'Session',
     Verification: 'Verification',
-    Event: 'Event'
+    Event: 'Event',
+    Package: 'Package',
+    PackageVersion: 'PackageVersion',
+    Submission: 'Submission'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -681,7 +760,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "account" | "session" | "verification" | "event"
+      modelProps: "user" | "account" | "session" | "verification" | "event" | "package" | "packageVersion" | "submission"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1055,6 +1134,228 @@ export namespace Prisma {
           }
         }
       }
+      Package: {
+        payload: Prisma.$PackagePayload<ExtArgs>
+        fields: Prisma.PackageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PackageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PackageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>
+          }
+          findFirst: {
+            args: Prisma.PackageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PackageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>
+          }
+          findMany: {
+            args: Prisma.PackageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>[]
+          }
+          create: {
+            args: Prisma.PackageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>
+          }
+          createMany: {
+            args: Prisma.PackageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PackageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>[]
+          }
+          delete: {
+            args: Prisma.PackageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>
+          }
+          update: {
+            args: Prisma.PackageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>
+          }
+          deleteMany: {
+            args: Prisma.PackageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PackageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PackageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>[]
+          }
+          upsert: {
+            args: Prisma.PackageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackagePayload>
+          }
+          aggregate: {
+            args: Prisma.PackageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePackage>
+          }
+          groupBy: {
+            args: Prisma.PackageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PackageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PackageCountArgs<ExtArgs>
+            result: $Utils.Optional<PackageCountAggregateOutputType> | number
+          }
+        }
+      }
+      PackageVersion: {
+        payload: Prisma.$PackageVersionPayload<ExtArgs>
+        fields: Prisma.PackageVersionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PackageVersionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PackageVersionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>
+          }
+          findFirst: {
+            args: Prisma.PackageVersionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PackageVersionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>
+          }
+          findMany: {
+            args: Prisma.PackageVersionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>[]
+          }
+          create: {
+            args: Prisma.PackageVersionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>
+          }
+          createMany: {
+            args: Prisma.PackageVersionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PackageVersionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>[]
+          }
+          delete: {
+            args: Prisma.PackageVersionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>
+          }
+          update: {
+            args: Prisma.PackageVersionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PackageVersionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PackageVersionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PackageVersionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>[]
+          }
+          upsert: {
+            args: Prisma.PackageVersionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PackageVersionPayload>
+          }
+          aggregate: {
+            args: Prisma.PackageVersionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePackageVersion>
+          }
+          groupBy: {
+            args: Prisma.PackageVersionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PackageVersionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PackageVersionCountArgs<ExtArgs>
+            result: $Utils.Optional<PackageVersionCountAggregateOutputType> | number
+          }
+        }
+      }
+      Submission: {
+        payload: Prisma.$SubmissionPayload<ExtArgs>
+        fields: Prisma.SubmissionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SubmissionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SubmissionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>
+          }
+          findFirst: {
+            args: Prisma.SubmissionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SubmissionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>
+          }
+          findMany: {
+            args: Prisma.SubmissionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>[]
+          }
+          create: {
+            args: Prisma.SubmissionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>
+          }
+          createMany: {
+            args: Prisma.SubmissionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SubmissionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>[]
+          }
+          delete: {
+            args: Prisma.SubmissionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>
+          }
+          update: {
+            args: Prisma.SubmissionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>
+          }
+          deleteMany: {
+            args: Prisma.SubmissionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SubmissionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SubmissionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>[]
+          }
+          upsert: {
+            args: Prisma.SubmissionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubmissionPayload>
+          }
+          aggregate: {
+            args: Prisma.SubmissionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSubmission>
+          }
+          groupBy: {
+            args: Prisma.SubmissionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SubmissionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SubmissionCountArgs<ExtArgs>
+            result: $Utils.Optional<SubmissionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1168,6 +1469,9 @@ export namespace Prisma {
     session?: SessionOmit
     verification?: VerificationOmit
     event?: EventOmit
+    package?: PackageOmit
+    packageVersion?: PackageVersionOmit
+    submission?: SubmissionOmit
   }
 
   /* Types for Logging */
@@ -1252,6 +1556,9 @@ export namespace Prisma {
     sessions: number
     verifications: number
     events: number
+    packages: number
+    submissions: number
+    decidedSubmissions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1259,6 +1566,9 @@ export namespace Prisma {
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
     verifications?: boolean | UserCountOutputTypeCountVerificationsArgs
     events?: boolean | UserCountOutputTypeCountEventsArgs
+    packages?: boolean | UserCountOutputTypeCountPackagesArgs
+    submissions?: boolean | UserCountOutputTypeCountSubmissionsArgs
+    decidedSubmissions?: boolean | UserCountOutputTypeCountDecidedSubmissionsArgs
   }
 
   // Custom InputTypes
@@ -1298,6 +1608,58 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EventWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPackagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PackageWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SubmissionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountDecidedSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SubmissionWhereInput
+  }
+
+
+  /**
+   * Count Type PackageCountOutputType
+   */
+
+  export type PackageCountOutputType = {
+    versions: number
+  }
+
+  export type PackageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    versions?: boolean | PackageCountOutputTypeCountVersionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PackageCountOutputType without action
+   */
+  export type PackageCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageCountOutputType
+     */
+    select?: PackageCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PackageCountOutputType without action
+   */
+  export type PackageCountOutputTypeCountVersionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PackageVersionWhereInput
   }
 
 
@@ -1529,6 +1891,9 @@ export namespace Prisma {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     verifications?: boolean | User$verificationsArgs<ExtArgs>
     events?: boolean | User$eventsArgs<ExtArgs>
+    packages?: boolean | User$packagesArgs<ExtArgs>
+    submissions?: boolean | User$submissionsArgs<ExtArgs>
+    decidedSubmissions?: boolean | User$decidedSubmissionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1583,6 +1948,9 @@ export namespace Prisma {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     verifications?: boolean | User$verificationsArgs<ExtArgs>
     events?: boolean | User$eventsArgs<ExtArgs>
+    packages?: boolean | User$packagesArgs<ExtArgs>
+    submissions?: boolean | User$submissionsArgs<ExtArgs>
+    decidedSubmissions?: boolean | User$decidedSubmissionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1595,6 +1963,9 @@ export namespace Prisma {
       sessions: Prisma.$SessionPayload<ExtArgs>[]
       verifications: Prisma.$VerificationPayload<ExtArgs>[]
       events: Prisma.$EventPayload<ExtArgs>[]
+      packages: Prisma.$PackagePayload<ExtArgs>[]
+      submissions: Prisma.$SubmissionPayload<ExtArgs>[]
+      decidedSubmissions: Prisma.$SubmissionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2007,6 +2378,9 @@ export namespace Prisma {
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     verifications<T extends User$verificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     events<T extends User$eventsArgs<ExtArgs> = {}>(args?: Subset<T, User$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    packages<T extends User$packagesArgs<ExtArgs> = {}>(args?: Subset<T, User$packagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    submissions<T extends User$submissionsArgs<ExtArgs> = {}>(args?: Subset<T, User$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    decidedSubmissions<T extends User$decidedSubmissionsArgs<ExtArgs> = {}>(args?: Subset<T, User$decidedSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2534,6 +2908,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EventScalarFieldEnum | EventScalarFieldEnum[]
+  }
+
+  /**
+   * User.packages
+   */
+  export type User$packagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    where?: PackageWhereInput
+    orderBy?: PackageOrderByWithRelationInput | PackageOrderByWithRelationInput[]
+    cursor?: PackageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PackageScalarFieldEnum | PackageScalarFieldEnum[]
+  }
+
+  /**
+   * User.submissions
+   */
+  export type User$submissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    where?: SubmissionWhereInput
+    orderBy?: SubmissionOrderByWithRelationInput | SubmissionOrderByWithRelationInput[]
+    cursor?: SubmissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SubmissionScalarFieldEnum | SubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * User.decidedSubmissions
+   */
+  export type User$decidedSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    where?: SubmissionWhereInput
+    orderBy?: SubmissionOrderByWithRelationInput | SubmissionOrderByWithRelationInput[]
+    cursor?: SubmissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SubmissionScalarFieldEnum | SubmissionScalarFieldEnum[]
   }
 
   /**
@@ -7031,6 +7477,3587 @@ export namespace Prisma {
 
 
   /**
+   * Model Package
+   */
+
+  export type AggregatePackage = {
+    _count: PackageCountAggregateOutputType | null
+    _min: PackageMinAggregateOutputType | null
+    _max: PackageMaxAggregateOutputType | null
+  }
+
+  export type PackageMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    authorId: string | null
+    createdAt: Date | null
+  }
+
+  export type PackageMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    authorId: string | null
+    createdAt: Date | null
+  }
+
+  export type PackageCountAggregateOutputType = {
+    id: number
+    name: number
+    authorId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PackageMinAggregateInputType = {
+    id?: true
+    name?: true
+    authorId?: true
+    createdAt?: true
+  }
+
+  export type PackageMaxAggregateInputType = {
+    id?: true
+    name?: true
+    authorId?: true
+    createdAt?: true
+  }
+
+  export type PackageCountAggregateInputType = {
+    id?: true
+    name?: true
+    authorId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PackageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Package to aggregate.
+     */
+    where?: PackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Packages to fetch.
+     */
+    orderBy?: PackageOrderByWithRelationInput | PackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Packages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Packages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Packages
+    **/
+    _count?: true | PackageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PackageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PackageMaxAggregateInputType
+  }
+
+  export type GetPackageAggregateType<T extends PackageAggregateArgs> = {
+        [P in keyof T & keyof AggregatePackage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePackage[P]>
+      : GetScalarType<T[P], AggregatePackage[P]>
+  }
+
+
+
+
+  export type PackageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PackageWhereInput
+    orderBy?: PackageOrderByWithAggregationInput | PackageOrderByWithAggregationInput[]
+    by: PackageScalarFieldEnum[] | PackageScalarFieldEnum
+    having?: PackageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PackageCountAggregateInputType | true
+    _min?: PackageMinAggregateInputType
+    _max?: PackageMaxAggregateInputType
+  }
+
+  export type PackageGroupByOutputType = {
+    id: string
+    name: string
+    authorId: string
+    createdAt: Date
+    _count: PackageCountAggregateOutputType | null
+    _min: PackageMinAggregateOutputType | null
+    _max: PackageMaxAggregateOutputType | null
+  }
+
+  type GetPackageGroupByPayload<T extends PackageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PackageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PackageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PackageGroupByOutputType[P]>
+            : GetScalarType<T[P], PackageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PackageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    authorId?: boolean
+    createdAt?: boolean
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    versions?: boolean | Package$versionsArgs<ExtArgs>
+    _count?: boolean | PackageCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["package"]>
+
+  export type PackageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    authorId?: boolean
+    createdAt?: boolean
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["package"]>
+
+  export type PackageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    authorId?: boolean
+    createdAt?: boolean
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["package"]>
+
+  export type PackageSelectScalar = {
+    id?: boolean
+    name?: boolean
+    authorId?: boolean
+    createdAt?: boolean
+  }
+
+  export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "authorId" | "createdAt", ExtArgs["result"]["package"]>
+  export type PackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    versions?: boolean | Package$versionsArgs<ExtArgs>
+    _count?: boolean | PackageCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PackageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PackageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $PackagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Package"
+    objects: {
+      author: Prisma.$UserPayload<ExtArgs>
+      versions: Prisma.$PackageVersionPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      authorId: string
+      createdAt: Date
+    }, ExtArgs["result"]["package"]>
+    composites: {}
+  }
+
+  type PackageGetPayload<S extends boolean | null | undefined | PackageDefaultArgs> = $Result.GetResult<Prisma.$PackagePayload, S>
+
+  type PackageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PackageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PackageCountAggregateInputType | true
+    }
+
+  export interface PackageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Package'], meta: { name: 'Package' } }
+    /**
+     * Find zero or one Package that matches the filter.
+     * @param {PackageFindUniqueArgs} args - Arguments to find a Package
+     * @example
+     * // Get one Package
+     * const package = await prisma.package.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PackageFindUniqueArgs>(args: SelectSubset<T, PackageFindUniqueArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Package that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PackageFindUniqueOrThrowArgs} args - Arguments to find a Package
+     * @example
+     * // Get one Package
+     * const package = await prisma.package.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PackageFindUniqueOrThrowArgs>(args: SelectSubset<T, PackageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Package that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageFindFirstArgs} args - Arguments to find a Package
+     * @example
+     * // Get one Package
+     * const package = await prisma.package.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PackageFindFirstArgs>(args?: SelectSubset<T, PackageFindFirstArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Package that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageFindFirstOrThrowArgs} args - Arguments to find a Package
+     * @example
+     * // Get one Package
+     * const package = await prisma.package.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PackageFindFirstOrThrowArgs>(args?: SelectSubset<T, PackageFindFirstOrThrowArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Packages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Packages
+     * const packages = await prisma.package.findMany()
+     * 
+     * // Get first 10 Packages
+     * const packages = await prisma.package.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const packageWithIdOnly = await prisma.package.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PackageFindManyArgs>(args?: SelectSubset<T, PackageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Package.
+     * @param {PackageCreateArgs} args - Arguments to create a Package.
+     * @example
+     * // Create one Package
+     * const Package = await prisma.package.create({
+     *   data: {
+     *     // ... data to create a Package
+     *   }
+     * })
+     * 
+     */
+    create<T extends PackageCreateArgs>(args: SelectSubset<T, PackageCreateArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Packages.
+     * @param {PackageCreateManyArgs} args - Arguments to create many Packages.
+     * @example
+     * // Create many Packages
+     * const package = await prisma.package.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PackageCreateManyArgs>(args?: SelectSubset<T, PackageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Packages and returns the data saved in the database.
+     * @param {PackageCreateManyAndReturnArgs} args - Arguments to create many Packages.
+     * @example
+     * // Create many Packages
+     * const package = await prisma.package.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Packages and only return the `id`
+     * const packageWithIdOnly = await prisma.package.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PackageCreateManyAndReturnArgs>(args?: SelectSubset<T, PackageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Package.
+     * @param {PackageDeleteArgs} args - Arguments to delete one Package.
+     * @example
+     * // Delete one Package
+     * const Package = await prisma.package.delete({
+     *   where: {
+     *     // ... filter to delete one Package
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PackageDeleteArgs>(args: SelectSubset<T, PackageDeleteArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Package.
+     * @param {PackageUpdateArgs} args - Arguments to update one Package.
+     * @example
+     * // Update one Package
+     * const package = await prisma.package.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PackageUpdateArgs>(args: SelectSubset<T, PackageUpdateArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Packages.
+     * @param {PackageDeleteManyArgs} args - Arguments to filter Packages to delete.
+     * @example
+     * // Delete a few Packages
+     * const { count } = await prisma.package.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PackageDeleteManyArgs>(args?: SelectSubset<T, PackageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Packages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Packages
+     * const package = await prisma.package.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PackageUpdateManyArgs>(args: SelectSubset<T, PackageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Packages and returns the data updated in the database.
+     * @param {PackageUpdateManyAndReturnArgs} args - Arguments to update many Packages.
+     * @example
+     * // Update many Packages
+     * const package = await prisma.package.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Packages and only return the `id`
+     * const packageWithIdOnly = await prisma.package.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PackageUpdateManyAndReturnArgs>(args: SelectSubset<T, PackageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Package.
+     * @param {PackageUpsertArgs} args - Arguments to update or create a Package.
+     * @example
+     * // Update or create a Package
+     * const package = await prisma.package.upsert({
+     *   create: {
+     *     // ... data to create a Package
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Package we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PackageUpsertArgs>(args: SelectSubset<T, PackageUpsertArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Packages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageCountArgs} args - Arguments to filter Packages to count.
+     * @example
+     * // Count the number of Packages
+     * const count = await prisma.package.count({
+     *   where: {
+     *     // ... the filter for the Packages we want to count
+     *   }
+     * })
+    **/
+    count<T extends PackageCountArgs>(
+      args?: Subset<T, PackageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PackageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Package.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PackageAggregateArgs>(args: Subset<T, PackageAggregateArgs>): Prisma.PrismaPromise<GetPackageAggregateType<T>>
+
+    /**
+     * Group by Package.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PackageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PackageGroupByArgs['orderBy'] }
+        : { orderBy?: PackageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PackageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPackageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Package model
+   */
+  readonly fields: PackageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Package.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PackageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    author<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    versions<T extends Package$versionsArgs<ExtArgs> = {}>(args?: Subset<T, Package$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Package model
+   */
+  interface PackageFieldRefs {
+    readonly id: FieldRef<"Package", 'String'>
+    readonly name: FieldRef<"Package", 'String'>
+    readonly authorId: FieldRef<"Package", 'String'>
+    readonly createdAt: FieldRef<"Package", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Package findUnique
+   */
+  export type PackageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * Filter, which Package to fetch.
+     */
+    where: PackageWhereUniqueInput
+  }
+
+  /**
+   * Package findUniqueOrThrow
+   */
+  export type PackageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * Filter, which Package to fetch.
+     */
+    where: PackageWhereUniqueInput
+  }
+
+  /**
+   * Package findFirst
+   */
+  export type PackageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * Filter, which Package to fetch.
+     */
+    where?: PackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Packages to fetch.
+     */
+    orderBy?: PackageOrderByWithRelationInput | PackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Packages.
+     */
+    cursor?: PackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Packages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Packages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Packages.
+     */
+    distinct?: PackageScalarFieldEnum | PackageScalarFieldEnum[]
+  }
+
+  /**
+   * Package findFirstOrThrow
+   */
+  export type PackageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * Filter, which Package to fetch.
+     */
+    where?: PackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Packages to fetch.
+     */
+    orderBy?: PackageOrderByWithRelationInput | PackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Packages.
+     */
+    cursor?: PackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Packages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Packages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Packages.
+     */
+    distinct?: PackageScalarFieldEnum | PackageScalarFieldEnum[]
+  }
+
+  /**
+   * Package findMany
+   */
+  export type PackageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * Filter, which Packages to fetch.
+     */
+    where?: PackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Packages to fetch.
+     */
+    orderBy?: PackageOrderByWithRelationInput | PackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Packages.
+     */
+    cursor?: PackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Packages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Packages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Packages.
+     */
+    distinct?: PackageScalarFieldEnum | PackageScalarFieldEnum[]
+  }
+
+  /**
+   * Package create
+   */
+  export type PackageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Package.
+     */
+    data: XOR<PackageCreateInput, PackageUncheckedCreateInput>
+  }
+
+  /**
+   * Package createMany
+   */
+  export type PackageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Packages.
+     */
+    data: PackageCreateManyInput | PackageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Package createManyAndReturn
+   */
+  export type PackageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * The data used to create many Packages.
+     */
+    data: PackageCreateManyInput | PackageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Package update
+   */
+  export type PackageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Package.
+     */
+    data: XOR<PackageUpdateInput, PackageUncheckedUpdateInput>
+    /**
+     * Choose, which Package to update.
+     */
+    where: PackageWhereUniqueInput
+  }
+
+  /**
+   * Package updateMany
+   */
+  export type PackageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Packages.
+     */
+    data: XOR<PackageUpdateManyMutationInput, PackageUncheckedUpdateManyInput>
+    /**
+     * Filter which Packages to update
+     */
+    where?: PackageWhereInput
+    /**
+     * Limit how many Packages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Package updateManyAndReturn
+   */
+  export type PackageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * The data used to update Packages.
+     */
+    data: XOR<PackageUpdateManyMutationInput, PackageUncheckedUpdateManyInput>
+    /**
+     * Filter which Packages to update
+     */
+    where?: PackageWhereInput
+    /**
+     * Limit how many Packages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Package upsert
+   */
+  export type PackageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Package to update in case it exists.
+     */
+    where: PackageWhereUniqueInput
+    /**
+     * In case the Package found by the `where` argument doesn't exist, create a new Package with this data.
+     */
+    create: XOR<PackageCreateInput, PackageUncheckedCreateInput>
+    /**
+     * In case the Package was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PackageUpdateInput, PackageUncheckedUpdateInput>
+  }
+
+  /**
+   * Package delete
+   */
+  export type PackageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+    /**
+     * Filter which Package to delete.
+     */
+    where: PackageWhereUniqueInput
+  }
+
+  /**
+   * Package deleteMany
+   */
+  export type PackageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Packages to delete
+     */
+    where?: PackageWhereInput
+    /**
+     * Limit how many Packages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Package.versions
+   */
+  export type Package$versionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    where?: PackageVersionWhereInput
+    orderBy?: PackageVersionOrderByWithRelationInput | PackageVersionOrderByWithRelationInput[]
+    cursor?: PackageVersionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PackageVersionScalarFieldEnum | PackageVersionScalarFieldEnum[]
+  }
+
+  /**
+   * Package without action
+   */
+  export type PackageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Package
+     */
+    select?: PackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Package
+     */
+    omit?: PackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PackageVersion
+   */
+
+  export type AggregatePackageVersion = {
+    _count: PackageVersionCountAggregateOutputType | null
+    _min: PackageVersionMinAggregateOutputType | null
+    _max: PackageVersionMaxAggregateOutputType | null
+  }
+
+  export type PackageVersionMinAggregateOutputType = {
+    id: string | null
+    packageId: string | null
+    version: string | null
+    status: $Enums.PackageVersionStatus | null
+    displayName: string | null
+    shortDescription: string | null
+    longDescription: string | null
+    homepage: string | null
+    license: string | null
+    contributors: string | null
+    submissionId: string | null
+    bundleHash: string | null
+    lockfileHash: string | null
+    publishedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type PackageVersionMaxAggregateOutputType = {
+    id: string | null
+    packageId: string | null
+    version: string | null
+    status: $Enums.PackageVersionStatus | null
+    displayName: string | null
+    shortDescription: string | null
+    longDescription: string | null
+    homepage: string | null
+    license: string | null
+    contributors: string | null
+    submissionId: string | null
+    bundleHash: string | null
+    lockfileHash: string | null
+    publishedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type PackageVersionCountAggregateOutputType = {
+    id: number
+    packageId: number
+    version: number
+    status: number
+    displayName: number
+    shortDescription: number
+    longDescription: number
+    homepage: number
+    license: number
+    contributors: number
+    submissionId: number
+    bundleHash: number
+    lockfileHash: number
+    publishedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PackageVersionMinAggregateInputType = {
+    id?: true
+    packageId?: true
+    version?: true
+    status?: true
+    displayName?: true
+    shortDescription?: true
+    longDescription?: true
+    homepage?: true
+    license?: true
+    contributors?: true
+    submissionId?: true
+    bundleHash?: true
+    lockfileHash?: true
+    publishedAt?: true
+    createdAt?: true
+  }
+
+  export type PackageVersionMaxAggregateInputType = {
+    id?: true
+    packageId?: true
+    version?: true
+    status?: true
+    displayName?: true
+    shortDescription?: true
+    longDescription?: true
+    homepage?: true
+    license?: true
+    contributors?: true
+    submissionId?: true
+    bundleHash?: true
+    lockfileHash?: true
+    publishedAt?: true
+    createdAt?: true
+  }
+
+  export type PackageVersionCountAggregateInputType = {
+    id?: true
+    packageId?: true
+    version?: true
+    status?: true
+    displayName?: true
+    shortDescription?: true
+    longDescription?: true
+    homepage?: true
+    license?: true
+    contributors?: true
+    submissionId?: true
+    bundleHash?: true
+    lockfileHash?: true
+    publishedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PackageVersionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PackageVersion to aggregate.
+     */
+    where?: PackageVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PackageVersions to fetch.
+     */
+    orderBy?: PackageVersionOrderByWithRelationInput | PackageVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PackageVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PackageVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PackageVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PackageVersions
+    **/
+    _count?: true | PackageVersionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PackageVersionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PackageVersionMaxAggregateInputType
+  }
+
+  export type GetPackageVersionAggregateType<T extends PackageVersionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePackageVersion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePackageVersion[P]>
+      : GetScalarType<T[P], AggregatePackageVersion[P]>
+  }
+
+
+
+
+  export type PackageVersionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PackageVersionWhereInput
+    orderBy?: PackageVersionOrderByWithAggregationInput | PackageVersionOrderByWithAggregationInput[]
+    by: PackageVersionScalarFieldEnum[] | PackageVersionScalarFieldEnum
+    having?: PackageVersionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PackageVersionCountAggregateInputType | true
+    _min?: PackageVersionMinAggregateInputType
+    _max?: PackageVersionMaxAggregateInputType
+  }
+
+  export type PackageVersionGroupByOutputType = {
+    id: string
+    packageId: string
+    version: string
+    status: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage: string | null
+    license: string
+    contributors: string
+    submissionId: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt: Date | null
+    createdAt: Date
+    _count: PackageVersionCountAggregateOutputType | null
+    _min: PackageVersionMinAggregateOutputType | null
+    _max: PackageVersionMaxAggregateOutputType | null
+  }
+
+  type GetPackageVersionGroupByPayload<T extends PackageVersionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PackageVersionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PackageVersionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PackageVersionGroupByOutputType[P]>
+            : GetScalarType<T[P], PackageVersionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PackageVersionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    packageId?: boolean
+    version?: boolean
+    status?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    contributors?: boolean
+    submissionId?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+    package?: boolean | PackageDefaultArgs<ExtArgs>
+    submission?: boolean | SubmissionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["packageVersion"]>
+
+  export type PackageVersionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    packageId?: boolean
+    version?: boolean
+    status?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    contributors?: boolean
+    submissionId?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+    package?: boolean | PackageDefaultArgs<ExtArgs>
+    submission?: boolean | SubmissionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["packageVersion"]>
+
+  export type PackageVersionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    packageId?: boolean
+    version?: boolean
+    status?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    contributors?: boolean
+    submissionId?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+    package?: boolean | PackageDefaultArgs<ExtArgs>
+    submission?: boolean | SubmissionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["packageVersion"]>
+
+  export type PackageVersionSelectScalar = {
+    id?: boolean
+    packageId?: boolean
+    version?: boolean
+    status?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    contributors?: boolean
+    submissionId?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type PackageVersionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "packageId" | "version" | "status" | "displayName" | "shortDescription" | "longDescription" | "homepage" | "license" | "contributors" | "submissionId" | "bundleHash" | "lockfileHash" | "publishedAt" | "createdAt", ExtArgs["result"]["packageVersion"]>
+  export type PackageVersionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    package?: boolean | PackageDefaultArgs<ExtArgs>
+    submission?: boolean | SubmissionDefaultArgs<ExtArgs>
+  }
+  export type PackageVersionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    package?: boolean | PackageDefaultArgs<ExtArgs>
+    submission?: boolean | SubmissionDefaultArgs<ExtArgs>
+  }
+  export type PackageVersionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    package?: boolean | PackageDefaultArgs<ExtArgs>
+    submission?: boolean | SubmissionDefaultArgs<ExtArgs>
+  }
+
+  export type $PackageVersionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PackageVersion"
+    objects: {
+      package: Prisma.$PackagePayload<ExtArgs>
+      submission: Prisma.$SubmissionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      packageId: string
+      version: string
+      status: $Enums.PackageVersionStatus
+      displayName: string
+      shortDescription: string
+      longDescription: string
+      homepage: string | null
+      license: string
+      contributors: string
+      submissionId: string
+      bundleHash: string
+      lockfileHash: string
+      publishedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["packageVersion"]>
+    composites: {}
+  }
+
+  type PackageVersionGetPayload<S extends boolean | null | undefined | PackageVersionDefaultArgs> = $Result.GetResult<Prisma.$PackageVersionPayload, S>
+
+  type PackageVersionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PackageVersionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PackageVersionCountAggregateInputType | true
+    }
+
+  export interface PackageVersionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PackageVersion'], meta: { name: 'PackageVersion' } }
+    /**
+     * Find zero or one PackageVersion that matches the filter.
+     * @param {PackageVersionFindUniqueArgs} args - Arguments to find a PackageVersion
+     * @example
+     * // Get one PackageVersion
+     * const packageVersion = await prisma.packageVersion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PackageVersionFindUniqueArgs>(args: SelectSubset<T, PackageVersionFindUniqueArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PackageVersion that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PackageVersionFindUniqueOrThrowArgs} args - Arguments to find a PackageVersion
+     * @example
+     * // Get one PackageVersion
+     * const packageVersion = await prisma.packageVersion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PackageVersionFindUniqueOrThrowArgs>(args: SelectSubset<T, PackageVersionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PackageVersion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageVersionFindFirstArgs} args - Arguments to find a PackageVersion
+     * @example
+     * // Get one PackageVersion
+     * const packageVersion = await prisma.packageVersion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PackageVersionFindFirstArgs>(args?: SelectSubset<T, PackageVersionFindFirstArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PackageVersion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageVersionFindFirstOrThrowArgs} args - Arguments to find a PackageVersion
+     * @example
+     * // Get one PackageVersion
+     * const packageVersion = await prisma.packageVersion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PackageVersionFindFirstOrThrowArgs>(args?: SelectSubset<T, PackageVersionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PackageVersions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageVersionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PackageVersions
+     * const packageVersions = await prisma.packageVersion.findMany()
+     * 
+     * // Get first 10 PackageVersions
+     * const packageVersions = await prisma.packageVersion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const packageVersionWithIdOnly = await prisma.packageVersion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PackageVersionFindManyArgs>(args?: SelectSubset<T, PackageVersionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PackageVersion.
+     * @param {PackageVersionCreateArgs} args - Arguments to create a PackageVersion.
+     * @example
+     * // Create one PackageVersion
+     * const PackageVersion = await prisma.packageVersion.create({
+     *   data: {
+     *     // ... data to create a PackageVersion
+     *   }
+     * })
+     * 
+     */
+    create<T extends PackageVersionCreateArgs>(args: SelectSubset<T, PackageVersionCreateArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PackageVersions.
+     * @param {PackageVersionCreateManyArgs} args - Arguments to create many PackageVersions.
+     * @example
+     * // Create many PackageVersions
+     * const packageVersion = await prisma.packageVersion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PackageVersionCreateManyArgs>(args?: SelectSubset<T, PackageVersionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PackageVersions and returns the data saved in the database.
+     * @param {PackageVersionCreateManyAndReturnArgs} args - Arguments to create many PackageVersions.
+     * @example
+     * // Create many PackageVersions
+     * const packageVersion = await prisma.packageVersion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PackageVersions and only return the `id`
+     * const packageVersionWithIdOnly = await prisma.packageVersion.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PackageVersionCreateManyAndReturnArgs>(args?: SelectSubset<T, PackageVersionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PackageVersion.
+     * @param {PackageVersionDeleteArgs} args - Arguments to delete one PackageVersion.
+     * @example
+     * // Delete one PackageVersion
+     * const PackageVersion = await prisma.packageVersion.delete({
+     *   where: {
+     *     // ... filter to delete one PackageVersion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PackageVersionDeleteArgs>(args: SelectSubset<T, PackageVersionDeleteArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PackageVersion.
+     * @param {PackageVersionUpdateArgs} args - Arguments to update one PackageVersion.
+     * @example
+     * // Update one PackageVersion
+     * const packageVersion = await prisma.packageVersion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PackageVersionUpdateArgs>(args: SelectSubset<T, PackageVersionUpdateArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PackageVersions.
+     * @param {PackageVersionDeleteManyArgs} args - Arguments to filter PackageVersions to delete.
+     * @example
+     * // Delete a few PackageVersions
+     * const { count } = await prisma.packageVersion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PackageVersionDeleteManyArgs>(args?: SelectSubset<T, PackageVersionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PackageVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageVersionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PackageVersions
+     * const packageVersion = await prisma.packageVersion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PackageVersionUpdateManyArgs>(args: SelectSubset<T, PackageVersionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PackageVersions and returns the data updated in the database.
+     * @param {PackageVersionUpdateManyAndReturnArgs} args - Arguments to update many PackageVersions.
+     * @example
+     * // Update many PackageVersions
+     * const packageVersion = await prisma.packageVersion.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PackageVersions and only return the `id`
+     * const packageVersionWithIdOnly = await prisma.packageVersion.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PackageVersionUpdateManyAndReturnArgs>(args: SelectSubset<T, PackageVersionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PackageVersion.
+     * @param {PackageVersionUpsertArgs} args - Arguments to update or create a PackageVersion.
+     * @example
+     * // Update or create a PackageVersion
+     * const packageVersion = await prisma.packageVersion.upsert({
+     *   create: {
+     *     // ... data to create a PackageVersion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PackageVersion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PackageVersionUpsertArgs>(args: SelectSubset<T, PackageVersionUpsertArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PackageVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageVersionCountArgs} args - Arguments to filter PackageVersions to count.
+     * @example
+     * // Count the number of PackageVersions
+     * const count = await prisma.packageVersion.count({
+     *   where: {
+     *     // ... the filter for the PackageVersions we want to count
+     *   }
+     * })
+    **/
+    count<T extends PackageVersionCountArgs>(
+      args?: Subset<T, PackageVersionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PackageVersionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PackageVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageVersionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PackageVersionAggregateArgs>(args: Subset<T, PackageVersionAggregateArgs>): Prisma.PrismaPromise<GetPackageVersionAggregateType<T>>
+
+    /**
+     * Group by PackageVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PackageVersionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PackageVersionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PackageVersionGroupByArgs['orderBy'] }
+        : { orderBy?: PackageVersionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PackageVersionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPackageVersionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PackageVersion model
+   */
+  readonly fields: PackageVersionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PackageVersion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PackageVersionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    package<T extends PackageDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PackageDefaultArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    submission<T extends SubmissionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SubmissionDefaultArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PackageVersion model
+   */
+  interface PackageVersionFieldRefs {
+    readonly id: FieldRef<"PackageVersion", 'String'>
+    readonly packageId: FieldRef<"PackageVersion", 'String'>
+    readonly version: FieldRef<"PackageVersion", 'String'>
+    readonly status: FieldRef<"PackageVersion", 'PackageVersionStatus'>
+    readonly displayName: FieldRef<"PackageVersion", 'String'>
+    readonly shortDescription: FieldRef<"PackageVersion", 'String'>
+    readonly longDescription: FieldRef<"PackageVersion", 'String'>
+    readonly homepage: FieldRef<"PackageVersion", 'String'>
+    readonly license: FieldRef<"PackageVersion", 'String'>
+    readonly contributors: FieldRef<"PackageVersion", 'String'>
+    readonly submissionId: FieldRef<"PackageVersion", 'String'>
+    readonly bundleHash: FieldRef<"PackageVersion", 'String'>
+    readonly lockfileHash: FieldRef<"PackageVersion", 'String'>
+    readonly publishedAt: FieldRef<"PackageVersion", 'DateTime'>
+    readonly createdAt: FieldRef<"PackageVersion", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PackageVersion findUnique
+   */
+  export type PackageVersionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PackageVersion to fetch.
+     */
+    where: PackageVersionWhereUniqueInput
+  }
+
+  /**
+   * PackageVersion findUniqueOrThrow
+   */
+  export type PackageVersionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PackageVersion to fetch.
+     */
+    where: PackageVersionWhereUniqueInput
+  }
+
+  /**
+   * PackageVersion findFirst
+   */
+  export type PackageVersionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PackageVersion to fetch.
+     */
+    where?: PackageVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PackageVersions to fetch.
+     */
+    orderBy?: PackageVersionOrderByWithRelationInput | PackageVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PackageVersions.
+     */
+    cursor?: PackageVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PackageVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PackageVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PackageVersions.
+     */
+    distinct?: PackageVersionScalarFieldEnum | PackageVersionScalarFieldEnum[]
+  }
+
+  /**
+   * PackageVersion findFirstOrThrow
+   */
+  export type PackageVersionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PackageVersion to fetch.
+     */
+    where?: PackageVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PackageVersions to fetch.
+     */
+    orderBy?: PackageVersionOrderByWithRelationInput | PackageVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PackageVersions.
+     */
+    cursor?: PackageVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PackageVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PackageVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PackageVersions.
+     */
+    distinct?: PackageVersionScalarFieldEnum | PackageVersionScalarFieldEnum[]
+  }
+
+  /**
+   * PackageVersion findMany
+   */
+  export type PackageVersionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PackageVersions to fetch.
+     */
+    where?: PackageVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PackageVersions to fetch.
+     */
+    orderBy?: PackageVersionOrderByWithRelationInput | PackageVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PackageVersions.
+     */
+    cursor?: PackageVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PackageVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PackageVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PackageVersions.
+     */
+    distinct?: PackageVersionScalarFieldEnum | PackageVersionScalarFieldEnum[]
+  }
+
+  /**
+   * PackageVersion create
+   */
+  export type PackageVersionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PackageVersion.
+     */
+    data: XOR<PackageVersionCreateInput, PackageVersionUncheckedCreateInput>
+  }
+
+  /**
+   * PackageVersion createMany
+   */
+  export type PackageVersionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PackageVersions.
+     */
+    data: PackageVersionCreateManyInput | PackageVersionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PackageVersion createManyAndReturn
+   */
+  export type PackageVersionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * The data used to create many PackageVersions.
+     */
+    data: PackageVersionCreateManyInput | PackageVersionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PackageVersion update
+   */
+  export type PackageVersionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PackageVersion.
+     */
+    data: XOR<PackageVersionUpdateInput, PackageVersionUncheckedUpdateInput>
+    /**
+     * Choose, which PackageVersion to update.
+     */
+    where: PackageVersionWhereUniqueInput
+  }
+
+  /**
+   * PackageVersion updateMany
+   */
+  export type PackageVersionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PackageVersions.
+     */
+    data: XOR<PackageVersionUpdateManyMutationInput, PackageVersionUncheckedUpdateManyInput>
+    /**
+     * Filter which PackageVersions to update
+     */
+    where?: PackageVersionWhereInput
+    /**
+     * Limit how many PackageVersions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PackageVersion updateManyAndReturn
+   */
+  export type PackageVersionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * The data used to update PackageVersions.
+     */
+    data: XOR<PackageVersionUpdateManyMutationInput, PackageVersionUncheckedUpdateManyInput>
+    /**
+     * Filter which PackageVersions to update
+     */
+    where?: PackageVersionWhereInput
+    /**
+     * Limit how many PackageVersions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PackageVersion upsert
+   */
+  export type PackageVersionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PackageVersion to update in case it exists.
+     */
+    where: PackageVersionWhereUniqueInput
+    /**
+     * In case the PackageVersion found by the `where` argument doesn't exist, create a new PackageVersion with this data.
+     */
+    create: XOR<PackageVersionCreateInput, PackageVersionUncheckedCreateInput>
+    /**
+     * In case the PackageVersion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PackageVersionUpdateInput, PackageVersionUncheckedUpdateInput>
+  }
+
+  /**
+   * PackageVersion delete
+   */
+  export type PackageVersionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    /**
+     * Filter which PackageVersion to delete.
+     */
+    where: PackageVersionWhereUniqueInput
+  }
+
+  /**
+   * PackageVersion deleteMany
+   */
+  export type PackageVersionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PackageVersions to delete
+     */
+    where?: PackageVersionWhereInput
+    /**
+     * Limit how many PackageVersions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PackageVersion without action
+   */
+  export type PackageVersionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Submission
+   */
+
+  export type AggregateSubmission = {
+    _count: SubmissionCountAggregateOutputType | null
+    _min: SubmissionMinAggregateOutputType | null
+    _max: SubmissionMaxAggregateOutputType | null
+  }
+
+  export type SubmissionMinAggregateOutputType = {
+    id: string | null
+    status: $Enums.SubmissionStatus | null
+    authorId: string | null
+    contributors: string | null
+    name: string | null
+    version: string | null
+    displayName: string | null
+    shortDescription: string | null
+    longDescription: string | null
+    homepage: string | null
+    license: string | null
+    bundleHash: string | null
+    lockfileHash: string | null
+    note: string | null
+    decidedById: string | null
+    decidedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SubmissionMaxAggregateOutputType = {
+    id: string | null
+    status: $Enums.SubmissionStatus | null
+    authorId: string | null
+    contributors: string | null
+    name: string | null
+    version: string | null
+    displayName: string | null
+    shortDescription: string | null
+    longDescription: string | null
+    homepage: string | null
+    license: string | null
+    bundleHash: string | null
+    lockfileHash: string | null
+    note: string | null
+    decidedById: string | null
+    decidedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SubmissionCountAggregateOutputType = {
+    id: number
+    status: number
+    authorId: number
+    contributors: number
+    name: number
+    version: number
+    displayName: number
+    shortDescription: number
+    longDescription: number
+    homepage: number
+    license: number
+    bundleHash: number
+    lockfileHash: number
+    processingResult: number
+    scanResult: number
+    note: number
+    decidedById: number
+    decidedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SubmissionMinAggregateInputType = {
+    id?: true
+    status?: true
+    authorId?: true
+    contributors?: true
+    name?: true
+    version?: true
+    displayName?: true
+    shortDescription?: true
+    longDescription?: true
+    homepage?: true
+    license?: true
+    bundleHash?: true
+    lockfileHash?: true
+    note?: true
+    decidedById?: true
+    decidedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SubmissionMaxAggregateInputType = {
+    id?: true
+    status?: true
+    authorId?: true
+    contributors?: true
+    name?: true
+    version?: true
+    displayName?: true
+    shortDescription?: true
+    longDescription?: true
+    homepage?: true
+    license?: true
+    bundleHash?: true
+    lockfileHash?: true
+    note?: true
+    decidedById?: true
+    decidedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SubmissionCountAggregateInputType = {
+    id?: true
+    status?: true
+    authorId?: true
+    contributors?: true
+    name?: true
+    version?: true
+    displayName?: true
+    shortDescription?: true
+    longDescription?: true
+    homepage?: true
+    license?: true
+    bundleHash?: true
+    lockfileHash?: true
+    processingResult?: true
+    scanResult?: true
+    note?: true
+    decidedById?: true
+    decidedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SubmissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Submission to aggregate.
+     */
+    where?: SubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Submissions to fetch.
+     */
+    orderBy?: SubmissionOrderByWithRelationInput | SubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Submissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Submissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Submissions
+    **/
+    _count?: true | SubmissionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SubmissionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SubmissionMaxAggregateInputType
+  }
+
+  export type GetSubmissionAggregateType<T extends SubmissionAggregateArgs> = {
+        [P in keyof T & keyof AggregateSubmission]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSubmission[P]>
+      : GetScalarType<T[P], AggregateSubmission[P]>
+  }
+
+
+
+
+  export type SubmissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SubmissionWhereInput
+    orderBy?: SubmissionOrderByWithAggregationInput | SubmissionOrderByWithAggregationInput[]
+    by: SubmissionScalarFieldEnum[] | SubmissionScalarFieldEnum
+    having?: SubmissionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SubmissionCountAggregateInputType | true
+    _min?: SubmissionMinAggregateInputType
+    _max?: SubmissionMaxAggregateInputType
+  }
+
+  export type SubmissionGroupByOutputType = {
+    id: string
+    status: $Enums.SubmissionStatus
+    authorId: string
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage: string | null
+    license: string
+    bundleHash: string
+    lockfileHash: string | null
+    processingResult: JsonValue | null
+    scanResult: JsonValue | null
+    note: string | null
+    decidedById: string | null
+    decidedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SubmissionCountAggregateOutputType | null
+    _min: SubmissionMinAggregateOutputType | null
+    _max: SubmissionMaxAggregateOutputType | null
+  }
+
+  type GetSubmissionGroupByPayload<T extends SubmissionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SubmissionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SubmissionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SubmissionGroupByOutputType[P]>
+            : GetScalarType<T[P], SubmissionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SubmissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    status?: boolean
+    authorId?: boolean
+    contributors?: boolean
+    name?: boolean
+    version?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    processingResult?: boolean
+    scanResult?: boolean
+    note?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    decidedBy?: boolean | Submission$decidedByArgs<ExtArgs>
+    packageVersion?: boolean | Submission$packageVersionArgs<ExtArgs>
+  }, ExtArgs["result"]["submission"]>
+
+  export type SubmissionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    status?: boolean
+    authorId?: boolean
+    contributors?: boolean
+    name?: boolean
+    version?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    processingResult?: boolean
+    scanResult?: boolean
+    note?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    decidedBy?: boolean | Submission$decidedByArgs<ExtArgs>
+  }, ExtArgs["result"]["submission"]>
+
+  export type SubmissionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    status?: boolean
+    authorId?: boolean
+    contributors?: boolean
+    name?: boolean
+    version?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    processingResult?: boolean
+    scanResult?: boolean
+    note?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    decidedBy?: boolean | Submission$decidedByArgs<ExtArgs>
+  }, ExtArgs["result"]["submission"]>
+
+  export type SubmissionSelectScalar = {
+    id?: boolean
+    status?: boolean
+    authorId?: boolean
+    contributors?: boolean
+    name?: boolean
+    version?: boolean
+    displayName?: boolean
+    shortDescription?: boolean
+    longDescription?: boolean
+    homepage?: boolean
+    license?: boolean
+    bundleHash?: boolean
+    lockfileHash?: boolean
+    processingResult?: boolean
+    scanResult?: boolean
+    note?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "status" | "authorId" | "contributors" | "name" | "version" | "displayName" | "shortDescription" | "longDescription" | "homepage" | "license" | "bundleHash" | "lockfileHash" | "processingResult" | "scanResult" | "note" | "decidedById" | "decidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["submission"]>
+  export type SubmissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    decidedBy?: boolean | Submission$decidedByArgs<ExtArgs>
+    packageVersion?: boolean | Submission$packageVersionArgs<ExtArgs>
+  }
+  export type SubmissionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    decidedBy?: boolean | Submission$decidedByArgs<ExtArgs>
+  }
+  export type SubmissionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    decidedBy?: boolean | Submission$decidedByArgs<ExtArgs>
+  }
+
+  export type $SubmissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Submission"
+    objects: {
+      author: Prisma.$UserPayload<ExtArgs>
+      decidedBy: Prisma.$UserPayload<ExtArgs> | null
+      packageVersion: Prisma.$PackageVersionPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      status: $Enums.SubmissionStatus
+      authorId: string
+      contributors: string
+      name: string
+      version: string
+      displayName: string
+      shortDescription: string
+      longDescription: string
+      homepage: string | null
+      license: string
+      bundleHash: string
+      lockfileHash: string | null
+      processingResult: Prisma.JsonValue | null
+      scanResult: Prisma.JsonValue | null
+      note: string | null
+      decidedById: string | null
+      decidedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["submission"]>
+    composites: {}
+  }
+
+  type SubmissionGetPayload<S extends boolean | null | undefined | SubmissionDefaultArgs> = $Result.GetResult<Prisma.$SubmissionPayload, S>
+
+  type SubmissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SubmissionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SubmissionCountAggregateInputType | true
+    }
+
+  export interface SubmissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Submission'], meta: { name: 'Submission' } }
+    /**
+     * Find zero or one Submission that matches the filter.
+     * @param {SubmissionFindUniqueArgs} args - Arguments to find a Submission
+     * @example
+     * // Get one Submission
+     * const submission = await prisma.submission.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SubmissionFindUniqueArgs>(args: SelectSubset<T, SubmissionFindUniqueArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Submission that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SubmissionFindUniqueOrThrowArgs} args - Arguments to find a Submission
+     * @example
+     * // Get one Submission
+     * const submission = await prisma.submission.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SubmissionFindUniqueOrThrowArgs>(args: SelectSubset<T, SubmissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Submission that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubmissionFindFirstArgs} args - Arguments to find a Submission
+     * @example
+     * // Get one Submission
+     * const submission = await prisma.submission.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SubmissionFindFirstArgs>(args?: SelectSubset<T, SubmissionFindFirstArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Submission that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubmissionFindFirstOrThrowArgs} args - Arguments to find a Submission
+     * @example
+     * // Get one Submission
+     * const submission = await prisma.submission.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SubmissionFindFirstOrThrowArgs>(args?: SelectSubset<T, SubmissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Submissions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubmissionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Submissions
+     * const submissions = await prisma.submission.findMany()
+     * 
+     * // Get first 10 Submissions
+     * const submissions = await prisma.submission.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const submissionWithIdOnly = await prisma.submission.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SubmissionFindManyArgs>(args?: SelectSubset<T, SubmissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Submission.
+     * @param {SubmissionCreateArgs} args - Arguments to create a Submission.
+     * @example
+     * // Create one Submission
+     * const Submission = await prisma.submission.create({
+     *   data: {
+     *     // ... data to create a Submission
+     *   }
+     * })
+     * 
+     */
+    create<T extends SubmissionCreateArgs>(args: SelectSubset<T, SubmissionCreateArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Submissions.
+     * @param {SubmissionCreateManyArgs} args - Arguments to create many Submissions.
+     * @example
+     * // Create many Submissions
+     * const submission = await prisma.submission.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SubmissionCreateManyArgs>(args?: SelectSubset<T, SubmissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Submissions and returns the data saved in the database.
+     * @param {SubmissionCreateManyAndReturnArgs} args - Arguments to create many Submissions.
+     * @example
+     * // Create many Submissions
+     * const submission = await prisma.submission.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Submissions and only return the `id`
+     * const submissionWithIdOnly = await prisma.submission.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SubmissionCreateManyAndReturnArgs>(args?: SelectSubset<T, SubmissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Submission.
+     * @param {SubmissionDeleteArgs} args - Arguments to delete one Submission.
+     * @example
+     * // Delete one Submission
+     * const Submission = await prisma.submission.delete({
+     *   where: {
+     *     // ... filter to delete one Submission
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SubmissionDeleteArgs>(args: SelectSubset<T, SubmissionDeleteArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Submission.
+     * @param {SubmissionUpdateArgs} args - Arguments to update one Submission.
+     * @example
+     * // Update one Submission
+     * const submission = await prisma.submission.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SubmissionUpdateArgs>(args: SelectSubset<T, SubmissionUpdateArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Submissions.
+     * @param {SubmissionDeleteManyArgs} args - Arguments to filter Submissions to delete.
+     * @example
+     * // Delete a few Submissions
+     * const { count } = await prisma.submission.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SubmissionDeleteManyArgs>(args?: SelectSubset<T, SubmissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Submissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubmissionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Submissions
+     * const submission = await prisma.submission.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SubmissionUpdateManyArgs>(args: SelectSubset<T, SubmissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Submissions and returns the data updated in the database.
+     * @param {SubmissionUpdateManyAndReturnArgs} args - Arguments to update many Submissions.
+     * @example
+     * // Update many Submissions
+     * const submission = await prisma.submission.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Submissions and only return the `id`
+     * const submissionWithIdOnly = await prisma.submission.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SubmissionUpdateManyAndReturnArgs>(args: SelectSubset<T, SubmissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Submission.
+     * @param {SubmissionUpsertArgs} args - Arguments to update or create a Submission.
+     * @example
+     * // Update or create a Submission
+     * const submission = await prisma.submission.upsert({
+     *   create: {
+     *     // ... data to create a Submission
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Submission we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SubmissionUpsertArgs>(args: SelectSubset<T, SubmissionUpsertArgs<ExtArgs>>): Prisma__SubmissionClient<$Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Submissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubmissionCountArgs} args - Arguments to filter Submissions to count.
+     * @example
+     * // Count the number of Submissions
+     * const count = await prisma.submission.count({
+     *   where: {
+     *     // ... the filter for the Submissions we want to count
+     *   }
+     * })
+    **/
+    count<T extends SubmissionCountArgs>(
+      args?: Subset<T, SubmissionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SubmissionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Submission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubmissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SubmissionAggregateArgs>(args: Subset<T, SubmissionAggregateArgs>): Prisma.PrismaPromise<GetSubmissionAggregateType<T>>
+
+    /**
+     * Group by Submission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubmissionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SubmissionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SubmissionGroupByArgs['orderBy'] }
+        : { orderBy?: SubmissionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SubmissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSubmissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Submission model
+   */
+  readonly fields: SubmissionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Submission.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SubmissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    author<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    decidedBy<T extends Submission$decidedByArgs<ExtArgs> = {}>(args?: Subset<T, Submission$decidedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    packageVersion<T extends Submission$packageVersionArgs<ExtArgs> = {}>(args?: Subset<T, Submission$packageVersionArgs<ExtArgs>>): Prisma__PackageVersionClient<$Result.GetResult<Prisma.$PackageVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Submission model
+   */
+  interface SubmissionFieldRefs {
+    readonly id: FieldRef<"Submission", 'String'>
+    readonly status: FieldRef<"Submission", 'SubmissionStatus'>
+    readonly authorId: FieldRef<"Submission", 'String'>
+    readonly contributors: FieldRef<"Submission", 'String'>
+    readonly name: FieldRef<"Submission", 'String'>
+    readonly version: FieldRef<"Submission", 'String'>
+    readonly displayName: FieldRef<"Submission", 'String'>
+    readonly shortDescription: FieldRef<"Submission", 'String'>
+    readonly longDescription: FieldRef<"Submission", 'String'>
+    readonly homepage: FieldRef<"Submission", 'String'>
+    readonly license: FieldRef<"Submission", 'String'>
+    readonly bundleHash: FieldRef<"Submission", 'String'>
+    readonly lockfileHash: FieldRef<"Submission", 'String'>
+    readonly processingResult: FieldRef<"Submission", 'Json'>
+    readonly scanResult: FieldRef<"Submission", 'Json'>
+    readonly note: FieldRef<"Submission", 'String'>
+    readonly decidedById: FieldRef<"Submission", 'String'>
+    readonly decidedAt: FieldRef<"Submission", 'DateTime'>
+    readonly createdAt: FieldRef<"Submission", 'DateTime'>
+    readonly updatedAt: FieldRef<"Submission", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Submission findUnique
+   */
+  export type SubmissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which Submission to fetch.
+     */
+    where: SubmissionWhereUniqueInput
+  }
+
+  /**
+   * Submission findUniqueOrThrow
+   */
+  export type SubmissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which Submission to fetch.
+     */
+    where: SubmissionWhereUniqueInput
+  }
+
+  /**
+   * Submission findFirst
+   */
+  export type SubmissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which Submission to fetch.
+     */
+    where?: SubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Submissions to fetch.
+     */
+    orderBy?: SubmissionOrderByWithRelationInput | SubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Submissions.
+     */
+    cursor?: SubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Submissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Submissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Submissions.
+     */
+    distinct?: SubmissionScalarFieldEnum | SubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * Submission findFirstOrThrow
+   */
+  export type SubmissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which Submission to fetch.
+     */
+    where?: SubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Submissions to fetch.
+     */
+    orderBy?: SubmissionOrderByWithRelationInput | SubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Submissions.
+     */
+    cursor?: SubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Submissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Submissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Submissions.
+     */
+    distinct?: SubmissionScalarFieldEnum | SubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * Submission findMany
+   */
+  export type SubmissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which Submissions to fetch.
+     */
+    where?: SubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Submissions to fetch.
+     */
+    orderBy?: SubmissionOrderByWithRelationInput | SubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Submissions.
+     */
+    cursor?: SubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Submissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Submissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Submissions.
+     */
+    distinct?: SubmissionScalarFieldEnum | SubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * Submission create
+   */
+  export type SubmissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Submission.
+     */
+    data: XOR<SubmissionCreateInput, SubmissionUncheckedCreateInput>
+  }
+
+  /**
+   * Submission createMany
+   */
+  export type SubmissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Submissions.
+     */
+    data: SubmissionCreateManyInput | SubmissionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Submission createManyAndReturn
+   */
+  export type SubmissionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * The data used to create many Submissions.
+     */
+    data: SubmissionCreateManyInput | SubmissionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Submission update
+   */
+  export type SubmissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Submission.
+     */
+    data: XOR<SubmissionUpdateInput, SubmissionUncheckedUpdateInput>
+    /**
+     * Choose, which Submission to update.
+     */
+    where: SubmissionWhereUniqueInput
+  }
+
+  /**
+   * Submission updateMany
+   */
+  export type SubmissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Submissions.
+     */
+    data: XOR<SubmissionUpdateManyMutationInput, SubmissionUncheckedUpdateManyInput>
+    /**
+     * Filter which Submissions to update
+     */
+    where?: SubmissionWhereInput
+    /**
+     * Limit how many Submissions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Submission updateManyAndReturn
+   */
+  export type SubmissionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * The data used to update Submissions.
+     */
+    data: XOR<SubmissionUpdateManyMutationInput, SubmissionUncheckedUpdateManyInput>
+    /**
+     * Filter which Submissions to update
+     */
+    where?: SubmissionWhereInput
+    /**
+     * Limit how many Submissions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Submission upsert
+   */
+  export type SubmissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Submission to update in case it exists.
+     */
+    where: SubmissionWhereUniqueInput
+    /**
+     * In case the Submission found by the `where` argument doesn't exist, create a new Submission with this data.
+     */
+    create: XOR<SubmissionCreateInput, SubmissionUncheckedCreateInput>
+    /**
+     * In case the Submission was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SubmissionUpdateInput, SubmissionUncheckedUpdateInput>
+  }
+
+  /**
+   * Submission delete
+   */
+  export type SubmissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+    /**
+     * Filter which Submission to delete.
+     */
+    where: SubmissionWhereUniqueInput
+  }
+
+  /**
+   * Submission deleteMany
+   */
+  export type SubmissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Submissions to delete
+     */
+    where?: SubmissionWhereInput
+    /**
+     * Limit how many Submissions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Submission.decidedBy
+   */
+  export type Submission$decidedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Submission.packageVersion
+   */
+  export type Submission$packageVersionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PackageVersion
+     */
+    select?: PackageVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PackageVersion
+     */
+    omit?: PackageVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PackageVersionInclude<ExtArgs> | null
+    where?: PackageVersionWhereInput
+  }
+
+  /**
+   * Submission without action
+   */
+  export type SubmissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Submission
+     */
+    select?: SubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Submission
+     */
+    omit?: SubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubmissionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -7122,6 +11149,63 @@ export namespace Prisma {
   export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
+  export const PackageScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    authorId: 'authorId',
+    createdAt: 'createdAt'
+  };
+
+  export type PackageScalarFieldEnum = (typeof PackageScalarFieldEnum)[keyof typeof PackageScalarFieldEnum]
+
+
+  export const PackageVersionScalarFieldEnum: {
+    id: 'id',
+    packageId: 'packageId',
+    version: 'version',
+    status: 'status',
+    displayName: 'displayName',
+    shortDescription: 'shortDescription',
+    longDescription: 'longDescription',
+    homepage: 'homepage',
+    license: 'license',
+    contributors: 'contributors',
+    submissionId: 'submissionId',
+    bundleHash: 'bundleHash',
+    lockfileHash: 'lockfileHash',
+    publishedAt: 'publishedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type PackageVersionScalarFieldEnum = (typeof PackageVersionScalarFieldEnum)[keyof typeof PackageVersionScalarFieldEnum]
+
+
+  export const SubmissionScalarFieldEnum: {
+    id: 'id',
+    status: 'status',
+    authorId: 'authorId',
+    contributors: 'contributors',
+    name: 'name',
+    version: 'version',
+    displayName: 'displayName',
+    shortDescription: 'shortDescription',
+    longDescription: 'longDescription',
+    homepage: 'homepage',
+    license: 'license',
+    bundleHash: 'bundleHash',
+    lockfileHash: 'lockfileHash',
+    processingResult: 'processingResult',
+    scanResult: 'scanResult',
+    note: 'note',
+    decidedById: 'decidedById',
+    decidedAt: 'decidedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SubmissionScalarFieldEnum = (typeof SubmissionScalarFieldEnum)[keyof typeof SubmissionScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -7135,6 +11219,14 @@ export namespace Prisma {
   };
 
   export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const QueryMode: {
@@ -7231,6 +11323,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PackageVersionStatus'
+   */
+  export type EnumPackageVersionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PackageVersionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PackageVersionStatus[]'
+   */
+  export type ListEnumPackageVersionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PackageVersionStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SubmissionStatus'
+   */
+  export type EnumSubmissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubmissionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'SubmissionStatus[]'
+   */
+  export type ListEnumSubmissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubmissionStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -7267,6 +11387,9 @@ export namespace Prisma {
     sessions?: SessionListRelationFilter
     verifications?: VerificationListRelationFilter
     events?: EventListRelationFilter
+    packages?: PackageListRelationFilter
+    submissions?: SubmissionListRelationFilter
+    decidedSubmissions?: SubmissionListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -7286,6 +11409,9 @@ export namespace Prisma {
     sessions?: SessionOrderByRelationAggregateInput
     verifications?: VerificationOrderByRelationAggregateInput
     events?: EventOrderByRelationAggregateInput
+    packages?: PackageOrderByRelationAggregateInput
+    submissions?: SubmissionOrderByRelationAggregateInput
+    decidedSubmissions?: SubmissionOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -7308,6 +11434,9 @@ export namespace Prisma {
     sessions?: SessionListRelationFilter
     verifications?: VerificationListRelationFilter
     events?: EventListRelationFilter
+    packages?: PackageListRelationFilter
+    submissions?: SubmissionListRelationFilter
+    decidedSubmissions?: SubmissionListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -7646,6 +11775,304 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Event"> | Date | string
   }
 
+  export type PackageWhereInput = {
+    AND?: PackageWhereInput | PackageWhereInput[]
+    OR?: PackageWhereInput[]
+    NOT?: PackageWhereInput | PackageWhereInput[]
+    id?: StringFilter<"Package"> | string
+    name?: StringFilter<"Package"> | string
+    authorId?: StringFilter<"Package"> | string
+    createdAt?: DateTimeFilter<"Package"> | Date | string
+    author?: XOR<UserScalarRelationFilter, UserWhereInput>
+    versions?: PackageVersionListRelationFilter
+  }
+
+  export type PackageOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    authorId?: SortOrder
+    createdAt?: SortOrder
+    author?: UserOrderByWithRelationInput
+    versions?: PackageVersionOrderByRelationAggregateInput
+  }
+
+  export type PackageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    name?: string
+    AND?: PackageWhereInput | PackageWhereInput[]
+    OR?: PackageWhereInput[]
+    NOT?: PackageWhereInput | PackageWhereInput[]
+    authorId?: StringFilter<"Package"> | string
+    createdAt?: DateTimeFilter<"Package"> | Date | string
+    author?: XOR<UserScalarRelationFilter, UserWhereInput>
+    versions?: PackageVersionListRelationFilter
+  }, "id" | "name">
+
+  export type PackageOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    authorId?: SortOrder
+    createdAt?: SortOrder
+    _count?: PackageCountOrderByAggregateInput
+    _max?: PackageMaxOrderByAggregateInput
+    _min?: PackageMinOrderByAggregateInput
+  }
+
+  export type PackageScalarWhereWithAggregatesInput = {
+    AND?: PackageScalarWhereWithAggregatesInput | PackageScalarWhereWithAggregatesInput[]
+    OR?: PackageScalarWhereWithAggregatesInput[]
+    NOT?: PackageScalarWhereWithAggregatesInput | PackageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Package"> | string
+    name?: StringWithAggregatesFilter<"Package"> | string
+    authorId?: StringWithAggregatesFilter<"Package"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Package"> | Date | string
+  }
+
+  export type PackageVersionWhereInput = {
+    AND?: PackageVersionWhereInput | PackageVersionWhereInput[]
+    OR?: PackageVersionWhereInput[]
+    NOT?: PackageVersionWhereInput | PackageVersionWhereInput[]
+    id?: StringFilter<"PackageVersion"> | string
+    packageId?: StringFilter<"PackageVersion"> | string
+    version?: StringFilter<"PackageVersion"> | string
+    status?: EnumPackageVersionStatusFilter<"PackageVersion"> | $Enums.PackageVersionStatus
+    displayName?: StringFilter<"PackageVersion"> | string
+    shortDescription?: StringFilter<"PackageVersion"> | string
+    longDescription?: StringFilter<"PackageVersion"> | string
+    homepage?: StringNullableFilter<"PackageVersion"> | string | null
+    license?: StringFilter<"PackageVersion"> | string
+    contributors?: StringFilter<"PackageVersion"> | string
+    submissionId?: StringFilter<"PackageVersion"> | string
+    bundleHash?: StringFilter<"PackageVersion"> | string
+    lockfileHash?: StringFilter<"PackageVersion"> | string
+    publishedAt?: DateTimeNullableFilter<"PackageVersion"> | Date | string | null
+    createdAt?: DateTimeFilter<"PackageVersion"> | Date | string
+    package?: XOR<PackageScalarRelationFilter, PackageWhereInput>
+    submission?: XOR<SubmissionScalarRelationFilter, SubmissionWhereInput>
+  }
+
+  export type PackageVersionOrderByWithRelationInput = {
+    id?: SortOrder
+    packageId?: SortOrder
+    version?: SortOrder
+    status?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrderInput | SortOrder
+    license?: SortOrder
+    contributors?: SortOrder
+    submissionId?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    package?: PackageOrderByWithRelationInput
+    submission?: SubmissionOrderByWithRelationInput
+  }
+
+  export type PackageVersionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    submissionId?: string
+    packageId_version?: PackageVersionPackageIdVersionCompoundUniqueInput
+    AND?: PackageVersionWhereInput | PackageVersionWhereInput[]
+    OR?: PackageVersionWhereInput[]
+    NOT?: PackageVersionWhereInput | PackageVersionWhereInput[]
+    packageId?: StringFilter<"PackageVersion"> | string
+    version?: StringFilter<"PackageVersion"> | string
+    status?: EnumPackageVersionStatusFilter<"PackageVersion"> | $Enums.PackageVersionStatus
+    displayName?: StringFilter<"PackageVersion"> | string
+    shortDescription?: StringFilter<"PackageVersion"> | string
+    longDescription?: StringFilter<"PackageVersion"> | string
+    homepage?: StringNullableFilter<"PackageVersion"> | string | null
+    license?: StringFilter<"PackageVersion"> | string
+    contributors?: StringFilter<"PackageVersion"> | string
+    bundleHash?: StringFilter<"PackageVersion"> | string
+    lockfileHash?: StringFilter<"PackageVersion"> | string
+    publishedAt?: DateTimeNullableFilter<"PackageVersion"> | Date | string | null
+    createdAt?: DateTimeFilter<"PackageVersion"> | Date | string
+    package?: XOR<PackageScalarRelationFilter, PackageWhereInput>
+    submission?: XOR<SubmissionScalarRelationFilter, SubmissionWhereInput>
+  }, "id" | "submissionId" | "packageId_version">
+
+  export type PackageVersionOrderByWithAggregationInput = {
+    id?: SortOrder
+    packageId?: SortOrder
+    version?: SortOrder
+    status?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrderInput | SortOrder
+    license?: SortOrder
+    contributors?: SortOrder
+    submissionId?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: PackageVersionCountOrderByAggregateInput
+    _max?: PackageVersionMaxOrderByAggregateInput
+    _min?: PackageVersionMinOrderByAggregateInput
+  }
+
+  export type PackageVersionScalarWhereWithAggregatesInput = {
+    AND?: PackageVersionScalarWhereWithAggregatesInput | PackageVersionScalarWhereWithAggregatesInput[]
+    OR?: PackageVersionScalarWhereWithAggregatesInput[]
+    NOT?: PackageVersionScalarWhereWithAggregatesInput | PackageVersionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PackageVersion"> | string
+    packageId?: StringWithAggregatesFilter<"PackageVersion"> | string
+    version?: StringWithAggregatesFilter<"PackageVersion"> | string
+    status?: EnumPackageVersionStatusWithAggregatesFilter<"PackageVersion"> | $Enums.PackageVersionStatus
+    displayName?: StringWithAggregatesFilter<"PackageVersion"> | string
+    shortDescription?: StringWithAggregatesFilter<"PackageVersion"> | string
+    longDescription?: StringWithAggregatesFilter<"PackageVersion"> | string
+    homepage?: StringNullableWithAggregatesFilter<"PackageVersion"> | string | null
+    license?: StringWithAggregatesFilter<"PackageVersion"> | string
+    contributors?: StringWithAggregatesFilter<"PackageVersion"> | string
+    submissionId?: StringWithAggregatesFilter<"PackageVersion"> | string
+    bundleHash?: StringWithAggregatesFilter<"PackageVersion"> | string
+    lockfileHash?: StringWithAggregatesFilter<"PackageVersion"> | string
+    publishedAt?: DateTimeNullableWithAggregatesFilter<"PackageVersion"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PackageVersion"> | Date | string
+  }
+
+  export type SubmissionWhereInput = {
+    AND?: SubmissionWhereInput | SubmissionWhereInput[]
+    OR?: SubmissionWhereInput[]
+    NOT?: SubmissionWhereInput | SubmissionWhereInput[]
+    id?: StringFilter<"Submission"> | string
+    status?: EnumSubmissionStatusFilter<"Submission"> | $Enums.SubmissionStatus
+    authorId?: StringFilter<"Submission"> | string
+    contributors?: StringFilter<"Submission"> | string
+    name?: StringFilter<"Submission"> | string
+    version?: StringFilter<"Submission"> | string
+    displayName?: StringFilter<"Submission"> | string
+    shortDescription?: StringFilter<"Submission"> | string
+    longDescription?: StringFilter<"Submission"> | string
+    homepage?: StringNullableFilter<"Submission"> | string | null
+    license?: StringFilter<"Submission"> | string
+    bundleHash?: StringFilter<"Submission"> | string
+    lockfileHash?: StringNullableFilter<"Submission"> | string | null
+    processingResult?: JsonNullableFilter<"Submission">
+    scanResult?: JsonNullableFilter<"Submission">
+    note?: StringNullableFilter<"Submission"> | string | null
+    decidedById?: StringNullableFilter<"Submission"> | string | null
+    decidedAt?: DateTimeNullableFilter<"Submission"> | Date | string | null
+    createdAt?: DateTimeFilter<"Submission"> | Date | string
+    updatedAt?: DateTimeFilter<"Submission"> | Date | string
+    author?: XOR<UserScalarRelationFilter, UserWhereInput>
+    decidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    packageVersion?: XOR<PackageVersionNullableScalarRelationFilter, PackageVersionWhereInput> | null
+  }
+
+  export type SubmissionOrderByWithRelationInput = {
+    id?: SortOrder
+    status?: SortOrder
+    authorId?: SortOrder
+    contributors?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrderInput | SortOrder
+    license?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrderInput | SortOrder
+    processingResult?: SortOrderInput | SortOrder
+    scanResult?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    author?: UserOrderByWithRelationInput
+    decidedBy?: UserOrderByWithRelationInput
+    packageVersion?: PackageVersionOrderByWithRelationInput
+  }
+
+  export type SubmissionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SubmissionWhereInput | SubmissionWhereInput[]
+    OR?: SubmissionWhereInput[]
+    NOT?: SubmissionWhereInput | SubmissionWhereInput[]
+    status?: EnumSubmissionStatusFilter<"Submission"> | $Enums.SubmissionStatus
+    authorId?: StringFilter<"Submission"> | string
+    contributors?: StringFilter<"Submission"> | string
+    name?: StringFilter<"Submission"> | string
+    version?: StringFilter<"Submission"> | string
+    displayName?: StringFilter<"Submission"> | string
+    shortDescription?: StringFilter<"Submission"> | string
+    longDescription?: StringFilter<"Submission"> | string
+    homepage?: StringNullableFilter<"Submission"> | string | null
+    license?: StringFilter<"Submission"> | string
+    bundleHash?: StringFilter<"Submission"> | string
+    lockfileHash?: StringNullableFilter<"Submission"> | string | null
+    processingResult?: JsonNullableFilter<"Submission">
+    scanResult?: JsonNullableFilter<"Submission">
+    note?: StringNullableFilter<"Submission"> | string | null
+    decidedById?: StringNullableFilter<"Submission"> | string | null
+    decidedAt?: DateTimeNullableFilter<"Submission"> | Date | string | null
+    createdAt?: DateTimeFilter<"Submission"> | Date | string
+    updatedAt?: DateTimeFilter<"Submission"> | Date | string
+    author?: XOR<UserScalarRelationFilter, UserWhereInput>
+    decidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    packageVersion?: XOR<PackageVersionNullableScalarRelationFilter, PackageVersionWhereInput> | null
+  }, "id">
+
+  export type SubmissionOrderByWithAggregationInput = {
+    id?: SortOrder
+    status?: SortOrder
+    authorId?: SortOrder
+    contributors?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrderInput | SortOrder
+    license?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrderInput | SortOrder
+    processingResult?: SortOrderInput | SortOrder
+    scanResult?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SubmissionCountOrderByAggregateInput
+    _max?: SubmissionMaxOrderByAggregateInput
+    _min?: SubmissionMinOrderByAggregateInput
+  }
+
+  export type SubmissionScalarWhereWithAggregatesInput = {
+    AND?: SubmissionScalarWhereWithAggregatesInput | SubmissionScalarWhereWithAggregatesInput[]
+    OR?: SubmissionScalarWhereWithAggregatesInput[]
+    NOT?: SubmissionScalarWhereWithAggregatesInput | SubmissionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Submission"> | string
+    status?: EnumSubmissionStatusWithAggregatesFilter<"Submission"> | $Enums.SubmissionStatus
+    authorId?: StringWithAggregatesFilter<"Submission"> | string
+    contributors?: StringWithAggregatesFilter<"Submission"> | string
+    name?: StringWithAggregatesFilter<"Submission"> | string
+    version?: StringWithAggregatesFilter<"Submission"> | string
+    displayName?: StringWithAggregatesFilter<"Submission"> | string
+    shortDescription?: StringWithAggregatesFilter<"Submission"> | string
+    longDescription?: StringWithAggregatesFilter<"Submission"> | string
+    homepage?: StringNullableWithAggregatesFilter<"Submission"> | string | null
+    license?: StringWithAggregatesFilter<"Submission"> | string
+    bundleHash?: StringWithAggregatesFilter<"Submission"> | string
+    lockfileHash?: StringNullableWithAggregatesFilter<"Submission"> | string | null
+    processingResult?: JsonNullableWithAggregatesFilter<"Submission">
+    scanResult?: JsonNullableWithAggregatesFilter<"Submission">
+    note?: StringNullableWithAggregatesFilter<"Submission"> | string | null
+    decidedById?: StringNullableWithAggregatesFilter<"Submission"> | string | null
+    decidedAt?: DateTimeNullableWithAggregatesFilter<"Submission"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Submission"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Submission"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name?: string | null
@@ -7663,6 +12090,9 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     verifications?: VerificationCreateNestedManyWithoutUserInput
     events?: EventCreateNestedManyWithoutActorInput
+    packages?: PackageCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -7682,6 +12112,9 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
     events?: EventUncheckedCreateNestedManyWithoutActorInput
+    packages?: PackageUncheckedCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionUncheckedCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionUncheckedCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserUpdateInput = {
@@ -7701,6 +12134,9 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     verifications?: VerificationUpdateManyWithoutUserNestedInput
     events?: EventUpdateManyWithoutActorNestedInput
+    packages?: PackageUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -7720,6 +12156,9 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
     events?: EventUncheckedUpdateManyWithoutActorNestedInput
+    packages?: PackageUncheckedUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUncheckedUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -8099,6 +12538,345 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PackageCreateInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    author: UserCreateNestedOneWithoutPackagesInput
+    versions?: PackageVersionCreateNestedManyWithoutPackageInput
+  }
+
+  export type PackageUncheckedCreateInput = {
+    id?: string
+    name: string
+    authorId: string
+    createdAt?: Date | string
+    versions?: PackageVersionUncheckedCreateNestedManyWithoutPackageInput
+  }
+
+  export type PackageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: UserUpdateOneRequiredWithoutPackagesNestedInput
+    versions?: PackageVersionUpdateManyWithoutPackageNestedInput
+  }
+
+  export type PackageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    authorId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versions?: PackageVersionUncheckedUpdateManyWithoutPackageNestedInput
+  }
+
+  export type PackageCreateManyInput = {
+    id?: string
+    name: string
+    authorId: string
+    createdAt?: Date | string
+  }
+
+  export type PackageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PackageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    authorId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PackageVersionCreateInput = {
+    id?: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    package: PackageCreateNestedOneWithoutVersionsInput
+    submission: SubmissionCreateNestedOneWithoutPackageVersionInput
+  }
+
+  export type PackageVersionUncheckedCreateInput = {
+    id?: string
+    packageId: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    submissionId: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type PackageVersionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    package?: PackageUpdateOneRequiredWithoutVersionsNestedInput
+    submission?: SubmissionUpdateOneRequiredWithoutPackageVersionNestedInput
+  }
+
+  export type PackageVersionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    packageId?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PackageVersionCreateManyInput = {
+    id?: string
+    packageId: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    submissionId: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type PackageVersionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PackageVersionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    packageId?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubmissionCreateInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    author: UserCreateNestedOneWithoutSubmissionsInput
+    decidedBy?: UserCreateNestedOneWithoutDecidedSubmissionsInput
+    packageVersion?: PackageVersionCreateNestedOneWithoutSubmissionInput
+  }
+
+  export type SubmissionUncheckedCreateInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    authorId: string
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedById?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    packageVersion?: PackageVersionUncheckedCreateNestedOneWithoutSubmissionInput
+  }
+
+  export type SubmissionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: UserUpdateOneRequiredWithoutSubmissionsNestedInput
+    decidedBy?: UserUpdateOneWithoutDecidedSubmissionsNestedInput
+    packageVersion?: PackageVersionUpdateOneWithoutSubmissionNestedInput
+  }
+
+  export type SubmissionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    authorId?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedById?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packageVersion?: PackageVersionUncheckedUpdateOneWithoutSubmissionNestedInput
+  }
+
+  export type SubmissionCreateManyInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    authorId: string
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedById?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SubmissionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubmissionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    authorId?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedById?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -8192,6 +12970,18 @@ export namespace Prisma {
     none?: EventWhereInput
   }
 
+  export type PackageListRelationFilter = {
+    every?: PackageWhereInput
+    some?: PackageWhereInput
+    none?: PackageWhereInput
+  }
+
+  export type SubmissionListRelationFilter = {
+    every?: SubmissionWhereInput
+    some?: SubmissionWhereInput
+    none?: SubmissionWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -8210,6 +13000,14 @@ export namespace Prisma {
   }
 
   export type EventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PackageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SubmissionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -8549,6 +13347,259 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
+  export type PackageVersionListRelationFilter = {
+    every?: PackageVersionWhereInput
+    some?: PackageVersionWhereInput
+    none?: PackageVersionWhereInput
+  }
+
+  export type PackageVersionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PackageCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    authorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PackageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    authorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PackageMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    authorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumPackageVersionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageVersionStatus | EnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageVersionStatusFilter<$PrismaModel> | $Enums.PackageVersionStatus
+  }
+
+  export type PackageScalarRelationFilter = {
+    is?: PackageWhereInput
+    isNot?: PackageWhereInput
+  }
+
+  export type SubmissionScalarRelationFilter = {
+    is?: SubmissionWhereInput
+    isNot?: SubmissionWhereInput
+  }
+
+  export type PackageVersionPackageIdVersionCompoundUniqueInput = {
+    packageId: string
+    version: string
+  }
+
+  export type PackageVersionCountOrderByAggregateInput = {
+    id?: SortOrder
+    packageId?: SortOrder
+    version?: SortOrder
+    status?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrder
+    license?: SortOrder
+    contributors?: SortOrder
+    submissionId?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    publishedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PackageVersionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    packageId?: SortOrder
+    version?: SortOrder
+    status?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrder
+    license?: SortOrder
+    contributors?: SortOrder
+    submissionId?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    publishedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PackageVersionMinOrderByAggregateInput = {
+    id?: SortOrder
+    packageId?: SortOrder
+    version?: SortOrder
+    status?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrder
+    license?: SortOrder
+    contributors?: SortOrder
+    submissionId?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    publishedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumPackageVersionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageVersionStatus | EnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageVersionStatusWithAggregatesFilter<$PrismaModel> | $Enums.PackageVersionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPackageVersionStatusFilter<$PrismaModel>
+    _max?: NestedEnumPackageVersionStatusFilter<$PrismaModel>
+  }
+
+  export type EnumSubmissionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubmissionStatus | EnumSubmissionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubmissionStatusFilter<$PrismaModel> | $Enums.SubmissionStatus
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type PackageVersionNullableScalarRelationFilter = {
+    is?: PackageVersionWhereInput | null
+    isNot?: PackageVersionWhereInput | null
+  }
+
+  export type SubmissionCountOrderByAggregateInput = {
+    id?: SortOrder
+    status?: SortOrder
+    authorId?: SortOrder
+    contributors?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrder
+    license?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    processingResult?: SortOrder
+    scanResult?: SortOrder
+    note?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SubmissionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    status?: SortOrder
+    authorId?: SortOrder
+    contributors?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrder
+    license?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    note?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SubmissionMinOrderByAggregateInput = {
+    id?: SortOrder
+    status?: SortOrder
+    authorId?: SortOrder
+    contributors?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
+    displayName?: SortOrder
+    shortDescription?: SortOrder
+    longDescription?: SortOrder
+    homepage?: SortOrder
+    license?: SortOrder
+    bundleHash?: SortOrder
+    lockfileHash?: SortOrder
+    note?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumSubmissionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubmissionStatus | EnumSubmissionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubmissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SubmissionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSubmissionStatusFilter<$PrismaModel>
+    _max?: NestedEnumSubmissionStatusFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -8577,6 +13628,27 @@ export namespace Prisma {
     connect?: EventWhereUniqueInput | EventWhereUniqueInput[]
   }
 
+  export type PackageCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<PackageCreateWithoutAuthorInput, PackageUncheckedCreateWithoutAuthorInput> | PackageCreateWithoutAuthorInput[] | PackageUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: PackageCreateOrConnectWithoutAuthorInput | PackageCreateOrConnectWithoutAuthorInput[]
+    createMany?: PackageCreateManyAuthorInputEnvelope
+    connect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+  }
+
+  export type SubmissionCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<SubmissionCreateWithoutAuthorInput, SubmissionUncheckedCreateWithoutAuthorInput> | SubmissionCreateWithoutAuthorInput[] | SubmissionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutAuthorInput | SubmissionCreateOrConnectWithoutAuthorInput[]
+    createMany?: SubmissionCreateManyAuthorInputEnvelope
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+  }
+
+  export type SubmissionCreateNestedManyWithoutDecidedByInput = {
+    create?: XOR<SubmissionCreateWithoutDecidedByInput, SubmissionUncheckedCreateWithoutDecidedByInput> | SubmissionCreateWithoutDecidedByInput[] | SubmissionUncheckedCreateWithoutDecidedByInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutDecidedByInput | SubmissionCreateOrConnectWithoutDecidedByInput[]
+    createMany?: SubmissionCreateManyDecidedByInputEnvelope
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -8603,6 +13675,27 @@ export namespace Prisma {
     connectOrCreate?: EventCreateOrConnectWithoutActorInput | EventCreateOrConnectWithoutActorInput[]
     createMany?: EventCreateManyActorInputEnvelope
     connect?: EventWhereUniqueInput | EventWhereUniqueInput[]
+  }
+
+  export type PackageUncheckedCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<PackageCreateWithoutAuthorInput, PackageUncheckedCreateWithoutAuthorInput> | PackageCreateWithoutAuthorInput[] | PackageUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: PackageCreateOrConnectWithoutAuthorInput | PackageCreateOrConnectWithoutAuthorInput[]
+    createMany?: PackageCreateManyAuthorInputEnvelope
+    connect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+  }
+
+  export type SubmissionUncheckedCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<SubmissionCreateWithoutAuthorInput, SubmissionUncheckedCreateWithoutAuthorInput> | SubmissionCreateWithoutAuthorInput[] | SubmissionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutAuthorInput | SubmissionCreateOrConnectWithoutAuthorInput[]
+    createMany?: SubmissionCreateManyAuthorInputEnvelope
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+  }
+
+  export type SubmissionUncheckedCreateNestedManyWithoutDecidedByInput = {
+    create?: XOR<SubmissionCreateWithoutDecidedByInput, SubmissionUncheckedCreateWithoutDecidedByInput> | SubmissionCreateWithoutDecidedByInput[] | SubmissionUncheckedCreateWithoutDecidedByInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutDecidedByInput | SubmissionCreateOrConnectWithoutDecidedByInput[]
+    createMany?: SubmissionCreateManyDecidedByInputEnvelope
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -8689,6 +13782,48 @@ export namespace Prisma {
     deleteMany?: EventScalarWhereInput | EventScalarWhereInput[]
   }
 
+  export type PackageUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<PackageCreateWithoutAuthorInput, PackageUncheckedCreateWithoutAuthorInput> | PackageCreateWithoutAuthorInput[] | PackageUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: PackageCreateOrConnectWithoutAuthorInput | PackageCreateOrConnectWithoutAuthorInput[]
+    upsert?: PackageUpsertWithWhereUniqueWithoutAuthorInput | PackageUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: PackageCreateManyAuthorInputEnvelope
+    set?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    disconnect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    delete?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    connect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    update?: PackageUpdateWithWhereUniqueWithoutAuthorInput | PackageUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: PackageUpdateManyWithWhereWithoutAuthorInput | PackageUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: PackageScalarWhereInput | PackageScalarWhereInput[]
+  }
+
+  export type SubmissionUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<SubmissionCreateWithoutAuthorInput, SubmissionUncheckedCreateWithoutAuthorInput> | SubmissionCreateWithoutAuthorInput[] | SubmissionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutAuthorInput | SubmissionCreateOrConnectWithoutAuthorInput[]
+    upsert?: SubmissionUpsertWithWhereUniqueWithoutAuthorInput | SubmissionUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: SubmissionCreateManyAuthorInputEnvelope
+    set?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    disconnect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    delete?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    update?: SubmissionUpdateWithWhereUniqueWithoutAuthorInput | SubmissionUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: SubmissionUpdateManyWithWhereWithoutAuthorInput | SubmissionUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: SubmissionScalarWhereInput | SubmissionScalarWhereInput[]
+  }
+
+  export type SubmissionUpdateManyWithoutDecidedByNestedInput = {
+    create?: XOR<SubmissionCreateWithoutDecidedByInput, SubmissionUncheckedCreateWithoutDecidedByInput> | SubmissionCreateWithoutDecidedByInput[] | SubmissionUncheckedCreateWithoutDecidedByInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutDecidedByInput | SubmissionCreateOrConnectWithoutDecidedByInput[]
+    upsert?: SubmissionUpsertWithWhereUniqueWithoutDecidedByInput | SubmissionUpsertWithWhereUniqueWithoutDecidedByInput[]
+    createMany?: SubmissionCreateManyDecidedByInputEnvelope
+    set?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    disconnect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    delete?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    update?: SubmissionUpdateWithWhereUniqueWithoutDecidedByInput | SubmissionUpdateWithWhereUniqueWithoutDecidedByInput[]
+    updateMany?: SubmissionUpdateManyWithWhereWithoutDecidedByInput | SubmissionUpdateManyWithWhereWithoutDecidedByInput[]
+    deleteMany?: SubmissionScalarWhereInput | SubmissionScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -8743,6 +13878,48 @@ export namespace Prisma {
     update?: EventUpdateWithWhereUniqueWithoutActorInput | EventUpdateWithWhereUniqueWithoutActorInput[]
     updateMany?: EventUpdateManyWithWhereWithoutActorInput | EventUpdateManyWithWhereWithoutActorInput[]
     deleteMany?: EventScalarWhereInput | EventScalarWhereInput[]
+  }
+
+  export type PackageUncheckedUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<PackageCreateWithoutAuthorInput, PackageUncheckedCreateWithoutAuthorInput> | PackageCreateWithoutAuthorInput[] | PackageUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: PackageCreateOrConnectWithoutAuthorInput | PackageCreateOrConnectWithoutAuthorInput[]
+    upsert?: PackageUpsertWithWhereUniqueWithoutAuthorInput | PackageUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: PackageCreateManyAuthorInputEnvelope
+    set?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    disconnect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    delete?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    connect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+    update?: PackageUpdateWithWhereUniqueWithoutAuthorInput | PackageUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: PackageUpdateManyWithWhereWithoutAuthorInput | PackageUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: PackageScalarWhereInput | PackageScalarWhereInput[]
+  }
+
+  export type SubmissionUncheckedUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<SubmissionCreateWithoutAuthorInput, SubmissionUncheckedCreateWithoutAuthorInput> | SubmissionCreateWithoutAuthorInput[] | SubmissionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutAuthorInput | SubmissionCreateOrConnectWithoutAuthorInput[]
+    upsert?: SubmissionUpsertWithWhereUniqueWithoutAuthorInput | SubmissionUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: SubmissionCreateManyAuthorInputEnvelope
+    set?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    disconnect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    delete?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    update?: SubmissionUpdateWithWhereUniqueWithoutAuthorInput | SubmissionUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: SubmissionUpdateManyWithWhereWithoutAuthorInput | SubmissionUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: SubmissionScalarWhereInput | SubmissionScalarWhereInput[]
+  }
+
+  export type SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput = {
+    create?: XOR<SubmissionCreateWithoutDecidedByInput, SubmissionUncheckedCreateWithoutDecidedByInput> | SubmissionCreateWithoutDecidedByInput[] | SubmissionUncheckedCreateWithoutDecidedByInput[]
+    connectOrCreate?: SubmissionCreateOrConnectWithoutDecidedByInput | SubmissionCreateOrConnectWithoutDecidedByInput[]
+    upsert?: SubmissionUpsertWithWhereUniqueWithoutDecidedByInput | SubmissionUpsertWithWhereUniqueWithoutDecidedByInput[]
+    createMany?: SubmissionCreateManyDecidedByInputEnvelope
+    set?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    disconnect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    delete?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    connect?: SubmissionWhereUniqueInput | SubmissionWhereUniqueInput[]
+    update?: SubmissionUpdateWithWhereUniqueWithoutDecidedByInput | SubmissionUpdateWithWhereUniqueWithoutDecidedByInput[]
+    updateMany?: SubmissionUpdateManyWithWhereWithoutDecidedByInput | SubmissionUpdateManyWithWhereWithoutDecidedByInput[]
+    deleteMany?: SubmissionScalarWhereInput | SubmissionScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutAccountsInput = {
@@ -8801,6 +13978,160 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutEventsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutEventsInput, UserUpdateWithoutEventsInput>, UserUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type UserCreateNestedOneWithoutPackagesInput = {
+    create?: XOR<UserCreateWithoutPackagesInput, UserUncheckedCreateWithoutPackagesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPackagesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type PackageVersionCreateNestedManyWithoutPackageInput = {
+    create?: XOR<PackageVersionCreateWithoutPackageInput, PackageVersionUncheckedCreateWithoutPackageInput> | PackageVersionCreateWithoutPackageInput[] | PackageVersionUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutPackageInput | PackageVersionCreateOrConnectWithoutPackageInput[]
+    createMany?: PackageVersionCreateManyPackageInputEnvelope
+    connect?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+  }
+
+  export type PackageVersionUncheckedCreateNestedManyWithoutPackageInput = {
+    create?: XOR<PackageVersionCreateWithoutPackageInput, PackageVersionUncheckedCreateWithoutPackageInput> | PackageVersionCreateWithoutPackageInput[] | PackageVersionUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutPackageInput | PackageVersionCreateOrConnectWithoutPackageInput[]
+    createMany?: PackageVersionCreateManyPackageInputEnvelope
+    connect?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutPackagesNestedInput = {
+    create?: XOR<UserCreateWithoutPackagesInput, UserUncheckedCreateWithoutPackagesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPackagesInput
+    upsert?: UserUpsertWithoutPackagesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPackagesInput, UserUpdateWithoutPackagesInput>, UserUncheckedUpdateWithoutPackagesInput>
+  }
+
+  export type PackageVersionUpdateManyWithoutPackageNestedInput = {
+    create?: XOR<PackageVersionCreateWithoutPackageInput, PackageVersionUncheckedCreateWithoutPackageInput> | PackageVersionCreateWithoutPackageInput[] | PackageVersionUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutPackageInput | PackageVersionCreateOrConnectWithoutPackageInput[]
+    upsert?: PackageVersionUpsertWithWhereUniqueWithoutPackageInput | PackageVersionUpsertWithWhereUniqueWithoutPackageInput[]
+    createMany?: PackageVersionCreateManyPackageInputEnvelope
+    set?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    disconnect?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    delete?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    connect?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    update?: PackageVersionUpdateWithWhereUniqueWithoutPackageInput | PackageVersionUpdateWithWhereUniqueWithoutPackageInput[]
+    updateMany?: PackageVersionUpdateManyWithWhereWithoutPackageInput | PackageVersionUpdateManyWithWhereWithoutPackageInput[]
+    deleteMany?: PackageVersionScalarWhereInput | PackageVersionScalarWhereInput[]
+  }
+
+  export type PackageVersionUncheckedUpdateManyWithoutPackageNestedInput = {
+    create?: XOR<PackageVersionCreateWithoutPackageInput, PackageVersionUncheckedCreateWithoutPackageInput> | PackageVersionCreateWithoutPackageInput[] | PackageVersionUncheckedCreateWithoutPackageInput[]
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutPackageInput | PackageVersionCreateOrConnectWithoutPackageInput[]
+    upsert?: PackageVersionUpsertWithWhereUniqueWithoutPackageInput | PackageVersionUpsertWithWhereUniqueWithoutPackageInput[]
+    createMany?: PackageVersionCreateManyPackageInputEnvelope
+    set?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    disconnect?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    delete?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    connect?: PackageVersionWhereUniqueInput | PackageVersionWhereUniqueInput[]
+    update?: PackageVersionUpdateWithWhereUniqueWithoutPackageInput | PackageVersionUpdateWithWhereUniqueWithoutPackageInput[]
+    updateMany?: PackageVersionUpdateManyWithWhereWithoutPackageInput | PackageVersionUpdateManyWithWhereWithoutPackageInput[]
+    deleteMany?: PackageVersionScalarWhereInput | PackageVersionScalarWhereInput[]
+  }
+
+  export type PackageCreateNestedOneWithoutVersionsInput = {
+    create?: XOR<PackageCreateWithoutVersionsInput, PackageUncheckedCreateWithoutVersionsInput>
+    connectOrCreate?: PackageCreateOrConnectWithoutVersionsInput
+    connect?: PackageWhereUniqueInput
+  }
+
+  export type SubmissionCreateNestedOneWithoutPackageVersionInput = {
+    create?: XOR<SubmissionCreateWithoutPackageVersionInput, SubmissionUncheckedCreateWithoutPackageVersionInput>
+    connectOrCreate?: SubmissionCreateOrConnectWithoutPackageVersionInput
+    connect?: SubmissionWhereUniqueInput
+  }
+
+  export type EnumPackageVersionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PackageVersionStatus
+  }
+
+  export type PackageUpdateOneRequiredWithoutVersionsNestedInput = {
+    create?: XOR<PackageCreateWithoutVersionsInput, PackageUncheckedCreateWithoutVersionsInput>
+    connectOrCreate?: PackageCreateOrConnectWithoutVersionsInput
+    upsert?: PackageUpsertWithoutVersionsInput
+    connect?: PackageWhereUniqueInput
+    update?: XOR<XOR<PackageUpdateToOneWithWhereWithoutVersionsInput, PackageUpdateWithoutVersionsInput>, PackageUncheckedUpdateWithoutVersionsInput>
+  }
+
+  export type SubmissionUpdateOneRequiredWithoutPackageVersionNestedInput = {
+    create?: XOR<SubmissionCreateWithoutPackageVersionInput, SubmissionUncheckedCreateWithoutPackageVersionInput>
+    connectOrCreate?: SubmissionCreateOrConnectWithoutPackageVersionInput
+    upsert?: SubmissionUpsertWithoutPackageVersionInput
+    connect?: SubmissionWhereUniqueInput
+    update?: XOR<XOR<SubmissionUpdateToOneWithWhereWithoutPackageVersionInput, SubmissionUpdateWithoutPackageVersionInput>, SubmissionUncheckedUpdateWithoutPackageVersionInput>
+  }
+
+  export type UserCreateNestedOneWithoutSubmissionsInput = {
+    create?: XOR<UserCreateWithoutSubmissionsInput, UserUncheckedCreateWithoutSubmissionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSubmissionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutDecidedSubmissionsInput = {
+    create?: XOR<UserCreateWithoutDecidedSubmissionsInput, UserUncheckedCreateWithoutDecidedSubmissionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDecidedSubmissionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type PackageVersionCreateNestedOneWithoutSubmissionInput = {
+    create?: XOR<PackageVersionCreateWithoutSubmissionInput, PackageVersionUncheckedCreateWithoutSubmissionInput>
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutSubmissionInput
+    connect?: PackageVersionWhereUniqueInput
+  }
+
+  export type PackageVersionUncheckedCreateNestedOneWithoutSubmissionInput = {
+    create?: XOR<PackageVersionCreateWithoutSubmissionInput, PackageVersionUncheckedCreateWithoutSubmissionInput>
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutSubmissionInput
+    connect?: PackageVersionWhereUniqueInput
+  }
+
+  export type EnumSubmissionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SubmissionStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutSubmissionsNestedInput = {
+    create?: XOR<UserCreateWithoutSubmissionsInput, UserUncheckedCreateWithoutSubmissionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSubmissionsInput
+    upsert?: UserUpsertWithoutSubmissionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSubmissionsInput, UserUpdateWithoutSubmissionsInput>, UserUncheckedUpdateWithoutSubmissionsInput>
+  }
+
+  export type UserUpdateOneWithoutDecidedSubmissionsNestedInput = {
+    create?: XOR<UserCreateWithoutDecidedSubmissionsInput, UserUncheckedCreateWithoutDecidedSubmissionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDecidedSubmissionsInput
+    upsert?: UserUpsertWithoutDecidedSubmissionsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutDecidedSubmissionsInput, UserUpdateWithoutDecidedSubmissionsInput>, UserUncheckedUpdateWithoutDecidedSubmissionsInput>
+  }
+
+  export type PackageVersionUpdateOneWithoutSubmissionNestedInput = {
+    create?: XOR<PackageVersionCreateWithoutSubmissionInput, PackageVersionUncheckedCreateWithoutSubmissionInput>
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutSubmissionInput
+    upsert?: PackageVersionUpsertWithoutSubmissionInput
+    disconnect?: PackageVersionWhereInput | boolean
+    delete?: PackageVersionWhereInput | boolean
+    connect?: PackageVersionWhereUniqueInput
+    update?: XOR<XOR<PackageVersionUpdateToOneWithWhereWithoutSubmissionInput, PackageVersionUpdateWithoutSubmissionInput>, PackageVersionUncheckedUpdateWithoutSubmissionInput>
+  }
+
+  export type PackageVersionUncheckedUpdateOneWithoutSubmissionNestedInput = {
+    create?: XOR<PackageVersionCreateWithoutSubmissionInput, PackageVersionUncheckedCreateWithoutSubmissionInput>
+    connectOrCreate?: PackageVersionCreateOrConnectWithoutSubmissionInput
+    upsert?: PackageVersionUpsertWithoutSubmissionInput
+    disconnect?: PackageVersionWhereInput | boolean
+    delete?: PackageVersionWhereInput | boolean
+    connect?: PackageVersionWhereUniqueInput
+    update?: XOR<XOR<PackageVersionUpdateToOneWithWhereWithoutSubmissionInput, PackageVersionUpdateWithoutSubmissionInput>, PackageVersionUncheckedUpdateWithoutSubmissionInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -9003,6 +14334,63 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumPackageVersionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageVersionStatus | EnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageVersionStatusFilter<$PrismaModel> | $Enums.PackageVersionStatus
+  }
+
+  export type NestedEnumPackageVersionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PackageVersionStatus | EnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PackageVersionStatus[] | ListEnumPackageVersionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPackageVersionStatusWithAggregatesFilter<$PrismaModel> | $Enums.PackageVersionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPackageVersionStatusFilter<$PrismaModel>
+    _max?: NestedEnumPackageVersionStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSubmissionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubmissionStatus | EnumSubmissionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubmissionStatusFilter<$PrismaModel> | $Enums.SubmissionStatus
+  }
+
+  export type NestedEnumSubmissionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubmissionStatus | EnumSubmissionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubmissionStatus[] | ListEnumSubmissionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubmissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SubmissionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSubmissionStatusFilter<$PrismaModel>
+    _max?: NestedEnumSubmissionStatusFilter<$PrismaModel>
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
   export type AccountCreateWithoutUserInput = {
     id?: string
     accountId: string
@@ -9131,6 +14519,142 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PackageCreateWithoutAuthorInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    versions?: PackageVersionCreateNestedManyWithoutPackageInput
+  }
+
+  export type PackageUncheckedCreateWithoutAuthorInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    versions?: PackageVersionUncheckedCreateNestedManyWithoutPackageInput
+  }
+
+  export type PackageCreateOrConnectWithoutAuthorInput = {
+    where: PackageWhereUniqueInput
+    create: XOR<PackageCreateWithoutAuthorInput, PackageUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type PackageCreateManyAuthorInputEnvelope = {
+    data: PackageCreateManyAuthorInput | PackageCreateManyAuthorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SubmissionCreateWithoutAuthorInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    decidedBy?: UserCreateNestedOneWithoutDecidedSubmissionsInput
+    packageVersion?: PackageVersionCreateNestedOneWithoutSubmissionInput
+  }
+
+  export type SubmissionUncheckedCreateWithoutAuthorInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedById?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    packageVersion?: PackageVersionUncheckedCreateNestedOneWithoutSubmissionInput
+  }
+
+  export type SubmissionCreateOrConnectWithoutAuthorInput = {
+    where: SubmissionWhereUniqueInput
+    create: XOR<SubmissionCreateWithoutAuthorInput, SubmissionUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type SubmissionCreateManyAuthorInputEnvelope = {
+    data: SubmissionCreateManyAuthorInput | SubmissionCreateManyAuthorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SubmissionCreateWithoutDecidedByInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    author: UserCreateNestedOneWithoutSubmissionsInput
+    packageVersion?: PackageVersionCreateNestedOneWithoutSubmissionInput
+  }
+
+  export type SubmissionUncheckedCreateWithoutDecidedByInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    authorId: string
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    packageVersion?: PackageVersionUncheckedCreateNestedOneWithoutSubmissionInput
+  }
+
+  export type SubmissionCreateOrConnectWithoutDecidedByInput = {
+    where: SubmissionWhereUniqueInput
+    create: XOR<SubmissionCreateWithoutDecidedByInput, SubmissionUncheckedCreateWithoutDecidedByInput>
+  }
+
+  export type SubmissionCreateManyDecidedByInputEnvelope = {
+    data: SubmissionCreateManyDecidedByInput | SubmissionCreateManyDecidedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithWhereUniqueWithoutUserInput = {
     where: AccountWhereUniqueInput
     update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
@@ -9255,6 +14779,90 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Event"> | Date | string
   }
 
+  export type PackageUpsertWithWhereUniqueWithoutAuthorInput = {
+    where: PackageWhereUniqueInput
+    update: XOR<PackageUpdateWithoutAuthorInput, PackageUncheckedUpdateWithoutAuthorInput>
+    create: XOR<PackageCreateWithoutAuthorInput, PackageUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type PackageUpdateWithWhereUniqueWithoutAuthorInput = {
+    where: PackageWhereUniqueInput
+    data: XOR<PackageUpdateWithoutAuthorInput, PackageUncheckedUpdateWithoutAuthorInput>
+  }
+
+  export type PackageUpdateManyWithWhereWithoutAuthorInput = {
+    where: PackageScalarWhereInput
+    data: XOR<PackageUpdateManyMutationInput, PackageUncheckedUpdateManyWithoutAuthorInput>
+  }
+
+  export type PackageScalarWhereInput = {
+    AND?: PackageScalarWhereInput | PackageScalarWhereInput[]
+    OR?: PackageScalarWhereInput[]
+    NOT?: PackageScalarWhereInput | PackageScalarWhereInput[]
+    id?: StringFilter<"Package"> | string
+    name?: StringFilter<"Package"> | string
+    authorId?: StringFilter<"Package"> | string
+    createdAt?: DateTimeFilter<"Package"> | Date | string
+  }
+
+  export type SubmissionUpsertWithWhereUniqueWithoutAuthorInput = {
+    where: SubmissionWhereUniqueInput
+    update: XOR<SubmissionUpdateWithoutAuthorInput, SubmissionUncheckedUpdateWithoutAuthorInput>
+    create: XOR<SubmissionCreateWithoutAuthorInput, SubmissionUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type SubmissionUpdateWithWhereUniqueWithoutAuthorInput = {
+    where: SubmissionWhereUniqueInput
+    data: XOR<SubmissionUpdateWithoutAuthorInput, SubmissionUncheckedUpdateWithoutAuthorInput>
+  }
+
+  export type SubmissionUpdateManyWithWhereWithoutAuthorInput = {
+    where: SubmissionScalarWhereInput
+    data: XOR<SubmissionUpdateManyMutationInput, SubmissionUncheckedUpdateManyWithoutAuthorInput>
+  }
+
+  export type SubmissionScalarWhereInput = {
+    AND?: SubmissionScalarWhereInput | SubmissionScalarWhereInput[]
+    OR?: SubmissionScalarWhereInput[]
+    NOT?: SubmissionScalarWhereInput | SubmissionScalarWhereInput[]
+    id?: StringFilter<"Submission"> | string
+    status?: EnumSubmissionStatusFilter<"Submission"> | $Enums.SubmissionStatus
+    authorId?: StringFilter<"Submission"> | string
+    contributors?: StringFilter<"Submission"> | string
+    name?: StringFilter<"Submission"> | string
+    version?: StringFilter<"Submission"> | string
+    displayName?: StringFilter<"Submission"> | string
+    shortDescription?: StringFilter<"Submission"> | string
+    longDescription?: StringFilter<"Submission"> | string
+    homepage?: StringNullableFilter<"Submission"> | string | null
+    license?: StringFilter<"Submission"> | string
+    bundleHash?: StringFilter<"Submission"> | string
+    lockfileHash?: StringNullableFilter<"Submission"> | string | null
+    processingResult?: JsonNullableFilter<"Submission">
+    scanResult?: JsonNullableFilter<"Submission">
+    note?: StringNullableFilter<"Submission"> | string | null
+    decidedById?: StringNullableFilter<"Submission"> | string | null
+    decidedAt?: DateTimeNullableFilter<"Submission"> | Date | string | null
+    createdAt?: DateTimeFilter<"Submission"> | Date | string
+    updatedAt?: DateTimeFilter<"Submission"> | Date | string
+  }
+
+  export type SubmissionUpsertWithWhereUniqueWithoutDecidedByInput = {
+    where: SubmissionWhereUniqueInput
+    update: XOR<SubmissionUpdateWithoutDecidedByInput, SubmissionUncheckedUpdateWithoutDecidedByInput>
+    create: XOR<SubmissionCreateWithoutDecidedByInput, SubmissionUncheckedCreateWithoutDecidedByInput>
+  }
+
+  export type SubmissionUpdateWithWhereUniqueWithoutDecidedByInput = {
+    where: SubmissionWhereUniqueInput
+    data: XOR<SubmissionUpdateWithoutDecidedByInput, SubmissionUncheckedUpdateWithoutDecidedByInput>
+  }
+
+  export type SubmissionUpdateManyWithWhereWithoutDecidedByInput = {
+    where: SubmissionScalarWhereInput
+    data: XOR<SubmissionUpdateManyMutationInput, SubmissionUncheckedUpdateManyWithoutDecidedByInput>
+  }
+
   export type UserCreateWithoutAccountsInput = {
     id?: string
     name?: string | null
@@ -9271,6 +14879,9 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     verifications?: VerificationCreateNestedManyWithoutUserInput
     events?: EventCreateNestedManyWithoutActorInput
+    packages?: PackageCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -9289,6 +14900,9 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
     events?: EventUncheckedCreateNestedManyWithoutActorInput
+    packages?: PackageUncheckedCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionUncheckedCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionUncheckedCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -9323,6 +14937,9 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     verifications?: VerificationUpdateManyWithoutUserNestedInput
     events?: EventUpdateManyWithoutActorNestedInput
+    packages?: PackageUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -9341,6 +14958,9 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
     events?: EventUncheckedUpdateManyWithoutActorNestedInput
+    packages?: PackageUncheckedUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUncheckedUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserCreateWithoutSessionsInput = {
@@ -9359,6 +14979,9 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     verifications?: VerificationCreateNestedManyWithoutUserInput
     events?: EventCreateNestedManyWithoutActorInput
+    packages?: PackageCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -9377,6 +15000,9 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
     events?: EventUncheckedCreateNestedManyWithoutActorInput
+    packages?: PackageUncheckedCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionUncheckedCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionUncheckedCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -9411,6 +15037,9 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     verifications?: VerificationUpdateManyWithoutUserNestedInput
     events?: EventUpdateManyWithoutActorNestedInput
+    packages?: PackageUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -9429,6 +15058,9 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
     events?: EventUncheckedUpdateManyWithoutActorNestedInput
+    packages?: PackageUncheckedUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUncheckedUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserCreateWithoutVerificationsInput = {
@@ -9447,6 +15079,9 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     events?: EventCreateNestedManyWithoutActorInput
+    packages?: PackageCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserUncheckedCreateWithoutVerificationsInput = {
@@ -9465,6 +15100,9 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     events?: EventUncheckedCreateNestedManyWithoutActorInput
+    packages?: PackageUncheckedCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionUncheckedCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionUncheckedCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserCreateOrConnectWithoutVerificationsInput = {
@@ -9499,6 +15137,9 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     events?: EventUpdateManyWithoutActorNestedInput
+    packages?: PackageUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVerificationsInput = {
@@ -9517,6 +15158,9 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     events?: EventUncheckedUpdateManyWithoutActorNestedInput
+    packages?: PackageUncheckedUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUncheckedUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserCreateWithoutEventsInput = {
@@ -9535,6 +15179,9 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     verifications?: VerificationCreateNestedManyWithoutUserInput
+    packages?: PackageCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserUncheckedCreateWithoutEventsInput = {
@@ -9553,6 +15200,9 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    packages?: PackageUncheckedCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionUncheckedCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionUncheckedCreateNestedManyWithoutDecidedByInput
   }
 
   export type UserCreateOrConnectWithoutEventsInput = {
@@ -9587,6 +15237,9 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     verifications?: VerificationUpdateManyWithoutUserNestedInput
+    packages?: PackageUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUpdateManyWithoutDecidedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEventsInput = {
@@ -9605,6 +15258,626 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    packages?: PackageUncheckedUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUncheckedUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput
+  }
+
+  export type UserCreateWithoutPackagesInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    systemRole?: $Enums.SystemRole
+    role?: string | null
+    banned?: boolean | null
+    banReason?: string | null
+    banExpires?: Date | string | null
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    events?: EventCreateNestedManyWithoutActorInput
+    submissions?: SubmissionCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionCreateNestedManyWithoutDecidedByInput
+  }
+
+  export type UserUncheckedCreateWithoutPackagesInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    systemRole?: $Enums.SystemRole
+    role?: string | null
+    banned?: boolean | null
+    banReason?: string | null
+    banExpires?: Date | string | null
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    events?: EventUncheckedCreateNestedManyWithoutActorInput
+    submissions?: SubmissionUncheckedCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionUncheckedCreateNestedManyWithoutDecidedByInput
+  }
+
+  export type UserCreateOrConnectWithoutPackagesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPackagesInput, UserUncheckedCreateWithoutPackagesInput>
+  }
+
+  export type PackageVersionCreateWithoutPackageInput = {
+    id?: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    submission: SubmissionCreateNestedOneWithoutPackageVersionInput
+  }
+
+  export type PackageVersionUncheckedCreateWithoutPackageInput = {
+    id?: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    submissionId: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type PackageVersionCreateOrConnectWithoutPackageInput = {
+    where: PackageVersionWhereUniqueInput
+    create: XOR<PackageVersionCreateWithoutPackageInput, PackageVersionUncheckedCreateWithoutPackageInput>
+  }
+
+  export type PackageVersionCreateManyPackageInputEnvelope = {
+    data: PackageVersionCreateManyPackageInput | PackageVersionCreateManyPackageInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutPackagesInput = {
+    update: XOR<UserUpdateWithoutPackagesInput, UserUncheckedUpdateWithoutPackagesInput>
+    create: XOR<UserCreateWithoutPackagesInput, UserUncheckedCreateWithoutPackagesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPackagesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPackagesInput, UserUncheckedUpdateWithoutPackagesInput>
+  }
+
+  export type UserUpdateWithoutPackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    events?: EventUpdateManyWithoutActorNestedInput
+    submissions?: SubmissionUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUpdateManyWithoutDecidedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    events?: EventUncheckedUpdateManyWithoutActorNestedInput
+    submissions?: SubmissionUncheckedUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput
+  }
+
+  export type PackageVersionUpsertWithWhereUniqueWithoutPackageInput = {
+    where: PackageVersionWhereUniqueInput
+    update: XOR<PackageVersionUpdateWithoutPackageInput, PackageVersionUncheckedUpdateWithoutPackageInput>
+    create: XOR<PackageVersionCreateWithoutPackageInput, PackageVersionUncheckedCreateWithoutPackageInput>
+  }
+
+  export type PackageVersionUpdateWithWhereUniqueWithoutPackageInput = {
+    where: PackageVersionWhereUniqueInput
+    data: XOR<PackageVersionUpdateWithoutPackageInput, PackageVersionUncheckedUpdateWithoutPackageInput>
+  }
+
+  export type PackageVersionUpdateManyWithWhereWithoutPackageInput = {
+    where: PackageVersionScalarWhereInput
+    data: XOR<PackageVersionUpdateManyMutationInput, PackageVersionUncheckedUpdateManyWithoutPackageInput>
+  }
+
+  export type PackageVersionScalarWhereInput = {
+    AND?: PackageVersionScalarWhereInput | PackageVersionScalarWhereInput[]
+    OR?: PackageVersionScalarWhereInput[]
+    NOT?: PackageVersionScalarWhereInput | PackageVersionScalarWhereInput[]
+    id?: StringFilter<"PackageVersion"> | string
+    packageId?: StringFilter<"PackageVersion"> | string
+    version?: StringFilter<"PackageVersion"> | string
+    status?: EnumPackageVersionStatusFilter<"PackageVersion"> | $Enums.PackageVersionStatus
+    displayName?: StringFilter<"PackageVersion"> | string
+    shortDescription?: StringFilter<"PackageVersion"> | string
+    longDescription?: StringFilter<"PackageVersion"> | string
+    homepage?: StringNullableFilter<"PackageVersion"> | string | null
+    license?: StringFilter<"PackageVersion"> | string
+    contributors?: StringFilter<"PackageVersion"> | string
+    submissionId?: StringFilter<"PackageVersion"> | string
+    bundleHash?: StringFilter<"PackageVersion"> | string
+    lockfileHash?: StringFilter<"PackageVersion"> | string
+    publishedAt?: DateTimeNullableFilter<"PackageVersion"> | Date | string | null
+    createdAt?: DateTimeFilter<"PackageVersion"> | Date | string
+  }
+
+  export type PackageCreateWithoutVersionsInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    author: UserCreateNestedOneWithoutPackagesInput
+  }
+
+  export type PackageUncheckedCreateWithoutVersionsInput = {
+    id?: string
+    name: string
+    authorId: string
+    createdAt?: Date | string
+  }
+
+  export type PackageCreateOrConnectWithoutVersionsInput = {
+    where: PackageWhereUniqueInput
+    create: XOR<PackageCreateWithoutVersionsInput, PackageUncheckedCreateWithoutVersionsInput>
+  }
+
+  export type SubmissionCreateWithoutPackageVersionInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    author: UserCreateNestedOneWithoutSubmissionsInput
+    decidedBy?: UserCreateNestedOneWithoutDecidedSubmissionsInput
+  }
+
+  export type SubmissionUncheckedCreateWithoutPackageVersionInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    authorId: string
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedById?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SubmissionCreateOrConnectWithoutPackageVersionInput = {
+    where: SubmissionWhereUniqueInput
+    create: XOR<SubmissionCreateWithoutPackageVersionInput, SubmissionUncheckedCreateWithoutPackageVersionInput>
+  }
+
+  export type PackageUpsertWithoutVersionsInput = {
+    update: XOR<PackageUpdateWithoutVersionsInput, PackageUncheckedUpdateWithoutVersionsInput>
+    create: XOR<PackageCreateWithoutVersionsInput, PackageUncheckedCreateWithoutVersionsInput>
+    where?: PackageWhereInput
+  }
+
+  export type PackageUpdateToOneWithWhereWithoutVersionsInput = {
+    where?: PackageWhereInput
+    data: XOR<PackageUpdateWithoutVersionsInput, PackageUncheckedUpdateWithoutVersionsInput>
+  }
+
+  export type PackageUpdateWithoutVersionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: UserUpdateOneRequiredWithoutPackagesNestedInput
+  }
+
+  export type PackageUncheckedUpdateWithoutVersionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    authorId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubmissionUpsertWithoutPackageVersionInput = {
+    update: XOR<SubmissionUpdateWithoutPackageVersionInput, SubmissionUncheckedUpdateWithoutPackageVersionInput>
+    create: XOR<SubmissionCreateWithoutPackageVersionInput, SubmissionUncheckedCreateWithoutPackageVersionInput>
+    where?: SubmissionWhereInput
+  }
+
+  export type SubmissionUpdateToOneWithWhereWithoutPackageVersionInput = {
+    where?: SubmissionWhereInput
+    data: XOR<SubmissionUpdateWithoutPackageVersionInput, SubmissionUncheckedUpdateWithoutPackageVersionInput>
+  }
+
+  export type SubmissionUpdateWithoutPackageVersionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: UserUpdateOneRequiredWithoutSubmissionsNestedInput
+    decidedBy?: UserUpdateOneWithoutDecidedSubmissionsNestedInput
+  }
+
+  export type SubmissionUncheckedUpdateWithoutPackageVersionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    authorId?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedById?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutSubmissionsInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    systemRole?: $Enums.SystemRole
+    role?: string | null
+    banned?: boolean | null
+    banReason?: string | null
+    banExpires?: Date | string | null
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    events?: EventCreateNestedManyWithoutActorInput
+    packages?: PackageCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionCreateNestedManyWithoutDecidedByInput
+  }
+
+  export type UserUncheckedCreateWithoutSubmissionsInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    systemRole?: $Enums.SystemRole
+    role?: string | null
+    banned?: boolean | null
+    banReason?: string | null
+    banExpires?: Date | string | null
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    events?: EventUncheckedCreateNestedManyWithoutActorInput
+    packages?: PackageUncheckedCreateNestedManyWithoutAuthorInput
+    decidedSubmissions?: SubmissionUncheckedCreateNestedManyWithoutDecidedByInput
+  }
+
+  export type UserCreateOrConnectWithoutSubmissionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSubmissionsInput, UserUncheckedCreateWithoutSubmissionsInput>
+  }
+
+  export type UserCreateWithoutDecidedSubmissionsInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    systemRole?: $Enums.SystemRole
+    role?: string | null
+    banned?: boolean | null
+    banReason?: string | null
+    banExpires?: Date | string | null
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    events?: EventCreateNestedManyWithoutActorInput
+    packages?: PackageCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionCreateNestedManyWithoutAuthorInput
+  }
+
+  export type UserUncheckedCreateWithoutDecidedSubmissionsInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    systemRole?: $Enums.SystemRole
+    role?: string | null
+    banned?: boolean | null
+    banReason?: string | null
+    banExpires?: Date | string | null
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    events?: EventUncheckedCreateNestedManyWithoutActorInput
+    packages?: PackageUncheckedCreateNestedManyWithoutAuthorInput
+    submissions?: SubmissionUncheckedCreateNestedManyWithoutAuthorInput
+  }
+
+  export type UserCreateOrConnectWithoutDecidedSubmissionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutDecidedSubmissionsInput, UserUncheckedCreateWithoutDecidedSubmissionsInput>
+  }
+
+  export type PackageVersionCreateWithoutSubmissionInput = {
+    id?: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    package: PackageCreateNestedOneWithoutVersionsInput
+  }
+
+  export type PackageVersionUncheckedCreateWithoutSubmissionInput = {
+    id?: string
+    packageId: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type PackageVersionCreateOrConnectWithoutSubmissionInput = {
+    where: PackageVersionWhereUniqueInput
+    create: XOR<PackageVersionCreateWithoutSubmissionInput, PackageVersionUncheckedCreateWithoutSubmissionInput>
+  }
+
+  export type UserUpsertWithoutSubmissionsInput = {
+    update: XOR<UserUpdateWithoutSubmissionsInput, UserUncheckedUpdateWithoutSubmissionsInput>
+    create: XOR<UserCreateWithoutSubmissionsInput, UserUncheckedCreateWithoutSubmissionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSubmissionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSubmissionsInput, UserUncheckedUpdateWithoutSubmissionsInput>
+  }
+
+  export type UserUpdateWithoutSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    events?: EventUpdateManyWithoutActorNestedInput
+    packages?: PackageUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUpdateManyWithoutDecidedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    events?: EventUncheckedUpdateManyWithoutActorNestedInput
+    packages?: PackageUncheckedUpdateManyWithoutAuthorNestedInput
+    decidedSubmissions?: SubmissionUncheckedUpdateManyWithoutDecidedByNestedInput
+  }
+
+  export type UserUpsertWithoutDecidedSubmissionsInput = {
+    update: XOR<UserUpdateWithoutDecidedSubmissionsInput, UserUncheckedUpdateWithoutDecidedSubmissionsInput>
+    create: XOR<UserCreateWithoutDecidedSubmissionsInput, UserUncheckedCreateWithoutDecidedSubmissionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutDecidedSubmissionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutDecidedSubmissionsInput, UserUncheckedUpdateWithoutDecidedSubmissionsInput>
+  }
+
+  export type UserUpdateWithoutDecidedSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    events?: EventUpdateManyWithoutActorNestedInput
+    packages?: PackageUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUpdateManyWithoutAuthorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutDecidedSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    banned?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    events?: EventUncheckedUpdateManyWithoutActorNestedInput
+    packages?: PackageUncheckedUpdateManyWithoutAuthorNestedInput
+    submissions?: SubmissionUncheckedUpdateManyWithoutAuthorNestedInput
+  }
+
+  export type PackageVersionUpsertWithoutSubmissionInput = {
+    update: XOR<PackageVersionUpdateWithoutSubmissionInput, PackageVersionUncheckedUpdateWithoutSubmissionInput>
+    create: XOR<PackageVersionCreateWithoutSubmissionInput, PackageVersionUncheckedCreateWithoutSubmissionInput>
+    where?: PackageVersionWhereInput
+  }
+
+  export type PackageVersionUpdateToOneWithWhereWithoutSubmissionInput = {
+    where?: PackageVersionWhereInput
+    data: XOR<PackageVersionUpdateWithoutSubmissionInput, PackageVersionUncheckedUpdateWithoutSubmissionInput>
+  }
+
+  export type PackageVersionUpdateWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    package?: PackageUpdateOneRequiredWithoutVersionsNestedInput
+  }
+
+  export type PackageVersionUncheckedUpdateWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    packageId?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountCreateManyUserInput = {
@@ -9649,6 +15922,56 @@ export namespace Prisma {
     resourceId: string
     payload: JsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+  }
+
+  export type PackageCreateManyAuthorInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+  }
+
+  export type SubmissionCreateManyAuthorInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedById?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SubmissionCreateManyDecidedByInput = {
+    id?: string
+    status?: $Enums.SubmissionStatus
+    authorId: string
+    contributors: string
+    name: string
+    version: string
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    bundleHash: string
+    lockfileHash?: string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: string | null
+    decidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type AccountUpdateWithoutUserInput = {
@@ -9780,6 +16103,230 @@ export namespace Prisma {
     resourceType?: StringFieldUpdateOperationsInput | string
     resourceId?: StringFieldUpdateOperationsInput | string
     payload?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PackageUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versions?: PackageVersionUpdateManyWithoutPackageNestedInput
+  }
+
+  export type PackageUncheckedUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versions?: PackageVersionUncheckedUpdateManyWithoutPackageNestedInput
+  }
+
+  export type PackageUncheckedUpdateManyWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubmissionUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    decidedBy?: UserUpdateOneWithoutDecidedSubmissionsNestedInput
+    packageVersion?: PackageVersionUpdateOneWithoutSubmissionNestedInput
+  }
+
+  export type SubmissionUncheckedUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedById?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packageVersion?: PackageVersionUncheckedUpdateOneWithoutSubmissionNestedInput
+  }
+
+  export type SubmissionUncheckedUpdateManyWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedById?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubmissionUpdateWithoutDecidedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: UserUpdateOneRequiredWithoutSubmissionsNestedInput
+    packageVersion?: PackageVersionUpdateOneWithoutSubmissionNestedInput
+  }
+
+  export type SubmissionUncheckedUpdateWithoutDecidedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    authorId?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packageVersion?: PackageVersionUncheckedUpdateOneWithoutSubmissionNestedInput
+  }
+
+  export type SubmissionUncheckedUpdateManyWithoutDecidedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
+    authorId?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: NullableStringFieldUpdateOperationsInput | string | null
+    processingResult?: NullableJsonNullValueInput | InputJsonValue
+    scanResult?: NullableJsonNullValueInput | InputJsonValue
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PackageVersionCreateManyPackageInput = {
+    id?: string
+    version: string
+    status?: $Enums.PackageVersionStatus
+    displayName: string
+    shortDescription: string
+    longDescription: string
+    homepage?: string | null
+    license: string
+    contributors: string
+    submissionId: string
+    bundleHash: string
+    lockfileHash: string
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type PackageVersionUpdateWithoutPackageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submission?: SubmissionUpdateOneRequiredWithoutPackageVersionNestedInput
+  }
+
+  export type PackageVersionUncheckedUpdateWithoutPackageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PackageVersionUncheckedUpdateManyWithoutPackageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    status?: EnumPackageVersionStatusFieldUpdateOperationsInput | $Enums.PackageVersionStatus
+    displayName?: StringFieldUpdateOperationsInput | string
+    shortDescription?: StringFieldUpdateOperationsInput | string
+    longDescription?: StringFieldUpdateOperationsInput | string
+    homepage?: NullableStringFieldUpdateOperationsInput | string | null
+    license?: StringFieldUpdateOperationsInput | string
+    contributors?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    bundleHash?: StringFieldUpdateOperationsInput | string
+    lockfileHash?: StringFieldUpdateOperationsInput | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

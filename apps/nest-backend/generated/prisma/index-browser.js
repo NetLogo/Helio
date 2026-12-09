@@ -183,12 +183,65 @@ exports.Prisma.EventScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.PackageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  authorId: 'authorId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PackageVersionScalarFieldEnum = {
+  id: 'id',
+  packageId: 'packageId',
+  version: 'version',
+  status: 'status',
+  displayName: 'displayName',
+  shortDescription: 'shortDescription',
+  longDescription: 'longDescription',
+  homepage: 'homepage',
+  license: 'license',
+  contributors: 'contributors',
+  submissionId: 'submissionId',
+  bundleHash: 'bundleHash',
+  lockfileHash: 'lockfileHash',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SubmissionScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  authorId: 'authorId',
+  contributors: 'contributors',
+  name: 'name',
+  version: 'version',
+  displayName: 'displayName',
+  shortDescription: 'shortDescription',
+  longDescription: 'longDescription',
+  homepage: 'homepage',
+  license: 'license',
+  bundleHash: 'bundleHash',
+  lockfileHash: 'lockfileHash',
+  processingResult: 'processingResult',
+  scanResult: 'scanResult',
+  note: 'note',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
 };
 
 exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
 };
 
@@ -213,12 +266,32 @@ exports.SystemRole = exports.$Enums.SystemRole = {
   user: 'user'
 };
 
+exports.PackageVersionStatus = exports.$Enums.PackageVersionStatus = {
+  pending: 'pending',
+  published: 'published',
+  unpublished: 'unpublished'
+};
+
+exports.SubmissionStatus = exports.$Enums.SubmissionStatus = {
+  pending: 'pending',
+  processing: 'processing',
+  in_review: 'in_review',
+  approved: 'approved',
+  rejected: 'rejected',
+  failed: 'failed',
+  error: 'error',
+  canceled: 'canceled'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Account: 'Account',
   Session: 'Session',
   Verification: 'Verification',
-  Event: 'Event'
+  Event: 'Event',
+  Package: 'Package',
+  PackageVersion: 'PackageVersion',
+  Submission: 'Submission'
 };
 
 /**
