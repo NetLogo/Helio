@@ -9,7 +9,9 @@ import Helmet from '@fastify/helmet';
 import UnderPressure from '@fastify/under-pressure';
 
 import env from '#src/config/env.ts';
+import healthConfig from '#src/config/health.ts';
 import { di } from '#src/server/di/index.ts';
+import { isHealthy, listHealthChecks } from '#src/server/healthcheck.ts';
 import { isRouteFileServed } from '#src/server/route-files.ts';
 import { startWorkers } from '#src/workers/index.ts';
 import { registerQueues } from '#src/workers/queues.ts';
@@ -109,9 +111,10 @@ export default async function createServer(fastify: FastifyInstance): Promise<Fa
     });
   }
 
+  const healthChecks = listHealthChecks(fastify.diContainer.cradle);
   await fastify.register(UnderPressure, {
-    healthCheck: async () => true,
-    healthCheckInterval: 5000,
+    healthCheck: async () => isHealthy(fastify.log, healthChecks),
+    healthCheckInterval: healthConfig.healthCheckInterval,
     maxEventLoopDelay: 1500,
     maxEventLoopUtilization: 0.98,
     exposeStatusRoute: {

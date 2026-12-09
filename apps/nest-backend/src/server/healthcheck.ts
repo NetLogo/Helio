@@ -64,33 +64,52 @@ export function listHealthChecks(deps: HealthCheckDependencies): Array<HealthChe
   return checks;
 }
 
+type CheckOutcome = { name: string; optional: boolean; reason: string | null };
+
+async function settleHealthChecks(checks: Array<HealthCheck>): Promise<Array<CheckOutcome>> {
+  const results = await Promise.allSettled(checks.map(async (check) => check.run()));
+  return checks.map((check, index) => {
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const result = results[index]!;
+    if (result.status === 'fulfilled') return { ...check, reason: null };
+    const reason = result.reason instanceof Error ? result.reason.message : String(result.reason);
+    return { ...check, reason };
+  });
+}
+
+export async function isHealthy(
+  log: FastifyBaseLogger,
+  checks: Array<HealthCheck>,
+): Promise<boolean> {
+  const failed = (await settleHealthChecks(checks)).filter(({ reason }) => reason !== null);
+  for (const { name, optional, reason } of failed) {
+    log.warn({ name, optional, reason }, `Health check failed for ${name}`);
+  }
+  return failed.every(({ optional }) => optional);
+}
+
 export async function runHealthChecks(
   log: FastifyBaseLogger,
   checks: Array<HealthCheck>,
 ): Promise<void> {
   log.info({ name: 'healthcheck', msg: 'Checking development service health' });
 
-  const results = await Promise.allSettled(checks.map(async (check) => check.run()));
-
   type FailedCheck = { name: string; reason: string };
   const failedChecks: Array<FailedCheck> = [];
   const failedOptionalChecks: Array<FailedCheck> = [];
-  results.forEach((result, index) => {
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    const check = checks[index]!;
-    if (result.status === 'fulfilled') {
-      log.info({ name: check.name }, `${check.name} is healthy`);
-      return;
+  for (const { name, optional, reason } of await settleHealthChecks(checks)) {
+    if (reason === null) {
+      log.info({ name }, `${name} is healthy`);
+      continue;
     }
 
-    const reason = result.reason instanceof Error ? result.reason.message : String(result.reason);
-    log.warn({ name: check.name, reason }, `Health check failed for ${check.name}`);
-    if (!check.optional) {
-      failedChecks.push({ name: check.name, reason });
+    log.warn({ name, reason }, `Health check failed for ${name}`);
+    if (!optional) {
+      failedChecks.push({ name, reason });
     } else {
-      failedOptionalChecks.push({ name: check.name, reason });
+      failedOptionalChecks.push({ name, reason });
     }
-  });
+  }
 
   if (failedChecks.length > 0) {
     throw new Error(`Service check failed: ${failedChecks.map(({ name }) => name).join(', ')}`);

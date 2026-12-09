@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { HeadBucketCommand } from '@aws-sdk/client-s3';
 import type { FastifyBaseLogger } from 'fastify';
 import {
+  isHealthy,
   listHealthChecks,
   runHealthChecks,
   type HealthCheckDependencies,
@@ -94,5 +95,54 @@ describe('healthcheck', () => {
     const names = listHealthChecks(makeDeps()).map(({ name }) => name);
 
     expect(names).toEqual(['postgres', 'privateBucket', 'publicBucket']);
+  });
+});
+
+describe('isHealthy', () => {
+  async function check(deps: HealthCheckDependencies, log = makeLog()): Promise<boolean> {
+    return isHealthy(log as unknown as FastifyBaseLogger, listHealthChecks(deps));
+  }
+
+  it('is true when every check passes', async () => {
+    const log = makeLog();
+
+    await expect(check(makeDeps({ scanner: makeScanner(async () => {}) }), log)).resolves.toBe(
+      true,
+    );
+    expect(log.warn).not.toHaveBeenCalled();
+  });
+
+  it.each([privateBucketName, publicBucketName])(
+    'is false when %s is unreachable',
+    async (name) => {
+      await expect(check(makeDeps({ storage: makeStorage([name]) }))).resolves.toBe(false);
+    },
+  );
+
+  it('is false when postgres does not answer', async () => {
+    const deps = makeDeps({
+      prisma: {
+        $queryRaw: vi.fn(async () => {
+          throw new Error('connection refused');
+        }),
+      } as unknown as Dependencies['prisma'],
+    });
+
+    await expect(check(deps)).resolves.toBe(false);
+  });
+
+  it('stays true and only warns when clamd does not answer', async () => {
+    const log = makeLog();
+    const deps = makeDeps({
+      scanner: makeScanner(async () => {
+        throw new Error('clamd: UNKNOWN COMMAND');
+      }),
+    });
+
+    await expect(check(deps, log)).resolves.toBe(true);
+    expect(log.warn).toHaveBeenCalledWith(
+      { name: 'clamd', optional: true, reason: 'clamd: UNKNOWN COMMAND' },
+      'Health check failed for clamd',
+    );
   });
 });
