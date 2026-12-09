@@ -56,14 +56,16 @@ function setup() {
   const packageRepository = mockPort<Dependencies['packageRepository']>();
   const jobQueue = mockPort<Dependencies['jobQueue']>();
   const fileService = mockPort<Dependencies['fileService']>();
+  const listPackagesQuery = mockPort<Dependencies['listPackagesQuery']>();
   fileService.getPublicUrl.mockImplementation((key: string) => `https://public.test/${key}`);
   const service = makePackageService({
     transactionManager: mockTransactionManager(),
     jobQueue,
     fileService,
     packageRepository,
+    listPackagesQuery,
   } as never);
-  return { service, packageRepository, jobQueue, fileService };
+  return { service, packageRepository, jobQueue, fileService, listPackagesQuery };
 }
 
 let deps: ReturnType<typeof setup>;
@@ -297,5 +299,15 @@ describe('packageService.findVersion', () => {
     deps.packageRepository.findPublishedVersion.mockResolvedValue(null);
 
     await expect(deps.service.findVersion('my-extension', '1.0.0')).rejects.toBeInstanceOf(PackageNotFoundError);
+  });
+});
+
+describe('packageService.list', () => {
+  it('returns the list query page', async () => {
+    const page = { count: 0, limit: 20, page: 0, data: [] };
+    deps.listPackagesQuery.execute.mockResolvedValue(page);
+
+    await expect(deps.service.list({ keyword: 'nw' })).resolves.toBe(page);
+    expect(deps.listPackagesQuery.execute).toHaveBeenCalledWith({ keyword: 'nw' });
   });
 });
