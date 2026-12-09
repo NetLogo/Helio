@@ -1,9 +1,11 @@
 import env from '#src/config/env.ts';
+import { diContainer } from '@fastify/awilix';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { admin, openAPI } from 'better-auth/plugins';
 
 import rules from '#src/config/rules.ts';
+import { cancelOpenSubmissionsOnBan } from '#src/lib/auth-ban-hook.ts';
 import { passwordPolicyHook } from '#src/lib/auth-password-policy.ts';
 import { newId } from '#src/shared/utils/id.ts';
 import transporter, { mailDomain } from './mail.ts';
@@ -73,6 +75,15 @@ export const auth = betterAuth({
       void transporter.sendMail(email).catch((err: unknown) => {
         console.error('Failed to send verification email', err);
       });
+    },
+  },
+
+  // After, not before: the cancel runs only once the ban is stored
+  databaseHooks: {
+    user: {
+      update: {
+        after: async (user) => cancelOpenSubmissionsOnBan(user, diContainer.cradle),
+      },
     },
   },
 
