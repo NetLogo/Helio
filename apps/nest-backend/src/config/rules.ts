@@ -19,7 +19,6 @@ const rules = {
       contributorMaxLength: 128,
       maxContributors: 32,
     },
-    // Open means pending, processing or in_review.
     submission: {
       // for an author with no published version
       newcomerOpenMax: 1,

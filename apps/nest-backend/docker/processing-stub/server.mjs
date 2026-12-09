@@ -5,7 +5,6 @@
 //   hang         never answers, so the caller's abort signal fires
 // PUT /scenario { "mode": "<mode>" } sets the mode for later calls and clears the history below; the default is accept.
 // GET /requests lists every POST /process body received with its idempotency-key, oldest first.
-// A repeated idempotency-key gets the verdict it got first, even after a mode change; 503 and hang are not remembered.
 import { createServer } from 'node:http';
 
 const port = Number(process.env.PORT ?? 4010);

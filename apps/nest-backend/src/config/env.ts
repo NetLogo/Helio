@@ -34,14 +34,11 @@ const schema = Type.Object({
   STORE_PUBLIC_BUCKET: Type.String(),
   // R2 serves the public bucket on a custom domain and will not presign that domain, so it has its own URL.
   STORE_PUBLIC_BUCKET_URL: Type.String(),
-  // Creates both buckets and the public read policy at startup; local SeaweedFS only, never R2.
   STORE_BOOTSTRAP_BUCKETS: Type.Boolean({ default: false }),
   PROCESSING_SERVICE_URL: Type.String(),
-  // The clamd that already serves mail; unset means bundles are not scanned.
   CLAMD_HOST: Type.Optional(Type.String()),
   CLAMD_PORT: Type.Integer({ default: 3310 }),
   TURNSTILE_SECRET_KEY: Type.String(),
-  // Overridable so e2e can stub Cloudflare.
   TURNSTILE_VERIFY_URL: Type.String({
     default: 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
   }),

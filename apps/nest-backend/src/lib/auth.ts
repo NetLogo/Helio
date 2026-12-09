@@ -63,12 +63,12 @@ export const auth = betterAuth({
         console.error('Failed to send password reset email', err);
       });
     },
-    resetPasswordTokenExpiresIn: 3600, // 1 hour
+    resetPasswordTokenExpiresIn: 3600,
   },
   emailVerification: {
     sendOnSignUp: true,
     sendOnSignIn: true,
-    expiresIn: 60 * 60 * 24, // 24 hours
+    expiresIn: 60 * 60 * 24,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
       const email = await mailDomain().createVerificationEmail(user.email, user.name, url);
