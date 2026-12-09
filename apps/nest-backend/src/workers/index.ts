@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import env from '#src/config/env.ts';
 import { startEmailSender } from '#src/workers/email-sender.ts';
+import { startPublishVersion } from '#src/workers/publish-version.ts';
 import { startSubmissionDeadLetter } from '#src/workers/submission-dead-letter.ts';
 import { startSubmissionProcessor } from '#src/workers/submission-processor.ts';
 
@@ -13,11 +14,12 @@ export async function startWorkers(fastify: FastifyInstance): Promise<void> {
     return;
   }
 
-  const { mailService, boss, submissionProcessingService } = fastify.diContainer.cradle;
+  const { mailService, boss, submissionProcessingService, packageService } = fastify.diContainer.cradle;
 
   await Promise.all([
     startSubmissionProcessor({ boss, submissionProcessingService, logger: fastify.log }),
     startSubmissionDeadLetter({ boss, submissionProcessingService, logger: fastify.log }),
+    startPublishVersion({ boss, packageService, logger: fastify.log }),
     startEmailSender({
       boss,
       mailService,
