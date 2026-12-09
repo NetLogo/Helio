@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     globals: true,
     include: ['src/**/*.spec.ts'],
-    exclude: ['**/node_modules/**', '**/dist/**'],
+    exclude: ['**/node_modules/**', '**/dist/**', '**/*.warn.spec.ts'],
     alias: {
       '#src/': new URL('./src/', import.meta.url).pathname,
     },

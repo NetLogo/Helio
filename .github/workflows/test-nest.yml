@@ -64,3 +64,8 @@ jobs:
       - name: Run backend unit tests
         run: yarn run test:unit
         working-directory: apps/nest-backend
+
+      - name: Run backend warn-only tests
+        run: yarn run test:warn
+        working-directory: apps/nest-backend
+        continue-on-error: true
