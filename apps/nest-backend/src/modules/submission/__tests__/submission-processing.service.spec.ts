@@ -4,7 +4,7 @@ import type { SubmissionRecord } from '#src/modules/submission/database/submissi
 import { SubmissionConflictError } from '#src/modules/submission/domain/submission.errors.ts';
 import makeSubmissionProcessingService from '#src/modules/submission/submission-processing.service.ts';
 import { mockPort } from '#src/shared/test/mock-port.ts';
-import { mockTransactionManager } from '#src/shared/test/mock-transaction-manager.ts';
+import { captureTransactionManager } from '#src/shared/test/capture-transaction-manager.ts';
 
 const bundleHash = 'a'.repeat(64);
 const lockfileHash = 'b'.repeat(64);
@@ -59,8 +59,9 @@ function setup({ withScanner = true } = {}) {
   submissionRepository.transition.mockImplementation(
     async (_ctx, _id, to: SubmissionRecord['status']) => makeRecord({ status: to }),
   );
+  const { transactionManager, contexts } = captureTransactionManager();
   const service = makeSubmissionProcessingService({
-    transactionManager: mockTransactionManager(),
+    transactionManager,
     fileService,
     scanner: withScanner ? scanner : null,
     processingClient,
@@ -69,6 +70,7 @@ function setup({ withScanner = true } = {}) {
   } as never);
   return {
     service,
+    contexts,
     fileService,
     scanner,
     processingClient,
@@ -114,6 +116,26 @@ describe('submissionProcessingService.process', () => {
       { lockfileHash, processingResult: { checks: 'passed' } },
     ]);
     expect(deps.submissionMailService.notify).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ['in_review', () => {}],
+    [
+      'failed',
+      () =>
+        deps.scanner.scan.mockResolvedValue({ infected: true, signature: 'Eicar-Test-Signature' }),
+    ],
+  ])('moves to %s and emails in one transaction of its own', async (to, arrange) => {
+    arrange();
+
+    await deps.service.process('submission-1', signal);
+
+    expect(deps.contexts).toHaveLength(2);
+    const [startCtx, applyCtx] = deps.contexts;
+    expect(applyCtx).not.toBe(startCtx);
+    expect(lastTransition()[0]).toBe(applyCtx);
+    expect(lastTransition()[2]).toBe(to);
+    expect(deps.submissionMailService.notify.mock.calls[0]?.[1]).toBe(applyCtx);
   });
 
   it('is a no-op for a canceled or errored submission: no scan, no call, no email', async () => {

@@ -11,7 +11,8 @@ import {
 import type { PublishInput } from '#src/modules/package/domain/package.types.ts';
 import makePackageService from '#src/modules/package/package.service.ts';
 import { mockPort } from '#src/shared/test/mock-port.ts';
-import { mockTransactionManager } from '#src/shared/test/mock-transaction-manager.ts';
+import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
+import { captureTransactionManager } from '#src/shared/test/capture-transaction-manager.ts';
 
 const bundleHash = 'a'.repeat(64);
 const lockfileHash = 'b'.repeat(64);
@@ -58,14 +59,15 @@ function setup() {
   const fileService = mockPort<Dependencies['fileService']>();
   const listPackagesQuery = mockPort<Dependencies['listPackagesQuery']>();
   fileService.getPublicUrl.mockImplementation((key: string) => `https://public.test/${key}`);
+  const { transactionManager, contexts } = captureTransactionManager();
   const service = makePackageService({
-    transactionManager: mockTransactionManager(),
+    transactionManager,
     jobQueue,
     fileService,
     packageRepository,
     listPackagesQuery,
   } as never);
-  return { service, packageRepository, jobQueue, fileService, listPackagesQuery };
+  return { service, contexts, packageRepository, jobQueue, fileService, listPackagesQuery };
 }
 
 let deps: ReturnType<typeof setup>;
@@ -125,7 +127,7 @@ describe('packageService.publish', () => {
   it('inserts the version as pending and enqueues its job in the same transaction', async () => {
     deps.packageRepository.ensurePackage.mockResolvedValue({ id: 'package-1' });
     deps.packageRepository.insertVersion.mockResolvedValue('version-1');
-    const ctx = {} as never;
+    const ctx = Object.create(null) as TransactionContext;
 
     await deps.service.publish(ctx, publishInput);
 
@@ -136,6 +138,14 @@ describe('packageService.publish', () => {
       'user-1',
     );
     expect(deps.packageRepository.insertVersion).toHaveBeenCalledWith(ctx, 'package-1', version);
+    for (const call of [
+      deps.packageRepository.ensurePackage.mock.calls[0],
+      deps.packageRepository.insertVersion.mock.calls[0],
+      deps.jobQueue.sendTx.mock.calls[0],
+    ]) {
+      expect(call?.[0]).toBe(ctx);
+    }
+    expect(deps.contexts).toEqual([]);
     expect(deps.jobQueue.sendTx).toHaveBeenCalledWith(
       ctx,
       workersConfig.publishVersion.queueName,
@@ -238,6 +248,25 @@ describe('packageService.unpublish', () => {
     expect(deps.packageRepository.unpublish).toHaveBeenCalledWith(expect.anything(), 'version-1');
     expect(deps.fileService.deletePublic).toHaveBeenCalledTimes(1);
     expect(deps.fileService.deletePublic).toHaveBeenCalledWith(generateObjectKey(bundleHash));
+  });
+
+  it('resolves, unpublishes and checks shared hashes in one transaction', async () => {
+    deps.packageRepository.findVersionId.mockResolvedValue('version-1');
+    deps.packageRepository.unpublish.mockResolvedValue({ bundleHash, lockfileHash });
+    deps.packageRepository.isHashPublishedOrPending.mockResolvedValue(false);
+
+    await deps.service.unpublish('my-extension', '1.0.0');
+
+    expect(deps.contexts).toHaveLength(1);
+    const [ctx] = deps.contexts;
+    expect(deps.packageRepository.isHashPublishedOrPending).toHaveBeenCalledTimes(2);
+    for (const call of [
+      deps.packageRepository.findVersionId.mock.calls[0],
+      deps.packageRepository.unpublish.mock.calls[0],
+      ...deps.packageRepository.isHashPublishedOrPending.mock.calls,
+    ]) {
+      expect(call?.[0]).toBe(ctx);
+    }
   });
 
   it('refuses a pending version and deletes nothing', async () => {

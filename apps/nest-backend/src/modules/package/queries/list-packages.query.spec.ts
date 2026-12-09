@@ -14,7 +14,7 @@ function makeRow(name: string) {
   };
 }
 
-describe('listPackagesQuery', () => {
+describe('listPackagesQuery parameters and mapping, with the SQL itself covered by e2e 6 and 7', () => {
   const db = { $queryRaw: vi.fn() };
   const query = makeListPackagesQuery({ db } as never);
   let pageRows: Array<ReturnType<typeof makeRow>> = [];

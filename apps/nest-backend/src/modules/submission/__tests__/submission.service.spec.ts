@@ -23,7 +23,7 @@ import type {
 import makeSubmissionMapper from '#src/modules/submission/submission.mapper.ts';
 import makeSubmissionService from '#src/modules/submission/submission.service.ts';
 import { mockPort } from '#src/shared/test/mock-port.ts';
-import { mockTransactionManager } from '#src/shared/test/mock-transaction-manager.ts';
+import { captureTransactionManager } from '#src/shared/test/capture-transaction-manager.ts';
 
 const bundleHash = 'a'.repeat(64);
 const lockfileHash = 'b'.repeat(64);
@@ -95,8 +95,9 @@ function setup() {
   submissionRepository.insert.mockImplementation(async (_ctx, data: { id: string }) =>
     makeRecord({ id: data.id, status: 'pending', lockfileHash: null }),
   );
+  const { transactionManager, contexts } = captureTransactionManager();
   const service = makeSubmissionService({
-    transactionManager: mockTransactionManager(),
+    transactionManager,
     jobQueue,
     fileService,
     packageService,
@@ -106,6 +107,7 @@ function setup() {
   } as never);
   return {
     service,
+    contexts,
     jobQueue,
     fileService,
     packageService,
@@ -141,6 +143,23 @@ describe('submissionService.create', () => {
     expect(deps.submissionMailService.received).toHaveBeenCalledOnce();
     expect(entity.status).toBe('pending');
     expect(entity.contributors).toEqual(['Ada', 'Grace']);
+  });
+
+  it('runs every policy read, the insert, the enqueue and the email in one transaction', async () => {
+    await deps.service.create('user-1', input, bundle);
+
+    expect(deps.contexts).toHaveLength(1);
+    const [ctx] = deps.contexts;
+    expect(deps.submissionRepository.countOpen).toHaveBeenCalledTimes(2);
+    const ctxArguments = [
+      deps.packageService.findPublishingHistory.mock.calls[0]?.[0],
+      deps.submissionRepository.findAuthor.mock.calls[0]?.[0],
+      ...deps.submissionRepository.countOpen.mock.calls.map((call) => call[0]),
+      deps.submissionRepository.insert.mock.calls[0]?.[0],
+      deps.jobQueue.sendTx.mock.calls[0]?.[0],
+      deps.submissionMailService.received.mock.calls[0]?.[1],
+    ];
+    for (const received of ctxArguments) expect(received).toBe(ctx);
   });
 
   it('fails a second open submission by a newcomer with NewcomerOpenLimitError and no row', async () => {

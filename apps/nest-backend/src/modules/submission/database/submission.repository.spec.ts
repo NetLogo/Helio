@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { SubmissionStatus } from '#prisma/index';
 import makeSubmissionRepository from '#src/modules/submission/database/submission.repository.ts';
+import { submissionTransitions } from '#src/modules/submission/domain/submission-state.ts';
 import { SubmissionConflictError } from '#src/modules/submission/domain/submission.errors.ts';
 import type { Viewer } from '#src/modules/submission/domain/submission.types.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
@@ -48,19 +50,21 @@ describe('submissionRepository.findAuthor', () => {
 });
 
 describe('submissionRepository.transition', () => {
-  it('moves only from the sources the state table allows', async () => {
+  it.each(
+    Object.entries(submissionTransitions) as Array<[SubmissionStatus, Array<SubmissionStatus>]>,
+  )('moves to %s only from the sources the state table allows', async (to, sources) => {
     submission.updateMany.mockResolvedValue({ count: 1 });
-    submission.findUniqueOrThrow.mockResolvedValue({ id: 'sub-1', status: 'approved' });
+    submission.findUniqueOrThrow.mockResolvedValue({ id: 'sub-1', status: to });
 
-    const record = await repository.transition(ctx, 'sub-1', 'approved', {
+    const record = await repository.transition(ctx, 'sub-1', to, {
       decidedById: 'moderator-1',
     });
 
     expect(submission.updateMany).toHaveBeenCalledWith({
-      where: { id: 'sub-1', status: { in: ['in_review'] } },
-      data: { decidedById: 'moderator-1', status: 'approved' },
+      where: { id: 'sub-1', status: { in: sources } },
+      data: { decidedById: 'moderator-1', status: to },
     });
-    expect(record).toEqual({ id: 'sub-1', status: 'approved' });
+    expect(record).toEqual({ id: 'sub-1', status: to });
   });
 
   it('throws SubmissionConflictError and reads nothing back when no row is in an allowed source', async () => {
