@@ -70,7 +70,8 @@
     "nanoid": "^6.0.1",
     "nodemailer": "^10.2.1",
     "pg-boss": "^12.14.0",
-    "typebox": "1.1.23"
+    "typebox": "1.1.23",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@repo/eslint-config": "0.0.0",
