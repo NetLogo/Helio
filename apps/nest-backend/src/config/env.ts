@@ -30,9 +30,12 @@ const schema = Type.Object({
   STORE_ACCESS_KEY: Type.String(),
   STORE_SECRET_KEY: Type.String(),
   STORE_REGION: Type.String({ default: 'auto' }),
-  STORE_PUBLIC_BASE_URL: Type.Optional(Type.String()),
-  STORE_BUCKET: Type.String(),
-  STORE_BOOTSTRAP_BUCKET: Type.Boolean({ default: false }),
+  STORE_PRIVATE_BUCKET: Type.String(),
+  STORE_PUBLIC_BUCKET: Type.String(),
+  // R2 serves the public bucket on a custom domain and will not presign that domain, so it has its own URL.
+  STORE_PUBLIC_BUCKET_URL: Type.String(),
+  // Creates both buckets and the public read policy at startup; local SeaweedFS only, never R2.
+  STORE_BOOTSTRAP_BUCKETS: Type.Boolean({ default: false }),
   LOG_LEVEL: Type.Enum(LogLevel),
   NODE_ENV: Type.Enum(NodeEnv),
   HOST: Type.String({ default: 'localhost' }),
@@ -110,17 +113,20 @@ export default {
     url: `postgres://${env.POSTGRES_USER}:${env.POSTGRES_PASSWORD}@${env.POSTGRES_URL}/${env.POSTGRES_DB}?sslmode=disable`,
   },
   storage: {
-    endpoint: env.STORE_ENDPOINT,
-    publicEndpoint: env.STORE_PUBLIC_ENDPOINT ?? env.STORE_ENDPOINT,
-    dockerEndpoint: env.STORE_DOCKER_ENDPOINT,
     accessKey: env.STORE_ACCESS_KEY,
     secretKey: env.STORE_SECRET_KEY,
     region: env.STORE_REGION,
-    bucket: env.STORE_BUCKET,
-    bootstrapBucket: env.STORE_BOOTSTRAP_BUCKET,
-    publicBaseUrl:
-      env.STORE_PUBLIC_BASE_URL ??
-      `${env.STORE_PUBLIC_ENDPOINT ?? env.STORE_ENDPOINT}/${env.STORE_BUCKET}`,
+    endpoints: {
+      internal: env.STORE_ENDPOINT,
+      external: env.STORE_PUBLIC_ENDPOINT ?? env.STORE_ENDPOINT,
+      dev: env.STORE_DOCKER_ENDPOINT,
+    },
+    buckets: {
+      private: { name: env.STORE_PRIVATE_BUCKET },
+      // No fallback: public objects are read on the public domain, never through the S3 API.
+      public: { name: env.STORE_PUBLIC_BUCKET, url: env.STORE_PUBLIC_BUCKET_URL },
+    },
+    bootstrapBuckets: env.STORE_BOOTSTRAP_BUCKETS,
   },
   cors: {
     allowedOrigins: envVariableToList(env.ALLOWED_ORIGINS),

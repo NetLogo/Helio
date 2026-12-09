@@ -13,7 +13,7 @@ import { asFunction, asValue, type Resolver } from 'awilix';
 import type { PgBoss } from 'pg-boss';
 import type { FastifyBaseLogger } from 'fastify';
 import type { Bucket, S3Client } from '@aws-sdk/client-s3';
-import storage, { bucket } from '#src/lib/storage.ts';
+import storage, { bucket, publicBucket } from '#src/lib/storage.ts';
 import { makeFileDependencies } from '#src/modules/file/index.ts';
 
 type Resolvers<T> = {
@@ -27,6 +27,7 @@ declare global {
     db: ExtendedPrismaClient;
     storage: S3Client;
     bucket: Bucket;
+    publicBucket: Bucket;
     repositoryBase: RepositoryBaseFactory;
     transactionManager: TransactionManager;
     boss: PgBoss;
@@ -45,6 +46,7 @@ export function makeDependencies({
     db: asValue(prisma),
     storage: asValue(storage),
     bucket: asValue(bucket),
+    publicBucket: asValue(publicBucket),
     repositoryBase: asFunction(makeRepositoryBase),
     transactionManager: asFunction(makePrismaTransactionManager),
     boss: asFunction(() => makeBoss({ logger, workersEnabled: env.workers.enabled })).singleton(),

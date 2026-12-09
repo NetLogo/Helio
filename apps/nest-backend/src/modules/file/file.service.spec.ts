@@ -19,7 +19,7 @@ describe('fileService', () => {
     fileDomain: domain,
     storage,
     bucket,
-    storagePublicBaseUrl: 'https://cdn.example.com/test-bucket',
+    publicBucketUrl: 'https://cdn.example.com/test-bucket',
   } as never);
 
   beforeEach(() => {

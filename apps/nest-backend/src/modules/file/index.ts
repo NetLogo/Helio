@@ -6,14 +6,14 @@ declare global {
   export interface Dependencies {
     fileDomain: ReturnType<typeof fileDomain>;
     fileService: ReturnType<typeof import('#src/modules/file/file.service.ts').default>;
-    storagePublicBaseUrl: string;
+    publicBucketUrl: string;
   }
 }
 
 export function makeFileDependencies(): {
-  storagePublicBaseUrl: Resolver<string>;
+  publicBucketUrl: Resolver<string>;
 } {
   return {
-    storagePublicBaseUrl: asValue(env.storage.publicBaseUrl),
+    publicBucketUrl: asValue(env.storage.buckets.public.url),
   };
 }

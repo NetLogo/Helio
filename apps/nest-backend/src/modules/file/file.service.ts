@@ -27,9 +27,9 @@ export default function makeFileService({
   fileDomain,
   storage,
   bucket,
-  storagePublicBaseUrl,
+  publicBucketUrl,
 }: Dependencies) {
-  const publicBaseUrl = storagePublicBaseUrl.replace(/\/+$/, '');
+  const publicBaseUrl = publicBucketUrl.replace(/\/+$/, '');
 
   function getPublicUrl(key: string): string | null {
     if (!isPublicKey(key)) return null;

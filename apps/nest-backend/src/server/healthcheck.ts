@@ -21,7 +21,7 @@ const checkObjectStorage = async (): Promise<void> => {
   }, checkTimeoutMs);
 
   try {
-    const response = await fetch(env.storage.endpoint, {
+    const response = await fetch(env.storage.endpoints.internal, {
       method: 'GET',
       signal: controller.signal,
     });
