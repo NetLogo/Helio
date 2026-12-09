@@ -12,6 +12,9 @@ const workersConfig = {
   deadLetter: {
     retentionSeconds: 30 * DAY_S,
     deleteAfterSeconds: 30 * DAY_S,
+    retryLimit: 5,
+    retryDelay: 60,
+    retryBackoff: true,
   },
   sendEmail: {
     queueName: 'send-email',
@@ -29,6 +32,8 @@ const workersConfig = {
   },
   processSubmission: {
     queueName: 'process-submission',
+    // pg-boss enforces singletonKey only under a policy that uses it
+    policy: 'stately',
     options: {
       retryLimit: 5,
       retryDelay: 60,
@@ -42,6 +47,7 @@ const workersConfig = {
   },
   publishVersion: {
     queueName: 'publish-version',
+    policy: 'stately',
     options: {
       retryLimit: 5,
       retryDelay: 30,
