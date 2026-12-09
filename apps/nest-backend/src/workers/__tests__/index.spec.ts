@@ -17,6 +17,7 @@ vi.mock('#src/config/env.ts', () => ({
 const startSubmissionProcessor = vi.fn();
 const startSubmissionDeadLetter = vi.fn();
 const startPublishVersion = vi.fn();
+const startFileReconciler = vi.fn();
 const startEmailSender = vi.fn();
 
 vi.mock('#src/workers/submission-processor.ts', () => ({
@@ -29,6 +30,10 @@ vi.mock('#src/workers/submission-dead-letter.ts', () => ({
 
 vi.mock('#src/workers/publish-version.ts', () => ({
   startPublishVersion: (...args: unknown[]) => startPublishVersion(...args),
+}));
+
+vi.mock('#src/workers/file-reconciler.ts', () => ({
+  startFileReconciler: (...args: unknown[]) => startFileReconciler(...args),
 }));
 
 vi.mock('#src/workers/email-sender.ts', () => ({
@@ -45,6 +50,7 @@ function makeFastify(): {
     boss: unknown;
     submissionProcessingService: unknown;
     packageService: unknown;
+    fileReconcilerService: unknown;
   };
 } {
   const hooks = new Map<string, () => Promise<void>>();
@@ -53,6 +59,7 @@ function makeFastify(): {
     boss: { tag: 'boss' },
     submissionProcessingService: { tag: 'sps' },
     packageService: { tag: 'ps' },
+    fileReconcilerService: { tag: 'frs' },
   };
   const fastify = {
     log: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
@@ -77,6 +84,7 @@ describe('startWorkers', () => {
     expect(startSubmissionProcessor).not.toHaveBeenCalled();
     expect(startSubmissionDeadLetter).not.toHaveBeenCalled();
     expect(startPublishVersion).not.toHaveBeenCalled();
+    expect(startFileReconciler).not.toHaveBeenCalled();
     expect(startEmailSender).not.toHaveBeenCalled();
   });
 
@@ -97,6 +105,11 @@ describe('startWorkers', () => {
     expect(startPublishVersion).toHaveBeenCalledWith({
       boss: cradle.boss,
       packageService: cradle.packageService,
+      logger: fastify.log,
+    });
+    expect(startFileReconciler).toHaveBeenCalledWith({
+      boss: cradle.boss,
+      fileReconcilerService: cradle.fileReconcilerService,
       logger: fastify.log,
     });
     expect(startEmailSender).toHaveBeenCalledWith({
