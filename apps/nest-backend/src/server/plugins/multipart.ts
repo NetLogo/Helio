@@ -7,7 +7,7 @@ import fp from 'fastify-plugin';
 async function multipartPlugin(fastify: FastifyInstance) {
   await fastify.register(multipart, {
     limits: {
-      fileSize: rules.limits.fileUpload.size.max,
+      fileSize: rules.limits.fileUpload.maxSizeBytes,
       files: rules.limits.fileUpload.filesPerUpload.max,
     },
     logLevel: env.log.level,

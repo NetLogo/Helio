@@ -4,8 +4,8 @@ import type { BetterAuthRateLimitOptions } from 'better-auth';
 const rules = {
   limits: {
     fileUpload: {
-      size: { max: 15 * MEGABYTE } as MinMax,
-      filesPerUpload: { max: 10 } as MinMax,
+      maxSizeBytes: 10 * MEGABYTE,
+      filesPerUpload: { max: 1 } as MinMax,
       allowedContentTypes: ['application/zip', 'application/octet-stream'] as Array<string>,
     },
     package: {

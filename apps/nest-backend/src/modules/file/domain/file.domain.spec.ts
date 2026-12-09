@@ -7,7 +7,7 @@ import {
 import { PUBLIC_PREFIX } from '#src/modules/file/domain/file.types.ts';
 import rules from '#src/config/rules.ts';
 
-const MAX_FILE_SIZE = rules.limits.fileUpload.size.max ?? 0;
+const MAX_FILE_SIZE = rules.limits.fileUpload.maxSizeBytes;
 
 const domain = fileDomain();
 

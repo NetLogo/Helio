@@ -29,8 +29,8 @@ export default function fileDomain() {
         throw new FileTypeNotAllowedError(props.contentType);
       }
 
-      const maxSize = rules.limits.fileUpload.size.max;
-      if (maxSize && props.buffer.length > maxSize) {
+      const maxSize = rules.limits.fileUpload.maxSizeBytes;
+      if (props.buffer.length > maxSize) {
         throw new FileTooLargeError(props.buffer.length, maxSize);
       }
 
