@@ -20,6 +20,8 @@ const requiredEnv = {
   SMTP_HOST: 'localhost',
   SENDER_ADDRESS: 'noreply@nest.test',
   PROCESSING_SERVICE_URL: 'http://processing.test',
+  TURNSTILE_SECRET_KEY: 'secret',
+  FRONTEND_URL: 'http://localhost:3005',
 };
 
 async function loadEnv() {

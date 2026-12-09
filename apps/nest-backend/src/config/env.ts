@@ -40,6 +40,12 @@ const schema = Type.Object({
   // The clamd that already serves mail; unset means bundles are not scanned.
   CLAMD_HOST: Type.Optional(Type.String()),
   CLAMD_PORT: Type.Integer({ default: 3310 }),
+  TURNSTILE_SECRET_KEY: Type.String(),
+  // Overridable so e2e can stub Cloudflare.
+  TURNSTILE_VERIFY_URL: Type.String({
+    default: 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+  }),
+  FRONTEND_URL: Type.String(),
   LOG_LEVEL: Type.Enum(LogLevel),
   NODE_ENV: Type.Enum(NodeEnv),
   HOST: Type.String({ default: 'localhost' }),
@@ -161,6 +167,13 @@ export default {
     serviceUrl: env.PROCESSING_SERVICE_URL,
   },
   scanner: env.CLAMD_HOST ? { host: env.CLAMD_HOST, port: env.CLAMD_PORT } : null,
+  turnstile: {
+    secretKey: env.TURNSTILE_SECRET_KEY,
+    verifyUrl: env.TURNSTILE_VERIFY_URL,
+  },
+  frontend: {
+    url: env.FRONTEND_URL,
+  },
   workers: {
     enabled: serverCapabilities.worker,
   },

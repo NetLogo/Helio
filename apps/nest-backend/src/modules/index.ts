@@ -17,6 +17,7 @@ import storage, { bucket, publicBucket } from '#src/lib/storage.ts';
 import { makeFileDependencies } from '#src/modules/file/index.ts';
 import { makeClamdScanner } from '#src/lib/clamd.ts';
 import { makeProcessingClient } from '#src/lib/processing-client.ts';
+import { makeTurnstile } from '#src/lib/turnstile.ts';
 
 type Resolvers<T> = {
   [K in keyof T]: Resolver<T[K]>;
@@ -36,6 +37,7 @@ declare global {
     jobQueue: JobQueue;
     scanner: ReturnType<typeof makeClamdScanner> | null;
     processingClient: ReturnType<typeof makeProcessingClient>;
+    turnstile: ReturnType<typeof makeTurnstile>;
   }
 }
 
@@ -57,6 +59,7 @@ export function makeDependencies({
     jobQueue: asFunction(makePgBossJobQueue).singleton(),
     scanner: asValue(env.scanner ? makeClamdScanner(env.scanner) : null),
     processingClient: asValue(makeProcessingClient(env.processing)),
+    turnstile: asValue(makeTurnstile(env.turnstile)),
     ...makeFileDependencies(),
   };
 }
