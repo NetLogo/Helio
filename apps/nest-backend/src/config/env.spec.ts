@@ -19,6 +19,7 @@ const requiredEnv = {
   BETTER_AUTH_URL: 'http://localhost:3000',
   SMTP_HOST: 'localhost',
   SENDER_ADDRESS: 'noreply@nest.test',
+  PROCESSING_SERVICE_URL: 'http://processing.test',
 };
 
 async function loadEnv() {

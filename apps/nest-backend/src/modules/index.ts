@@ -16,6 +16,7 @@ import type { Bucket, S3Client } from '@aws-sdk/client-s3';
 import storage, { bucket, publicBucket } from '#src/lib/storage.ts';
 import { makeFileDependencies } from '#src/modules/file/index.ts';
 import { makeClamdScanner } from '#src/lib/clamd.ts';
+import { makeProcessingClient } from '#src/lib/processing-client.ts';
 
 type Resolvers<T> = {
   [K in keyof T]: Resolver<T[K]>;
@@ -34,6 +35,7 @@ declare global {
     boss: PgBoss;
     jobQueue: JobQueue;
     scanner: ReturnType<typeof makeClamdScanner> | null;
+    processingClient: ReturnType<typeof makeProcessingClient>;
   }
 }
 
@@ -54,6 +56,7 @@ export function makeDependencies({
     boss: asFunction(() => makeBoss({ logger, workersEnabled: env.workers.enabled })).singleton(),
     jobQueue: asFunction(makePgBossJobQueue).singleton(),
     scanner: asValue(env.scanner ? makeClamdScanner(env.scanner) : null),
+    processingClient: asValue(makeProcessingClient(env.processing)),
     ...makeFileDependencies(),
   };
 }
