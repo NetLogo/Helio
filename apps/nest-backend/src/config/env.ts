@@ -52,10 +52,10 @@ const schema = Type.Object({
   BETTER_AUTH_URL: Type.String(),
   PRODUCT_NAME: Type.String({ default: 'NetLogo Package Manager' }),
   PRODUCT_LOGO_URL: Type.String({
-    default: 'https://nest.netlogo.org/logo.png',
+    default: 'https://nest.netlogo.org/web-app-manifest-512x512.png',
   }),
   PRODUCT_BRAND_COLOR: Type.String({
-    default: '#4e3bdd',
+    default: '#c30000',
   }),
   PRODUCT_VERSION: Type.String({ default: '0.1.0' }),
   PRODUCT_SUPPORT_EMAIL: Type.String({ default: 'feedback@ccl.northwestern.edu' }),
