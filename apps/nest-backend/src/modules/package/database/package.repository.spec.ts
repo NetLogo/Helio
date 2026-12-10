@@ -4,6 +4,7 @@ import { PackageNameTakenError } from '#src/modules/package/domain/package.error
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 
 const pkg = {
+  findMany: vi.fn(),
   findUnique: vi.fn(),
   findUniqueOrThrow: vi.fn(),
   createMany: vi.fn(),
@@ -262,6 +263,52 @@ describe('packageRepository.findPublishedPackage', () => {
     pkg.findUnique.mockResolvedValue(null);
 
     await expect(repository.findPublishedPackage(ctx, 'my-extension')).resolves.toBeNull();
+  });
+});
+
+describe('packageRepository.findPublishedObjectsByName', () => {
+  const objects = { bundleHash: 'a'.repeat(64), lockfileHash: 'b'.repeat(64) };
+
+  it('groups published versions under each known name and keeps names without any', async () => {
+    pkg.findMany.mockResolvedValue([
+      { id: 'package-1', name: 'gis-tools' },
+      { id: 'package-2', name: 'withdrawn' },
+    ]);
+    packageVersion.findMany.mockResolvedValue([
+      { packageId: 'package-1', version: '2.0.0', ...objects },
+      { packageId: 'package-1', version: '1.0.0', ...objects },
+    ]);
+
+    const published = await repository.findPublishedObjectsByName(ctx, [
+      'gis-tools',
+      'withdrawn',
+      'nothing',
+    ]);
+
+    expect([...published.entries()]).toEqual([
+      [
+        'gis-tools',
+        [
+          { version: '2.0.0', ...objects },
+          { version: '1.0.0', ...objects },
+        ],
+      ],
+      ['withdrawn', []],
+    ]);
+    expect(packageVersion.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { status: 'published', packageId: { in: ['package-1', 'package-2'] } },
+      }),
+    );
+  });
+
+  it('skips the version query when no name is known', async () => {
+    pkg.findMany.mockResolvedValue([]);
+
+    await expect(repository.findPublishedObjectsByName(ctx, ['nothing'])).resolves.toEqual(
+      new Map(),
+    );
+    expect(packageVersion.findMany).not.toHaveBeenCalled();
   });
 });
 

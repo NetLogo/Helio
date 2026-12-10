@@ -85,12 +85,12 @@ describe('packageService.checkPublishable', () => {
       versionTaken: true,
     });
 
-    await expect(
-      deps.service.checkPublishable('user-1', 'my-extension', '1.0.0'),
-    ).resolves.toEqual({
-      name: 'owned',
-      version: 'taken',
-    });
+    await expect(deps.service.checkPublishable('user-1', 'my-extension', '1.0.0')).resolves.toEqual(
+      {
+        name: 'owned',
+        version: 'taken',
+      },
+    );
   });
 
   it('reports a version free when no row exists', async () => {
@@ -101,12 +101,12 @@ describe('packageService.checkPublishable', () => {
       versionTaken: false,
     });
 
-    await expect(
-      deps.service.checkPublishable('user-1', 'my-extension', '1.0.0'),
-    ).resolves.toEqual({
-      name: 'available',
-      version: 'free',
-    });
+    await expect(deps.service.checkPublishable('user-1', 'my-extension', '1.0.0')).resolves.toEqual(
+      {
+        name: 'available',
+        version: 'free',
+      },
+    );
   });
 
   it('answers only the name when no version is asked for', async () => {
@@ -120,6 +120,82 @@ describe('packageService.checkPublishable', () => {
     await expect(deps.service.checkPublishable('user-1', 'my-extension')).resolves.toEqual({
       name: 'taken',
     });
+  });
+});
+
+describe('packageService.resolve', () => {
+  const latest = { version: '2.0.0', bundleHash: 'c'.repeat(64), lockfileHash: 'd'.repeat(64) };
+  const older = { version: '1.0.0', bundleHash, lockfileHash };
+
+  function resolvedFor(objects: typeof latest) {
+    return {
+      version: objects.version,
+      bundleUrl: `https://public.test/${generateObjectKey(objects.bundleHash)}`,
+      lockfileUrl: `https://public.test/${generateObjectKey(objects.lockfileHash)}`,
+    };
+  }
+
+  beforeEach(() => {
+    deps.packageRepository.findPublishedObjectsByName.mockResolvedValue(
+      new Map([
+        ['gis-tools', [latest, older]],
+        ['withdrawn', []],
+      ]),
+    );
+  });
+
+  it('resolves a spec without a version to the latest published version', async () => {
+    await expect(deps.service.resolve([{ name: 'gis-tools' }])).resolves.toEqual([
+      { name: 'gis-tools', version: null, status: 'published', resolved: resolvedFor(latest) },
+    ]);
+  });
+
+  it('resolves a pinned version that is published', async () => {
+    await expect(deps.service.resolve([{ name: 'gis-tools', version: '1.0.0' }])).resolves.toEqual([
+      { name: 'gis-tools', version: '1.0.0', status: 'published', resolved: resolvedFor(older) },
+    ]);
+  });
+
+  it('reports unpublished for a known name whose pinned version is not published', async () => {
+    await expect(deps.service.resolve([{ name: 'gis-tools', version: '3.0.0' }])).resolves.toEqual([
+      { name: 'gis-tools', version: '3.0.0', status: 'unpublished' },
+    ]);
+  });
+
+  it('reports unpublished for a known name with nothing published', async () => {
+    await expect(deps.service.resolve([{ name: 'withdrawn' }])).resolves.toEqual([
+      { name: 'withdrawn', version: null, status: 'unpublished' },
+    ]);
+  });
+
+  it('reports unknown for a name that never existed', async () => {
+    await expect(deps.service.resolve([{ name: 'nothing', version: '1.0.0' }])).resolves.toEqual([
+      { name: 'nothing', version: '1.0.0', status: 'unknown' },
+    ]);
+  });
+
+  it('answers in request order and reads each name once', async () => {
+    const specs = [
+      { name: 'nothing' },
+      { name: 'gis-tools', version: '1.0.0' },
+      { name: 'withdrawn' },
+      { name: 'gis-tools' },
+    ];
+
+    const results = await deps.service.resolve(specs);
+
+    expect(results.map(({ name, version }) => [name, version])).toEqual([
+      ['nothing', null],
+      ['gis-tools', '1.0.0'],
+      ['withdrawn', null],
+      ['gis-tools', null],
+    ]);
+    expect(deps.packageRepository.findPublishedObjectsByName).toHaveBeenCalledTimes(1);
+    expect(deps.packageRepository.findPublishedObjectsByName.mock.calls[0]![1]).toEqual([
+      'nothing',
+      'gis-tools',
+      'withdrawn',
+    ]);
   });
 });
 

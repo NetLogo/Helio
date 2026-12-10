@@ -7,11 +7,13 @@ import {
   packageNameParamsSchema,
   packageVersionParamsSchema,
   publishableQuerySchema,
+  resolveBodySchema,
 } from '#src/modules/package/package.schemas.ts';
 import {
   packageDetailResponseDtoSchema,
   packageVersionResponseDtoSchema,
   publishableResponseDtoSchema,
+  resolveResponseDtoSchema,
 } from '#src/modules/package/dtos/package.response.dto.ts';
 import { packagePaginatedResponseSchema } from '#src/modules/package/dtos/package.paginated.response.dto.ts';
 import type { TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
@@ -84,6 +86,20 @@ export default async function packageRoutes(fastify: FastifyInstance) {
       const { name, version } = request.params;
       return packageMapper.toVersionResponse(await packageService.findVersion(name, version));
     },
+  );
+
+  routes.post(
+    '/v1/resolve',
+    {
+      schema: {
+        body: resolveBodySchema,
+        response: { 200: resolveResponseDtoSchema },
+        tags: ['Package'],
+        description:
+          'Resolve package specs to published versions for the NetLogo desktop client. A spec without a version resolves to the latest published version. No sign in required.',
+      },
+    },
+    async (request) => ({ results: await packageService.resolve(request.body.specs) }),
   );
 
   routes.post(

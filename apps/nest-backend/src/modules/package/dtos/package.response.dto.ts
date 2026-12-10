@@ -49,3 +49,30 @@ export const publishableResponseDtoSchema = Type.Object({
   name: Type.Union([Type.Literal('available'), Type.Literal('owned'), Type.Literal('taken')]),
   version: Type.Optional(Type.Union([Type.Literal('free'), Type.Literal('taken')])),
 });
+
+export const resolveResultDtoSchema = Type.Object({
+  name: Type.String({ examples: ['gis-tools'] }),
+  version: Type.Union([Type.String(), Type.Null()], {
+    description: 'The requested version, null when the spec asked for the latest',
+  }),
+  status: Type.Union(
+    [Type.Literal('published'), Type.Literal('unpublished'), Type.Literal('unknown')],
+    {
+      description:
+        'published: resolved holds the version to install. unpublished: the package exists but no published version matches the spec. unknown: no package has this name.',
+    },
+  ),
+  resolved: Type.Optional(
+    Type.Object({
+      version: Type.String({ examples: ['1.0.0'] }),
+      bundleUrl: Type.String({ format: 'uri' }),
+      lockfileUrl: Type.String({ format: 'uri' }),
+    }),
+  ),
+});
+
+export const resolveResponseDtoSchema = Type.Object({
+  results: Type.Array(resolveResultDtoSchema, {
+    description: 'One result per spec, in request order',
+  }),
+});

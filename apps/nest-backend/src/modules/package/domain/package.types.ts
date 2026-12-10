@@ -59,3 +59,14 @@ export type Availability = {
 };
 
 export type PublishVersionJob = { versionId: string };
+
+export type PackageSpec = { name: string; version?: string };
+
+export type PublishedObjects = { version: string; bundleHash: string; lockfileHash: string };
+
+export type Resolution = {
+  name: string;
+  version: string | null;
+  status: 'published' | 'unpublished' | 'unknown';
+  resolved?: { version: string; bundleUrl: string; lockfileUrl: string };
+};

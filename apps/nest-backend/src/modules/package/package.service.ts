@@ -16,10 +16,13 @@ import type {
   Availability,
   PackageDetail,
   PackageListItem,
+  PackageSpec,
   PackageVersionDetail,
+  PublishedObjects,
   PublishingHistory,
   PublishInput,
   PublishVersionJob,
+  Resolution,
 } from '#src/modules/package/domain/package.types.ts';
 import type { ListPackagesFilters } from '#src/modules/package/queries/list-packages.query.ts';
 import type { Paginated } from '#src/shared/db/repository.port.ts';
@@ -53,6 +56,28 @@ export default function makePackageService({
       publishedAt: readPublishedAt(row),
       bundleUrl: fileService.getPublicUrl(generateObjectKey(row.bundleHash)),
       lockfileUrl: fileService.getPublicUrl(generateObjectKey(row.lockfileHash)),
+    };
+  }
+
+  function toResolution(
+    spec: PackageSpec,
+    published: Array<PublishedObjects> | undefined,
+  ): Resolution {
+    const request = { name: spec.name, version: spec.version ?? null };
+    if (!published) return { ...request, status: 'unknown' };
+    const match =
+      spec.version === undefined
+        ? published[0]
+        : published.find(({ version }) => version === spec.version);
+    if (!match) return { ...request, status: 'unpublished' };
+    return {
+      ...request,
+      status: 'published',
+      resolved: {
+        version: match.version,
+        bundleUrl: fileService.getPublicUrl(generateObjectKey(match.bundleHash)),
+        lockfileUrl: fileService.getPublicUrl(generateObjectKey(match.lockfileHash)),
+      },
     };
   }
 
@@ -98,6 +123,14 @@ export default function makePackageService({
         name: describeNameOwnership(history.nameOwnerId, viewerId),
         ...(version !== undefined && { version: history.versionTaken ? 'taken' : 'free' }),
       };
+    },
+
+    async resolve(specs: Array<PackageSpec>): Promise<Array<Resolution>> {
+      const names = [...new Set(specs.map(({ name }) => name))];
+      const publishedByName = await transactionManager.run(async (ctx) =>
+        packageRepository.findPublishedObjectsByName(ctx, names),
+      );
+      return specs.map((spec) => toResolution(spec, publishedByName.get(spec.name)));
     },
 
     async findPublishingHistory(

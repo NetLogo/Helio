@@ -2,6 +2,7 @@ import type { PackageVersion } from '#prisma/index';
 import { PackageNameTakenError } from '#src/modules/package/domain/package.errors.ts';
 import type {
   PackageAuthor,
+  PublishedObjects,
   PublishingHistory,
   PublishInput,
 } from '#src/modules/package/domain/package.types.ts';
@@ -153,6 +154,26 @@ export default function makePackageRepository() {
         },
       });
       return pkg && pkg.versions.length > 0 ? pkg : null;
+    },
+
+    async findPublishedObjectsByName(
+      ctx: TransactionContext,
+      names: Array<string>,
+    ): Promise<Map<string, Array<PublishedObjects>>> {
+      const tx = resolveTransaction(ctx);
+      const packages = await tx.package.findMany({
+        where: { name: { in: names } },
+        select: { id: true, name: true },
+      });
+      if (packages.length === 0) return new Map();
+      const rows = await tx.packageVersion.findMany({
+        where: { status: 'published', packageId: { in: packages.map(({ id }) => id) } },
+        select: { packageId: true, version: true, bundleHash: true, lockfileHash: true },
+        orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+      });
+      const publishedById = new Map(packages.map(({ id }) => [id, new Array<PublishedObjects>()]));
+      for (const { packageId, ...objects } of rows) publishedById.get(packageId)?.push(objects);
+      return new Map(packages.map(({ id, name }) => [name, publishedById.get(id) ?? []]));
     },
 
     async findPublishedVersion(

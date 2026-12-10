@@ -19,6 +19,9 @@ const rules = {
       contributorMaxLength: 128,
       maxContributors: 32,
     },
+    resolve: {
+      maxSpecs: 100,
+    },
     submission: {
       newcomerOpenMax: 1,
       unpublishedNameOpenMax: 1,

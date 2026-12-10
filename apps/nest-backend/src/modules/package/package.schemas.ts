@@ -1,4 +1,5 @@
 import { Type, type Static } from 'typebox';
+import rules from '#src/config/rules.ts';
 import { paginatedQueryRequestDtoSchema } from '#src/shared/api/paginated-query.request.dto.ts';
 
 export const packageListQuerySchema = Type.Intersect([
@@ -25,4 +26,16 @@ export const packageVersionParamsSchema = Type.Object({
 
 export const publishableQuerySchema = Type.Object({
   version: Type.Optional(Type.String({ minLength: 1 })),
+});
+
+export const resolveBodySchema = Type.Object({
+  specs: Type.Array(
+    Type.Object({
+      name: Type.String({ minLength: 1, examples: ['gis-tools'] }),
+      version: Type.Optional(
+        Type.String({ minLength: 1, description: 'Omit to resolve the latest published version' }),
+      ),
+    }),
+    { maxItems: rules.limits.resolve.maxSpecs },
+  ),
 });
