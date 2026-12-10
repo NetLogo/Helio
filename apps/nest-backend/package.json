@@ -17,6 +17,7 @@
     "app": "node --env-file=.env --import ./src/instrumentation.ts --watch src/index.ts | pino-pretty -clSt",
     "fastify:build": "yarn run db:generate && node scripts/build.cjs",
     "generate:types": "bash scripts/generate-types.sh",
+    "generate:docs": "bash scripts/generate-docs.sh",
     "svc": "docker-compose -f docker-compose.dev.yml up",
     "svc:down": "docker-compose -f docker-compose.dev.yml down",
     "test": "vitest run",
