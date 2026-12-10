@@ -50,7 +50,7 @@ const schema = Type.Object({
   ALLOWED_ORIGINS: Type.Optional(Type.String()), // comma-separated list of allowed CORS origins
   BETTER_AUTH_SECRET: Type.String({ minLength: 32 }),
   BETTER_AUTH_URL: Type.String(),
-  PRODUCT_NAME: Type.String({ default: 'Nest' }),
+  PRODUCT_NAME: Type.String({ default: 'NetLogo Package Manager' }),
   PRODUCT_LOGO_URL: Type.String({
     default: 'https://nest.netlogo.org/logo.png',
   }),
