@@ -86,7 +86,7 @@ export default function makePackageService({
       return toVersionDetail(name, row);
     },
 
-    async checkAvailability(
+    async checkPublishable(
       viewerId: string,
       name: string,
       version?: string,

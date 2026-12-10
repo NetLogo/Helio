@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import build from 'fast-json-stringify';
 import { Value } from 'typebox/value';
 import {
-  packageAvailabilityResponseDtoSchema,
+  publishableResponseDtoSchema,
   packageDetailResponseDtoSchema,
   packageListItemResponseDtoSchema,
   packageVersionResponseDtoSchema,
@@ -82,16 +82,16 @@ describe('packagePaginatedResponseSchema', () => {
   });
 });
 
-describe('packageAvailabilityResponseDtoSchema', () => {
+describe('publishableResponseDtoSchema', () => {
   it.each([
     { name: 'available' },
     { name: 'owned', version: 'free' },
     { name: 'taken', version: 'taken' },
-  ])('accepts %o', (availability) => {
-    expect(Value.Check(packageAvailabilityResponseDtoSchema, availability)).toBe(true);
+  ])('accepts %o', (publishable) => {
+    expect(Value.Check(publishableResponseDtoSchema, publishable)).toBe(true);
   });
 
   it('rejects a name state the service never returns', () => {
-    expect(Value.Check(packageAvailabilityResponseDtoSchema, { name: 'free' })).toBe(false);
+    expect(Value.Check(publishableResponseDtoSchema, { name: 'free' })).toBe(false);
   });
 });

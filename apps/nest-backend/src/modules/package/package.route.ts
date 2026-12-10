@@ -3,15 +3,15 @@ import { requireRole } from '#src/shared/hooks/require-role.ts';
 import type { FastifyInstance } from 'fastify';
 import { Type } from 'typebox';
 import {
-  packageAvailabilityQuerySchema,
   packageListQuerySchema,
   packageNameParamsSchema,
   packageVersionParamsSchema,
+  publishableQuerySchema,
 } from '#src/modules/package/package.schemas.ts';
 import {
-  packageAvailabilityResponseDtoSchema,
   packageDetailResponseDtoSchema,
   packageVersionResponseDtoSchema,
+  publishableResponseDtoSchema,
 } from '#src/modules/package/dtos/package.response.dto.ts';
 import { packagePaginatedResponseSchema } from '#src/modules/package/dtos/package.paginated.response.dto.ts';
 import type { TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
@@ -37,21 +37,22 @@ export default async function packageRoutes(fastify: FastifyInstance) {
   );
 
   routes.get(
-    '/v1/packages/availability',
+    '/v1/me/publishable/:name',
     {
       schema: {
-        querystring: packageAvailabilityQuerySchema,
-        response: { 200: packageAvailabilityResponseDtoSchema },
+        params: packageNameParamsSchema,
+        querystring: publishableQuerySchema,
+        response: { 200: publishableResponseDtoSchema },
         tags: ['Package'],
         description:
-          'Check whether a package name, and optionally a version, is free for the current user.',
+          'Check whether the current user can publish under a package name, and optionally whether a version of it is still free.',
       },
       preHandler: [requireAuth],
     },
     async (request) => {
-      const { name, version } = request.query;
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      return packageService.checkAvailability(request.user!.id, name, version);
+      const viewerId = request.user!.id;
+      return packageService.checkPublishable(viewerId, request.params.name, request.query.version);
     },
   );
 

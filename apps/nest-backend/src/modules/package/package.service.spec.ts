@@ -76,7 +76,7 @@ beforeEach(() => {
   deps = setup();
 });
 
-describe('packageService.checkAvailability', () => {
+describe('packageService.checkPublishable', () => {
   it('reports a version taken when any row of name@version exists, whatever its status', async () => {
     deps.packageRepository.findPublishingHistory.mockResolvedValue({
       nameOwnerId: 'user-1',
@@ -86,7 +86,7 @@ describe('packageService.checkAvailability', () => {
     });
 
     await expect(
-      deps.service.checkAvailability('user-1', 'my-extension', '1.0.0'),
+      deps.service.checkPublishable('user-1', 'my-extension', '1.0.0'),
     ).resolves.toEqual({
       name: 'owned',
       version: 'taken',
@@ -102,7 +102,7 @@ describe('packageService.checkAvailability', () => {
     });
 
     await expect(
-      deps.service.checkAvailability('user-1', 'my-extension', '1.0.0'),
+      deps.service.checkPublishable('user-1', 'my-extension', '1.0.0'),
     ).resolves.toEqual({
       name: 'available',
       version: 'free',
@@ -117,7 +117,7 @@ describe('packageService.checkAvailability', () => {
       versionTaken: false,
     });
 
-    await expect(deps.service.checkAvailability('user-1', 'my-extension')).resolves.toEqual({
+    await expect(deps.service.checkPublishable('user-1', 'my-extension')).resolves.toEqual({
       name: 'taken',
     });
   });

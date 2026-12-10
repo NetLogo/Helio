@@ -23,7 +23,6 @@ export const packageVersionParamsSchema = Type.Object({
   version: Type.String({ minLength: 1 }),
 });
 
-export const packageAvailabilityQuerySchema = Type.Object({
-  name: Type.String({ minLength: 1 }),
+export const publishableQuerySchema = Type.Object({
   version: Type.Optional(Type.String({ minLength: 1 })),
 });

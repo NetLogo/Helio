@@ -45,7 +45,7 @@ export const packageDetailResponseDtoSchema = Type.Object({
 
 export type PackageDetailResponseDto = Static<typeof packageDetailResponseDtoSchema>;
 
-export const packageAvailabilityResponseDtoSchema = Type.Object({
+export const publishableResponseDtoSchema = Type.Object({
   name: Type.Union([Type.Literal('available'), Type.Literal('owned'), Type.Literal('taken')]),
   version: Type.Optional(Type.Union([Type.Literal('free'), Type.Literal('taken')])),
 });
