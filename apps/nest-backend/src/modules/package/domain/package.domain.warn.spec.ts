@@ -12,7 +12,7 @@ describe('package values other systems depend on', () => {
   });
 
   it('keeps the version pattern NetLogo parses', () => {
-    expect(PACKAGE_VERSION_PATTERN).toBe('^\\d+\\.\\d+(\\.\\d+)?[0-9A-Za-z.+-]*$');
+    expect(PACKAGE_VERSION_PATTERN).toBe('^\\d+\\.\\d+(\\.\\d+)?$');
   });
 
   it('keeps the separator stored contributor columns were joined with', () => {

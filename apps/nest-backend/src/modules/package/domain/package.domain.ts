@@ -1,7 +1,7 @@
 export const PACKAGE_NAME_PATTERN = '^[a-z0-9]+(-[a-z0-9]+)*$';
 
-// NetLogo's LibraryManager parses versions with (\d+)\.(\d+)(?:\.(\d+))?(.*)? and throws on anything else.
-export const PACKAGE_VERSION_PATTERN = '^\\d+\\.\\d+(\\.\\d+)?[0-9A-Za-z.+-]*$';
+// NetLogo's LibraryManager parses (\d+)\.(\d+)(?:\.(\d+))?(.*)?; the registry takes only the plain numeric subset.
+export const PACKAGE_VERSION_PATTERN = '^\\d+\\.\\d+(\\.\\d+)?$';
 
 export function generateBundleDownloadName(name: string, version: string): string {
   return `${name}-${version}.zip`;

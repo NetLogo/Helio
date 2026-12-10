@@ -43,19 +43,18 @@ describe('PACKAGE_NAME_PATTERN', () => {
 });
 
 describe('PACKAGE_VERSION_PATTERN', () => {
-  it.each([
-    '1.0',
-    '1.0.0',
-    '10.20.30',
-    '1.0.0-beta',
-    '1.0-rc.1',
-    '1.0.0+build.5',
-    '1.0.0.1',
-    '2.1beta',
-  ])('takes %s, which LibraryManager parses', (version) => {
+  it.each(['1.0', '1.0.0', '10.20.30'])('takes %s, which LibraryManager parses', (version) => {
     expect(libraryManagerPattern.test(version)).toBe(true);
     expect(versionPattern.test(version)).toBe(true);
   });
+
+  it.each(['1.0.0-beta', '1.0-rc.1', '1.0.0+build.5', '1.0.0.1', '2.1beta'])(
+    'refuses %s, a suffix LibraryManager would parse',
+    (version) => {
+      expect(libraryManagerPattern.test(version)).toBe(true);
+      expect(versionPattern.test(version)).toBe(false);
+    },
+  );
 
   it.each(['1', 'v1.0', '1.x', '.1.0', 'a.b', '', '1.'])(
     'refuses %j, which LibraryManager throws on',
