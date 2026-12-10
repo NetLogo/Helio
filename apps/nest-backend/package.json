@@ -29,6 +29,7 @@
     "check": "yarn run check-types && yarn run deps:validate",
     "db": "prisma",
     "db:generate": "prisma generate",
+    "db:seed": "prisma db seed",
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:reset": "prisma migrate reset --force",
