@@ -39,7 +39,20 @@ const submission = {
   canDecide: false,
 };
 
-const detail = { ...submission, bundleUrl: 'https://private.test/bundle', lockfileUrl: null };
+const update = {
+  ...submission,
+  existingPackage: {
+    author: { id: 'user-1', name: null },
+    sameAuthor: true,
+    latest: {
+      version: '0.9',
+      publishedAt: '2026-09-12T00:00:00.000Z',
+      bundleUrl: 'https://public.test/bundle',
+    },
+  },
+};
+
+const detail = { ...update, bundleUrl: 'https://private.test/bundle', lockfileUrl: null };
 
 describe('submissionResponseDtoSchema', () => {
   const stringify = build(submissionResponseDtoSchema as unknown as JsonSchema);
@@ -76,13 +89,24 @@ describe('submissionDetailResponseDtoSchema', () => {
 
 describe('submissionPaginatedResponseSchema', () => {
   it('preserves the page fields and each submission', () => {
-    const page = { count: 1, limit: 20, page: 0, data: [submission] };
+    const page = {
+      count: 2,
+      limit: 20,
+      page: 0,
+      data: [update, { ...submission, existingPackage: null }],
+    };
     const stringify = build(submissionPaginatedResponseSchema as unknown as JsonSchema);
     expect(JSON.parse(stringify(page))).toEqual(page);
   });
 });
 
 describe('submission request schemas', () => {
+  it('accepts either order and refuses anything else', () => {
+    expect(Value.Check(submissionListQuerySchema, { order: 'asc' })).toBe(true);
+    expect(Value.Check(submissionListQuerySchema, { order: 'desc' })).toBe(true);
+    expect(Value.Check(submissionListQuerySchema, { order: 'oldest' })).toBe(false);
+  });
+
   it('accepts a status filter and refuses an unknown one', () => {
     expect(Value.Check(submissionListQuerySchema, { status: 'in_review' })).toBe(true);
     expect(Value.Check(submissionListQuerySchema, { status: 'draft' })).toBe(false);

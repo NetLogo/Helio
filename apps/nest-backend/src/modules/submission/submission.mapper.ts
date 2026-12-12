@@ -4,10 +4,12 @@ import { canTransition } from '#src/modules/submission/domain/submission-state.t
 import type {
   SubmissionDetail,
   SubmissionEntity,
+  SubmissionListItem,
   Viewer,
 } from '#src/modules/submission/domain/submission.types.ts';
 import type {
   SubmissionDetailResponseDto,
+  SubmissionListItemResponseDto,
   SubmissionResponseDto,
 } from '#src/modules/submission/dtos/submission.response.dto.ts';
 
@@ -27,6 +29,24 @@ export default function makeSubmissionMapper() {
         canModerate(viewer) &&
         canTransition(entity.status, 'approved') &&
         canTransition(entity.status, 'rejected'),
+    };
+  }
+
+  function toListItemResponse(
+    item: SubmissionListItem,
+    viewer: Viewer,
+  ): SubmissionListItemResponseDto {
+    const { existingPackage, ...entity } = item;
+    return {
+      ...toResponse(entity, viewer),
+      existingPackage: existingPackage && {
+        author: existingPackage.author,
+        sameAuthor: existingPackage.author.id === entity.author.id,
+        latest: existingPackage.latest && {
+          ...existingPackage.latest,
+          publishedAt: existingPackage.latest.publishedAt.toISOString(),
+        },
+      },
     };
   }
 
@@ -58,11 +78,14 @@ export default function makeSubmissionMapper() {
 
     toResponse,
 
+    toListItemResponse,
+
     toDetailResponse(detail: SubmissionDetail, viewer: Viewer): SubmissionDetailResponseDto {
+      const { bundleUrl, lockfileUrl, ...item } = detail;
       return {
-        ...toResponse(detail, viewer),
-        bundleUrl: detail.bundleUrl,
-        lockfileUrl: detail.lockfileUrl,
+        ...toListItemResponse(item, viewer),
+        bundleUrl,
+        lockfileUrl,
       };
     },
   };

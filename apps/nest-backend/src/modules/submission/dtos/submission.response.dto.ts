@@ -35,8 +35,37 @@ export const submissionResponseDtoSchema = Type.Object({
 
 export type SubmissionResponseDto = Static<typeof submissionResponseDtoSchema>;
 
-export const submissionDetailResponseDtoSchema = Type.Object({
+const existingPackageSchema = Type.Union(
+  [
+    Type.Object({
+      author: Type.Object({ id: Type.String(), name: nullableString }),
+      sameAuthor: Type.Boolean({ description: 'The package owner is the submission author' }),
+      latest: Type.Union([
+        Type.Object({
+          version: Type.String(),
+          publishedAt: dateTimeSchema,
+          bundleUrl: Type.String({ format: 'uri' }),
+        }),
+        Type.Null(),
+      ]),
+    }),
+    Type.Null(),
+  ],
+  {
+    description:
+      'The registry package with the submission name, null for a new name. latest is its newest published version, if any.',
+  },
+);
+
+export const submissionListItemResponseDtoSchema = Type.Object({
   ...submissionResponseDtoSchema.properties,
+  existingPackage: existingPackageSchema,
+});
+
+export type SubmissionListItemResponseDto = Static<typeof submissionListItemResponseDtoSchema>;
+
+export const submissionDetailResponseDtoSchema = Type.Object({
+  ...submissionListItemResponseDtoSchema.properties,
   bundleUrl: Type.String({ format: 'uri' }),
   lockfileUrl: Type.Union([Type.String({ format: 'uri' }), Type.Null()]),
 });

@@ -15,10 +15,14 @@ const submission = {
   create: vi.fn(),
 };
 const userDelegate = { findUniqueOrThrow: vi.fn() };
+const packageDelegate = { findMany: vi.fn() };
 
 vi.mock('#src/shared/db/prisma-transaction.manager.ts', async (importOriginal) => {
   const actual = await importOriginal<object>();
-  return { ...actual, resolveTransaction: () => ({ submission, user: userDelegate }) };
+  return {
+    ...actual,
+    resolveTransaction: () => ({ submission, user: userDelegate, package: packageDelegate }),
+  };
 });
 
 const ctx = {} as TransactionContext;
@@ -158,6 +162,57 @@ describe('submissionRepository.list', () => {
       skip: 40,
     });
     expect(result).toEqual({ count: 41, limit: 20, page: 2, data: [{ id: 'sub-1' }] });
+  });
+});
+
+describe('submissionRepository.list order', () => {
+  it('pages oldest first when the params ask for ascending order', async () => {
+    submission.findMany.mockResolvedValue([]);
+    submission.count.mockResolvedValue(0);
+
+    await repository.list(
+      ctx,
+      moderator,
+      { status: 'in_review' },
+      {
+        ...page,
+        orderBy: { field: 'createdAt', param: 'asc' },
+      },
+    );
+
+    expect(submission.findMany.mock.calls[0]![0]).toMatchObject({ orderBy: { createdAt: 'asc' } });
+  });
+});
+
+describe('submissionRepository.findPackageContexts', () => {
+  it('reads nothing for no names', async () => {
+    await expect(repository.findPackageContexts(ctx, [])).resolves.toEqual(new Map());
+    expect(packageDelegate.findMany).not.toHaveBeenCalled();
+  });
+
+  it('reads every name in one query, keeping only the newest published version', async () => {
+    const pkg = {
+      name: 'csv-tools',
+      author: { id: 'user-1', name: 'Ada' },
+      versions: [{ version: '1.1.0', publishedAt: new Date(), bundleHash: 'a'.repeat(64) }],
+    };
+    packageDelegate.findMany.mockResolvedValue([pkg]);
+
+    const contexts = await repository.findPackageContexts(ctx, ['csv-tools', 'text-tools']);
+
+    expect(packageDelegate.findMany).toHaveBeenCalledOnce();
+    expect(packageDelegate.findMany.mock.calls[0]![0]).toMatchObject({
+      where: { name: { in: ['csv-tools', 'text-tools'] } },
+      select: {
+        versions: {
+          where: { status: 'published' },
+          orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+          take: 1,
+        },
+      },
+    });
+    expect(contexts.get('csv-tools')).toBe(pkg);
+    expect(contexts.has('text-tools')).toBe(false);
   });
 });
 

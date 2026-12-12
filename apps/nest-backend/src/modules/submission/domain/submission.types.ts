@@ -41,7 +41,14 @@ export type SubmissionEntity = {
   updatedAt: Date;
 };
 
-export type SubmissionDetail = SubmissionEntity & {
+export type ExistingPackage = {
+  author: { id: string; name: string | null };
+  latest: { version: string; publishedAt: Date; bundleUrl: string } | null;
+};
+
+export type SubmissionListItem = SubmissionEntity & { existingPackage: ExistingPackage | null };
+
+export type SubmissionDetail = SubmissionListItem & {
   bundleUrl: string;
   lockfileUrl: string | null;
 };

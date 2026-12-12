@@ -16,6 +16,12 @@ import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 
 export type SubmissionRecord = Submission & { author: Pick<User, 'id' | 'name' | 'banned'> };
 
+export type PackageContextRecord = {
+  name: string;
+  author: Pick<User, 'id' | 'name'>;
+  versions: Array<{ version: string; publishedAt: Date | null; bundleHash: string }>;
+};
+
 const include = { author: { select: { id: true, name: true, banned: true } } } as const;
 
 function buildScopeWhere(viewer: Viewer): Prisma.SubmissionWhereInput {
@@ -127,13 +133,34 @@ export default function makeSubmissionRepository() {
         tx.submission.findMany({
           where,
           include,
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: params.orderBy.param },
           take: params.limit,
           skip: params.offset,
         }),
         tx.submission.count({ where }),
       ]);
       return paginate(rows, params, count);
+    },
+
+    async findPackageContexts(
+      ctx: TransactionContext,
+      names: Array<string>,
+    ): Promise<Map<string, PackageContextRecord>> {
+      if (names.length === 0) return new Map();
+      const packages = await resolveTransaction(ctx).package.findMany({
+        where: { name: { in: names } },
+        select: {
+          name: true,
+          author: { select: { id: true, name: true } },
+          versions: {
+            where: { status: 'published' },
+            orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+            take: 1,
+            select: { version: true, publishedAt: true, bundleHash: true },
+          },
+        },
+      });
+      return new Map(packages.map((pkg) => [pkg.name, pkg]));
     },
 
     async listReferencedHashes(ctx: TransactionContext): Promise<Set<string>> {

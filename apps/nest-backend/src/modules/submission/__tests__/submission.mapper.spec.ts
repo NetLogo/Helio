@@ -119,13 +119,53 @@ describe('submissionMapper.toResponse', () => {
   });
 });
 
+describe('submissionMapper.toListItemResponse', () => {
+  const latest = {
+    version: '0.9.0',
+    publishedAt: new Date('2026-09-12T00:00:00Z'),
+    bundleUrl: 'https://public.test/bundle',
+  };
+
+  it('is null for a name not in the registry', () => {
+    const item = { ...mapper.toEntity(makeRecord()), existingPackage: null };
+
+    expect(mapper.toListItemResponse(item, moderator).existingPackage).toBeNull();
+  });
+
+  it('marks the same author and serializes the latest publish date', () => {
+    const item = {
+      ...mapper.toEntity(makeRecord()),
+      existingPackage: { author: { id: 'user-1', name: 'Ada' }, latest },
+    };
+
+    expect(mapper.toListItemResponse(item, moderator).existingPackage).toEqual({
+      author: { id: 'user-1', name: 'Ada' },
+      sameAuthor: true,
+      latest: { ...latest, publishedAt: '2026-09-12T00:00:00.000Z' },
+    });
+  });
+
+  it('is not the same author when another user owns the package', () => {
+    const item = {
+      ...mapper.toEntity(makeRecord()),
+      existingPackage: { author: { id: 'user-2', name: 'Grace' }, latest: null },
+    };
+
+    expect(mapper.toListItemResponse(item, moderator).existingPackage).toEqual({
+      author: { id: 'user-2', name: 'Grace' },
+      sameAuthor: false,
+      latest: null,
+    });
+  });
+});
+
 describe('submissionMapper.toDetailResponse', () => {
-  it('adds the download URLs to the response', () => {
-    const entity = mapper.toEntity(makeRecord());
-    const detail = { ...entity, bundleUrl: 'https://private.test/bundle', lockfileUrl: null };
+  it('adds the download URLs to the list item response', () => {
+    const item = { ...mapper.toEntity(makeRecord()), existingPackage: null };
+    const detail = { ...item, bundleUrl: 'https://private.test/bundle', lockfileUrl: null };
 
     expect(mapper.toDetailResponse(detail, moderator)).toEqual({
-      ...mapper.toResponse(entity, moderator),
+      ...mapper.toListItemResponse(item, moderator),
       bundleUrl: 'https://private.test/bundle',
       lockfileUrl: null,
     });

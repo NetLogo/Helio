@@ -89,7 +89,9 @@ function setup() {
     async (key: string, { downloadName }: { downloadName: string }) =>
       `https://private.test/${key}?name=${downloadName}`,
   );
+  fileService.getPublicUrl.mockImplementation((key: string) => `https://public.test/${key}`);
   packageService.findPublishingHistory.mockResolvedValue(freshHistory);
+  submissionRepository.findPackageContexts.mockResolvedValue(new Map());
   submissionRepository.countOpen.mockResolvedValue(0);
   submissionRepository.findAuthor.mockResolvedValue({ id: 'user-1', name: 'Ada', banned: null });
   submissionRepository.insert.mockImplementation(async (_ctx, data: { id: string }) =>
@@ -248,6 +250,95 @@ describe('submissionService.list', () => {
     );
     expect(page.count).toBe(1);
     expect(page.data[0]?.author).toEqual({ id: 'user-1', name: 'Ada' });
+  });
+});
+
+describe('submissionService.list package context', () => {
+  const viewer: Viewer = { id: 'mod-1', systemRole: 'moderator' };
+  const params = {
+    limit: 10,
+    page: 0,
+    offset: 0,
+    orderBy: { field: 'createdAt', param: 'asc' as const },
+  };
+
+  it('reads the package context once per page for the distinct names', async () => {
+    deps.submissionRepository.list.mockResolvedValue({
+      count: 3,
+      limit: 10,
+      page: 0,
+      data: [
+        makeRecord({ id: 's-1', name: 'csv-tools' }),
+        makeRecord({ id: 's-2', name: 'csv-tools' }),
+        makeRecord({ id: 's-3', name: 'text-tools' }),
+      ],
+    });
+
+    await deps.service.list(viewer, { status: 'in_review' }, params as never);
+
+    expect(deps.submissionRepository.findPackageContexts).toHaveBeenCalledOnce();
+    expect(deps.submissionRepository.findPackageContexts).toHaveBeenCalledWith(expect.anything(), [
+      'csv-tools',
+      'text-tools',
+    ]);
+  });
+
+  it('gives an update its latest published version with the public bundle URL, and a new name null', async () => {
+    const publishedAt = new Date('2026-09-12T00:00:00Z');
+    deps.submissionRepository.list.mockResolvedValue({
+      count: 2,
+      limit: 10,
+      page: 0,
+      data: [
+        makeRecord({ id: 's-1', name: 'csv-tools' }),
+        makeRecord({ id: 's-2', name: 'text-tools' }),
+      ],
+    });
+    deps.submissionRepository.findPackageContexts.mockResolvedValue(
+      new Map([
+        [
+          'csv-tools',
+          {
+            name: 'csv-tools',
+            author: { id: 'user-1', name: 'Ada' },
+            versions: [{ version: '1.1.0', publishedAt, bundleHash }],
+          },
+        ],
+      ]),
+    );
+
+    const page = await deps.service.list(viewer, {}, params as never);
+
+    expect(page.data[0]?.existingPackage).toEqual({
+      author: { id: 'user-1', name: 'Ada' },
+      latest: {
+        version: '1.1.0',
+        publishedAt,
+        bundleUrl: `https://public.test/${generateObjectKey(bundleHash)}`,
+      },
+    });
+    expect(page.data[1]?.existingPackage).toBeNull();
+  });
+
+  it('keeps a package with no published version as existing, with no latest', async () => {
+    deps.submissionRepository.list.mockResolvedValue({
+      count: 1,
+      limit: 10,
+      page: 0,
+      data: [makeRecord({ name: 'csv-tools' })],
+    });
+    deps.submissionRepository.findPackageContexts.mockResolvedValue(
+      new Map([
+        ['csv-tools', { name: 'csv-tools', author: { id: 'user-1', name: 'Ada' }, versions: [] }],
+      ]),
+    );
+
+    const page = await deps.service.list(viewer, {}, params as never);
+
+    expect(page.data[0]?.existingPackage).toEqual({
+      author: { id: 'user-1', name: 'Ada' },
+      latest: null,
+    });
   });
 });
 

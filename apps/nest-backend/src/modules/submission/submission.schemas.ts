@@ -6,6 +6,11 @@ export const submissionListQuerySchema = Type.Object(
   {
     ...paginatedQueryRequestDtoSchema.properties,
     status: Type.Optional(Type.Enum(SubmissionStatus)),
+    order: Type.Optional(
+      Type.Union([Type.Literal('asc'), Type.Literal('desc')], {
+        description: 'Order by submission time; desc (newest first) when omitted',
+      }),
+    ),
     authorId: Type.Optional(
       Type.String({ description: 'Narrows the list; never widens what the viewer may see' }),
     ),

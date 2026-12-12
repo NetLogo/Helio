@@ -74,21 +74,25 @@ export default async function submissionRoutes(fastify: FastifyInstance) {
         response: { 200: submissionPaginatedResponseSchema },
         tags: ['Submission'],
         description:
-          'List submissions, newest first. Users see their own; moderators and admins see all.',
+          'List submissions, newest first unless order is asc. Users see their own; moderators and admins see all.',
       },
       preHandler: [requireAuth],
     },
     async (request) => {
       const viewer = readViewer(request);
-      const { limit, page, status, authorId } = request.query;
+      const { limit, page, status, authorId, order } = request.query;
       const result = await submissionService.list(
         viewer,
         { status, authorId },
-        paginatedQueryBase({ limit, page }),
+        paginatedQueryBase({
+          limit,
+          page,
+          ...(order && { orderBy: { field: 'createdAt', param: order } }),
+        }),
       );
       return {
         ...result,
-        data: result.data.map((entity) => submissionMapper.toResponse(entity, viewer)),
+        data: result.data.map((item) => submissionMapper.toListItemResponse(item, viewer)),
       };
     },
   );
