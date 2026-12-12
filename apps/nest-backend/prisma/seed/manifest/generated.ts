@@ -246,7 +246,7 @@ function generatedBundle(name: string, version: string, metadata: PackageMetadat
         content: `# ${metadata.displayName} ${version}\n\n${metadata.shortDescription}\n`,
       },
       {
-        name: `${name}.nls`,
+        name: `${name}.nlm`,
         content: `; ${name} ${version}\n\nto-report ${name}-version\n  report "${version}"\nend\n`,
       },
     ],
