@@ -1,6 +1,6 @@
-import * as React from 'react';
+import * as React from "react";
 
-export type SubmissionMailStatus = 'received' | 'approved' | 'rejected' | 'failed' | 'error';
+export type SubmissionMailStatus = "received" | "approved" | "rejected" | "failed" | "error";
 
 type Subject = (packageName: string, version: string) => string;
 type Body = (packageName: React.ReactNode, version: React.ReactNode) => React.ReactNode;
@@ -11,16 +11,15 @@ interface StatusCopy {
   noteLabel: string;
 }
 
-const moderatorNoteLabel = 'Note from the moderator:';
-const automatedNoteLabel = 'Automated check results:';
+const moderatorNoteLabel = "Note from the moderator:";
+const automatedNoteLabel = "Automated check results:";
 
 export const SUBMISSION_STATUS_COPY: Record<SubmissionMailStatus, StatusCopy> = {
   received: {
     subject: (name, version) => `We received your submission of ${name} ${version}`,
     body: (name, version) => (
       <>
-        Your submission of {name} version {version} was received. It goes through an automated
-        check before a moderator reviews it.
+        Your submission of {name} version {version} was received and will be reviewed shortly.
       </>
     ),
     noteLabel: moderatorNoteLabel,
@@ -46,12 +45,11 @@ export const SUBMISSION_STATUS_COPY: Record<SubmissionMailStatus, StatusCopy> = 
     noteLabel: moderatorNoteLabel,
   },
   failed: {
-    subject: (name, version) =>
-      `Your submission of ${name} ${version} failed the automated check`,
+    subject: (name, version) => `Your submission of ${name} ${version} failed the automated check`,
     body: (name, version) => (
       <>
-        Your submission of {name} version {version} failed the automated check. A moderator has
-        not reviewed it. Fix the reported issues and submit it again.
+        Your submission of {name} version {version} failed the automated check. A moderator has not
+        reviewed it. Fix the reported issues and submit it again.
       </>
     ),
     noteLabel: automatedNoteLabel,
@@ -60,8 +58,8 @@ export const SUBMISSION_STATUS_COPY: Record<SubmissionMailStatus, StatusCopy> = 
     subject: (name, version) => `Your submission of ${name} ${version} could not be processed`,
     body: (name, version) => (
       <>
-        Your submission of {name} version {version} could not be processed because of a problem
-        on our side. You do not need to change your package. Submit it again later.
+        Your submission of {name} version {version} could not be processed because of a problem on
+        our side. You do not need to change your package. Submit it again later.
       </>
     ),
     noteLabel: automatedNoteLabel,
