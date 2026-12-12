@@ -1,5 +1,5 @@
 import env from '#src/config/env.ts';
-import { createRenderer, type EmailRenderer } from '@repo/emails';
+import { createRenderer, type EmailRenderer, type SubmissionMailStatus } from '@repo/emails';
 
 let _renderer: EmailRenderer | null = null;
 function getRenderer(): EmailRenderer {
@@ -65,8 +65,8 @@ export default function mailDomain() {
         userName: string;
         packageName: string;
         version: string;
-        status: string;
-        moderatorNote?: string;
+        status: SubmissionMailStatus;
+        note?: string;
         submissionUrl: string;
       },
     ) {

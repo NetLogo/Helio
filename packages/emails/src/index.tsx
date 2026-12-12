@@ -14,6 +14,10 @@ import CommentedOnModelEmail from './templates/3-ModelingCommons/CommentedOnMode
 import RepliedToCommentEmail from './templates/3-ModelingCommons/RepliedToCommentEmail.js';
 import SubmissionReceivedEmail from './templates/4-Submissions/SubmissionReceivedEmail.js';
 import SubmissionStatusChangedEmail from './templates/4-Submissions/SubmissionStatusChangedEmail.js';
+import {
+  SUBMISSION_STATUS_COPY,
+  type SubmissionMailStatus,
+} from './templates/4-Submissions/submissionStatusCopy.js';
 import { PasswordResetEmail } from './templates/PasswordResetEmail.js';
 import { VerifyEmail } from './templates/VerifyEmail.js';
 import { WelcomeEmail } from './templates/WelcomeEmail.js';
@@ -22,6 +26,7 @@ import type { Branding } from './types/branding.js';
 
 export type { Branding } from './types/branding.js';
 export type { EmailModel } from './components/ModelCard.js';
+export type { SubmissionMailStatus } from './templates/4-Submissions/submissionStatusCopy.js';
 export type { NotificationSummaryItem } from './templates/2-Notifications/NotificationSummaryEmail.js';
 
 export interface RenderedEmail {
@@ -60,7 +65,7 @@ export function createRenderer({ branding }: CreateRendererOptions) {
         <VerifyEmail branding={branding} {...args} />,
       );
       return {
-        subject: `Verify your email for ${branding.productName}`,
+        subject: `Verify your email address for ${branding.productName}`,
         html,
         text,
       };
@@ -85,7 +90,7 @@ export function createRenderer({ branding }: CreateRendererOptions) {
         <WelcomeEmail branding={branding} {...args} />,
       );
       return {
-        subject: `Welcome to ${branding.productName}!`,
+        subject: `Welcome to ${branding.productName}`,
         html,
         text,
       };
@@ -153,7 +158,7 @@ export function createRenderer({ branding }: CreateRendererOptions) {
         <AccountEmailChangeRequest branding={branding} {...args} />,
       );
       return {
-        subject: `Request to change email for your ${branding.productName} account`,
+        subject: `Approve the email address change for your ${branding.productName} account`,
         html,
         text,
       };
@@ -262,15 +267,15 @@ export function createRenderer({ branding }: CreateRendererOptions) {
       userName: string;
       packageName: string;
       version: string;
-      status: string;
-      moderatorNote?: string;
+      status: SubmissionMailStatus;
+      note?: string;
       submissionUrl: string;
     }): Promise<RenderedEmail> {
       const { html, text } = await renderBoth(
         <SubmissionStatusChangedEmail branding={branding} {...args} />,
       );
       return {
-        subject: `Your submission of ${args.packageName} ${args.version} is now ${args.status}`,
+        subject: SUBMISSION_STATUS_COPY[args.status].subject(args.packageName, args.version),
         html,
         text,
       };

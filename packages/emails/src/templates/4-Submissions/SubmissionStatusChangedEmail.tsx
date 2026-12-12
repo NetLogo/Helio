@@ -3,14 +3,15 @@ import * as React from 'react';
 import { CTAButton } from '../../components/CTAButton.js';
 import { Layout } from '../../components/Layout.js';
 import { Branding, PREVIEW_BRANDING } from '../../types/branding.js';
+import { SUBMISSION_STATUS_COPY, type SubmissionMailStatus } from './submissionStatusCopy.js';
 
 export interface SubmissionStatusChangedEmailProps {
   branding: Branding;
   userName: string;
   packageName: string;
   version: string;
-  status: string;
-  moderatorNote?: string;
+  status: SubmissionMailStatus;
+  note?: string;
   submissionUrl: string;
 }
 
@@ -20,23 +21,21 @@ function SubmissionStatusChangedEmail({
   packageName,
   version,
   status,
-  moderatorNote,
+  note,
   submissionUrl,
 }: SubmissionStatusChangedEmailProps) {
+  const copy = SUBMISSION_STATUS_COPY[status];
   return (
     <Layout
       branding={branding}
-      preview={`Your submission of ${packageName} ${version} is now ${status}`}
+      preview={copy.subject(packageName, version)}
     >
       <Text>Hi {userName},</Text>
-      <Text>
-        The status of your submission of <strong>{packageName}</strong> version{' '}
-        <strong>{version}</strong> is now <strong>{status}</strong>.
-      </Text>
-      {moderatorNote ? (
+      <Text>{copy.body(<strong>{packageName}</strong>, <strong>{version}</strong>)}</Text>
+      {note ? (
         <>
-          <Text>Note from the moderator:</Text>
-          <Text style={quote}>{moderatorNote}</Text>
+          <Text>{copy.noteLabel}</Text>
+          <Text style={quote}>{note}</Text>
         </>
       ) : null}
       <Section style={buttonRow}>
@@ -71,8 +70,8 @@ SubmissionStatusChangedEmail.PreviewProps = {
   userName: 'Jane',
   packageName: 'example-package',
   version: '1.2.0',
-  status: 'Approved',
-  moderatorNote: 'Looks good. Thanks for the contribution.',
+  status: 'approved',
+  note: 'Looks good. Thanks for the contribution.',
   submissionUrl: 'https://example.org/submissions/123',
 } satisfies SubmissionStatusChangedEmailProps;
 

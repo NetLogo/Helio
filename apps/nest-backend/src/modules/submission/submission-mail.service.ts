@@ -1,4 +1,5 @@
 import env from '#src/config/env.ts';
+import type { SubmissionMailStatus } from '@repo/emails';
 import type { SubmissionStatus } from '#prisma/index';
 import type { SubmissionRecord } from '#src/modules/submission/database/submission.repository.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
@@ -27,7 +28,7 @@ export default function makeSubmissionMailService({
   async function sendToSubmitter(
     record: SubmissionRecord,
     ctx: TransactionContext,
-    statusWord: string,
+    status: SubmissionMailStatus,
   ): Promise<void> {
     const submitter = await userService.findById(record.authorId);
     if (!submitter.email) return;
@@ -35,8 +36,8 @@ export default function makeSubmissionMailService({
       userName: submitter.name ?? submitter.email,
       packageName: record.name,
       version: record.version,
-      status: statusWord,
-      ...(record.note === null ? {} : { moderatorNote: record.note }),
+      status,
+      ...(record.note === null ? {} : { note: record.note }),
       submissionUrl: buildSubmissionUrl(record.id),
     });
     await mailService.enqueue(content, ctx, {
@@ -64,7 +65,7 @@ export default function makeSubmissionMailService({
   }
 
   return {
-    // No submitter-facing received template exists, so the status template carries the word "received"
+    // No submitter-facing received template exists, so the status template carries the received case
     async received(record: SubmissionRecord, ctx: TransactionContext): Promise<void> {
       await sendToSubmitter(record, ctx, 'received');
     },

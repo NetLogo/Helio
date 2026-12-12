@@ -18,11 +18,11 @@ export function PasswordResetEmail({
     <Layout branding={branding} preview={`Reset your ${branding.productName} password.`}>
       <Text>Hi {userName},</Text>
       <Text>
-        We received a request to reset your password for your {branding.productName}{' '}
-        account. Click the button below to set a new password:
+        We received a request to reset the password for your {branding.productName}{' '}
+        account. Use the button below to choose a new password.
       </Text>
       <CTAButton href={resetLink} brandColor={branding.brandColor}>
-        Reset Password
+        Reset password
       </CTAButton>
       <Text style={{ fontSize: '13px', color: '#6b7280' }}>
         If the button doesn&apos;t work, copy and paste this link into your browser:
@@ -32,8 +32,8 @@ export function PasswordResetEmail({
         </Link>
       </Text>
       <Text>
-        If you did not request a password reset, you can safely ignore this email — your
-        password will remain unchanged.
+        If you did not request a password reset, you can ignore this email. Your password
+        has not changed.
       </Text>
       <Text>
         Best regards,

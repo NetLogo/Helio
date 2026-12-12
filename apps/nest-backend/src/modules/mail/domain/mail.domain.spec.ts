@@ -40,13 +40,29 @@ describe('mailDomain submission emails', () => {
       packageName: 'gis',
       version: '1.2.0',
       status: 'rejected',
-      moderatorNote: 'Missing license file',
+      note: 'Missing license file',
       submissionUrl,
     });
 
     expect(email.to).toBe('author@example.test');
-    expect(email.subject).toContain('rejected');
+    expect(email.subject).toBe('Your submission of gis 1.2.0 was rejected');
+    expect(email.text).toContain('Note from the moderator:');
     expect(email.text).toContain('Missing license file');
     expect(email.html).toContain(`href="${submissionUrl}"`);
+  });
+
+  it('labels the note as automated check results when the check failed', async () => {
+    const email = await domain.createSubmissionStatusChangedEmail('author@example.test', {
+      userName: 'Author',
+      packageName: 'gis',
+      version: '1.2.0',
+      status: 'failed',
+      note: 'manifest.json is missing',
+      submissionUrl,
+    });
+
+    expect(email.subject).toBe('Your submission of gis 1.2.0 failed the automated check');
+    expect(email.text).toContain('Automated check results:');
+    expect(email.text).not.toContain('Note from the moderator');
   });
 });

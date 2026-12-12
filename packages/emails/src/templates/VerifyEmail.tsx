@@ -17,11 +17,11 @@ export function VerifyEmail({ branding, userName, verificationLink }: VerifyEmai
     >
       <Text>Hi {userName},</Text>
       <Text>
-        Thank you for signing up for {branding.productName}! Please verify your email
-        address by clicking the button below:
+        Thank you for creating a {branding.productName} account. To finish, verify your
+        email address.
       </Text>
       <CTAButton href={verificationLink} brandColor={branding.brandColor}>
-        Verify Email
+        Verify email address
       </CTAButton>
       <Text style={{ fontSize: '13px', color: '#6b7280' }}>
         If the button doesn&apos;t work, copy and paste this link into your browser:

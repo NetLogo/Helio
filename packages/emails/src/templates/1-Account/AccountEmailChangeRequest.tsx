@@ -17,10 +17,10 @@ function AccountEmailChangeRequest({ branding, userName, newEmail, approveLink }
     >
       <Text>Hi {userName},</Text>
       <Text>
-        We received a request to change the email address associated with your {branding.productName} account to <strong>{newEmail}</strong>. Please click the button below to approve this change:
+        We received a request to change the email address associated with your {branding.productName} account to <strong>{newEmail}</strong>. Use the button below to approve this change.
       </Text>
       <CTAButton href={approveLink} brandColor={branding.brandColor}>
-        Approve Email Change
+        Approve email change
       </CTAButton>
       <Text style={{ fontSize: '13px', color: '#6b7280' }}>
         If the button doesn&apos;t work, copy and paste this link into your browser:

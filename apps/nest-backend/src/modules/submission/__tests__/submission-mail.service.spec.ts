@@ -97,15 +97,20 @@ describe('submissionMailService', () => {
     expect(userRepository.findByRoles).toHaveBeenCalledWith(ctx, ['moderator', 'admin']);
   });
 
-  it.each<SubmissionStatus>(['approved', 'rejected', 'failed', 'error'])(
+  it.each<[SubmissionStatus, string]>([
+    ['approved', 'gis 1.2.0 was approved and published'],
+    ['rejected', 'Your submission of gis 1.2.0 was rejected'],
+    ['failed', 'Your submission of gis 1.2.0 failed the automated check'],
+    ['error', 'Your submission of gis 1.2.0 could not be processed'],
+  ])(
     'tells the submitter when the submission is %s',
-    async (status) => {
+    async (status, subject) => {
       await service.notify(makeRecord(status, { note: 'Reviewed' }), ctx);
 
       const [mail, ...rest] = listEnqueued();
       expect(rest).toHaveLength(0);
       expect(mail?.to).toBe('author@example.test');
-      expect(mail?.subject).toContain(status);
+      expect(mail?.subject).toBe(subject);
       expect(mail?.text).toContain('Reviewed');
       expect(mail?.text).toContain(`${env.frontend.url}/submissions/sub-1`);
     },
