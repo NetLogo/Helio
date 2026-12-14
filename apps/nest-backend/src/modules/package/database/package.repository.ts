@@ -150,7 +150,10 @@ export default function makePackageRepository() {
         select: {
           name: true,
           author: { select: { id: true, name: true } },
-          versions: { where: { status: 'published' }, orderBy: { publishedAt: 'desc' } },
+          versions: {
+            where: { status: 'published' },
+            orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+          },
         },
       });
       return pkg && pkg.versions.length > 0 ? pkg : null;

@@ -249,7 +249,7 @@ describe('packageRepository.findPublishedPackage', () => {
     await expect(repository.findPublishedPackage(ctx, 'my-extension')).resolves.toEqual(found);
     expect(pkg.findUnique.mock.calls[0]![0].select.versions).toEqual({
       where: { status: 'published' },
-      orderBy: { publishedAt: 'desc' },
+      orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
     });
   });
 
