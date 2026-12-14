@@ -160,7 +160,6 @@ const OPEN_STATUSES: ReadonlyArray<[OpenSubmissionStatusLit, number]> = [
 ];
 const MAX_VERSIONS = 6;
 const UNPUBLISH_RATE = 0.06;
-const PRERELEASE_RATE = 0.1;
 const NEW_VERSION_SHARE = 0.4;
 const MIN_ACCOUNT_AGE_DAYS = 30;
 const MAX_ACCOUNT_AGE_DAYS = 900;
@@ -260,11 +259,6 @@ function nextVersion(rng: Rng, [major, minor, patch]: number[]): number[] {
   return [major!, minor!, patch! + 1];
 }
 
-function formatVersion(rng: Rng, parts: number[]): string {
-  const base = parts.join('.');
-  return rng() < PRERELEASE_RATE ? `${base}-beta.${int(rng, 1, 3)}` : base;
-}
-
 interface GeneratedPackage {
   seed: PackageSeed;
   lastParts: number[];
@@ -289,7 +283,7 @@ function generatePackage(
   let createdDaysAgo = int(rng, 2, Math.max(2, author.createdDaysAgo! - 1));
   const count = int(rng, 1, MAX_VERSIONS);
   for (let i = 0; i < count && createdDaysAgo >= 2; i++) {
-    const version = formatVersion(rng, parts);
+    const version = parts.join('.');
     versions.push({
       version,
       bundle: generatedBundle(name, version, metadata),
