@@ -1141,6 +1141,7 @@ entries:
         id: turtlegroup
     data:
       syntax:
+        - name: create-ordered-<breeds>
         - name: create-ordered-turtles
           since: "4.0"
         - name: cro
@@ -1286,6 +1287,7 @@ entries:
         id: turtlegroup
     data:
       syntax:
+        - name: create-<breeds>
         - name: create-turtles
           since: "1.0"
         - name: crt
@@ -2753,6 +2755,7 @@ entries:
         id: turtlegroup
     data:
       syntax:
+        - name: hatch-<breeds>
         - name: hatch
           since: "1.0"
       description: |+
@@ -4048,6 +4051,8 @@ entries:
           - is-list?
     data:
       syntax:
+        - name: is-<breed>?
+        - name: is-<link-breed>?
         - name: is-agent?
           since: 1.2.1
         - name: is-agentset?
@@ -8434,6 +8439,7 @@ entries:
         id: turtlegroup
     data:
       syntax:
+        - name: sprout-<breeds>
         - name: sprout
           since: "1.0"
       description: |+
