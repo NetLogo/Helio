@@ -35,4 +35,24 @@ describe('submissionListQuerySchema', () => {
 
     expect(response.statusCode).toBe(400);
   });
+
+  it.each([
+    ['limit=2.5', { limit: 2 }],
+    ['page=1.5', { page: 1 }],
+    ['limit=10&page=3', { limit: 10, page: 3 }],
+  ])('delivers integers for %s', async (query, expected) => {
+    const response = await fastify.inject({ method: 'GET', url: `/?${query}` });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual(expected);
+  });
+
+  it.each(['limit=abc', 'page=abc', 'limit=0', 'limit=101', 'page=-1'])(
+    'rejects the out of range or non-numeric value in %s',
+    async (query) => {
+      const response = await fastify.inject({ method: 'GET', url: `/?${query}` });
+
+      expect(response.statusCode).toBe(400);
+    },
+  );
 });
