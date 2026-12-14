@@ -36,6 +36,10 @@ describe('parseSubmissionMetadata', () => {
     expect(() => parseSubmissionMetadata('{name:')).toThrow(ArgumentInvalidException);
   });
 
+  it.each([['status'], ['authorId'], ['lockfileHash']])('rejects an undeclared %s key', (key) => {
+    expect(parse({ ...valid, [key]: 'x' })).toThrow(ArgumentInvalidException);
+  });
+
   it.each([
     ['an uppercase name', { ...valid, name: 'GIS-tools' }],
     ['an unparseable version', { ...valid, version: 'one' }],
