@@ -12,9 +12,9 @@ on:
 
 jobs:
   build-and-push:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '#stage') || contains(github.event.head_commit.message, '#deploy')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '#stage') || contains(github.event.head_commit.message, '#deploy(nest)')
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment || (contains(github.event.head_commit.message, '#deploy') && 'nest-production' || 'nest-staging') }}
+    environment: ${{ inputs.environment || (contains(github.event.head_commit.message, '#deploy(nest)') && 'nest-production' || 'nest-staging') }}
     permissions:
       contents: read
       packages: write
@@ -132,7 +132,7 @@ jobs:
   restart-deployments:
     needs: build-and-push
     runs-on: self-hosted
-    environment: ${{ inputs.environment || (contains(github.event.head_commit.message, '#deploy') && 'nest-production' || 'nest-staging') }}
+    environment: ${{ inputs.environment || (contains(github.event.head_commit.message, '#deploy(nest)') && 'nest-production' || 'nest-staging') }}
 
     steps:
       - name: Restart deployments
