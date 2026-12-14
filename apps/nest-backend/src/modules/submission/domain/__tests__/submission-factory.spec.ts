@@ -76,6 +76,25 @@ describe('newSubmission', () => {
     expect(created.status).toBeUndefined();
     expect(created.id).toEqual(expect.any(String));
   });
+
+  it('drops metadata keys the input type does not declare', () => {
+    const smuggled = {
+      ...input,
+      id: 'chosen-id',
+      authorId: 'someone-else',
+      status: 'in_review',
+      lockfileHash: 'b'.repeat(64),
+      decidedById: 'moderator-1',
+    };
+
+    const created = newSubmission('author-1', smuggled, 'a'.repeat(64));
+
+    expect(created.authorId).toBe('author-1');
+    expect(created.id).not.toBe('chosen-id');
+    expect(created.status).toBeUndefined();
+    expect(created.lockfileHash).toBeUndefined();
+    expect(created.decidedById).toBeUndefined();
+  });
 });
 
 describe('toPublishInput', () => {

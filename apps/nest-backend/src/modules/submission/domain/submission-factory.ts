@@ -13,8 +13,13 @@ export function newSubmission(
   return {
     id: newId(),
     authorId,
-    ...input,
+    name: input.name,
+    version: input.version,
+    displayName: input.displayName,
+    shortDescription: input.shortDescription,
+    longDescription: input.longDescription,
     homepage: input.homepage ?? null,
+    license: input.license,
     contributors: joinContributors(input.contributors),
     bundleHash,
   };
