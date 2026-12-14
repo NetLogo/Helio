@@ -102,3 +102,20 @@ describe('POST /v1/resolve', () => {
     expect(packageService.resolve).not.toHaveBeenCalled();
   });
 });
+
+describe('GET /v1/me/publishable/:name', () => {
+  it.each(['1', '01.2.0', '1.0.0-beta', '1.0.0+build.5', '1.0.0.1', '', ' 1.0'])(
+    'refuses the version %j as a validation error',
+    async (version) => {
+      const response = await fastify.inject({
+        method: 'GET',
+        url: '/v1/me/publishable/gis-tools',
+        query: { version },
+      });
+
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toMatchObject({ message: 'Validation error' });
+      expect(packageService.checkPublishable).not.toHaveBeenCalled();
+    },
+  );
+});

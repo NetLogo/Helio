@@ -11,8 +11,8 @@ describe('package values other systems depend on', () => {
     expect(PACKAGE_NAME_PATTERN).toBe('^[a-z0-9]+(-[a-z0-9]+)*$');
   });
 
-  it('keeps the version pattern NetLogo parses', () => {
-    expect(PACKAGE_VERSION_PATTERN).toBe('^\\d+\\.\\d+(\\.\\d+)?$');
+  it('keeps the version pattern the frontend mirrors', () => {
+    expect(PACKAGE_VERSION_PATTERN).toBe('^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(\\.(0|[1-9]\\d*))?$');
   });
 
   it('keeps the separator stored contributor columns were joined with', () => {

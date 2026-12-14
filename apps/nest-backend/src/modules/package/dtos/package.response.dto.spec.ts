@@ -15,7 +15,7 @@ const author = { id: 'user-1', name: 'Ada' };
 
 const version = {
   name: 'gis-tools',
-  version: '1.0',
+  version: '1.0.0',
   displayName: 'GIS Tools',
   shortDescription: 'Short',
   longDescription: 'Long',
@@ -32,7 +32,7 @@ const listItem = {
   displayName: 'GIS Tools',
   shortDescription: 'Short',
   author,
-  versions: ['1.1', '1.0'],
+  versions: ['1.1.0', '1.0.0'],
   publishedAt: '2026-12-02T00:00:00.000Z',
 };
 
@@ -40,7 +40,7 @@ const detail = {
   name: 'gis-tools',
   author,
   latest: version,
-  versions: [{ version: '1.0', publishedAt: '2026-12-01T10:00:00.000Z' }],
+  versions: [{ version: '1.0.0', publishedAt: '2026-12-01T10:00:00.000Z' }],
 };
 
 describe('packageVersionResponseDtoSchema', () => {

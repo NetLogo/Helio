@@ -5,6 +5,7 @@ import {
   describeNameOwnership,
   generateBundleDownloadName,
   LOCKFILE_DOWNLOAD_NAME,
+  normalizePackageVersion,
   splitContributors,
 } from '#src/modules/package/domain/package.domain.ts';
 import {
@@ -27,7 +28,7 @@ import type {
 import type { ListPackagesFilters } from '#src/modules/package/queries/list-packages.query.ts';
 import type { Paginated } from '#src/shared/db/repository.port.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
-import { UnexpectedBehaviorException } from '#src/shared/exceptions/index.ts';
+import { ArgumentInvalidException, UnexpectedBehaviorException } from '#src/shared/exceptions/index.ts';
 
 function readPublishedAt(row: PackageVersion): Date {
   if (row.publishedAt === null) {
@@ -65,10 +66,11 @@ export default function makePackageService({
   ): Resolution {
     const request = { name: spec.name, version: spec.version ?? null };
     if (!published) return { ...request, status: 'unknown' };
+    const wanted = spec.version === undefined ? undefined : normalizePackageVersion(spec.version);
     const match =
       spec.version === undefined
         ? published[0]
-        : published.find(({ version }) => version === spec.version);
+        : published.find(({ version }) => version === wanted);
     if (!match) return { ...request, status: 'unpublished' };
     return {
       ...request,
@@ -104,9 +106,13 @@ export default function makePackageService({
     },
 
     async findVersion(name: string, version: string): Promise<PackageVersionDetail> {
-      const row = await transactionManager.run(async (ctx) =>
-        packageRepository.findPublishedVersion(ctx, name, version),
-      );
+      const canonical = normalizePackageVersion(version);
+      const row =
+        canonical === undefined
+          ? null
+          : await transactionManager.run(async (ctx) =>
+              packageRepository.findPublishedVersion(ctx, name, canonical),
+            );
       if (!row) throw new PackageNotFoundError(name, version);
       return toVersionDetail(name, row);
     },
@@ -116,8 +122,16 @@ export default function makePackageService({
       name: string,
       version?: string,
     ): Promise<Availability> {
+      const canonical = version === undefined ? undefined : normalizePackageVersion(version);
+      if (version !== undefined && canonical === undefined) {
+        throw new ArgumentInvalidException(`Version ${version} is not MAJOR.MINOR[.PATCH]`);
+      }
       const history = await transactionManager.run(async (ctx) =>
-        packageRepository.findPublishingHistory(ctx, { name, authorId: viewerId, version }),
+        packageRepository.findPublishingHistory(ctx, {
+          name,
+          authorId: viewerId,
+          version: canonical,
+        }),
       );
       return {
         name: describeNameOwnership(history.nameOwnerId, viewerId),
@@ -174,8 +188,10 @@ export default function makePackageService({
     // The row stays so the version is never reused. The public copy goes after commit, and the reconciler removes it
     // if a crash lands between the two. Private objects stay while the row references them.
     async unpublish(name: string, version: string): Promise<void> {
+      const canonical = normalizePackageVersion(version);
+      if (canonical === undefined) throw new PackageNotFoundError(name, version);
       const freed = await transactionManager.run(async (ctx) => {
-        const versionId = await packageRepository.findVersionId(ctx, name, version);
+        const versionId = await packageRepository.findVersionId(ctx, name, canonical);
         if (!versionId) throw new PackageNotFoundError(name, version);
         const hashes = await packageRepository.unpublish(ctx, versionId);
         if (!hashes) throw new PackageVersionNotPublishedError(name, version);

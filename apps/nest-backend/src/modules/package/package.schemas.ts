@@ -1,5 +1,6 @@
 import { Type, type Static } from 'typebox';
 import rules from '#src/config/rules.ts';
+import { PACKAGE_VERSION_PATTERN } from '#src/modules/package/domain/package.domain.ts';
 import { paginatedQueryRequestDtoSchema } from '#src/shared/api/paginated-query.request.dto.ts';
 
 export const packageListQuerySchema = Type.Intersect([
@@ -14,7 +15,8 @@ export const packageListQuerySchema = Type.Intersect([
 ]);
 export type PackageListQuery = Static<typeof packageListQuerySchema>;
 
-// No name or version pattern: a malformed one is an unknown package (404), and the version is compared verbatim.
+// No name or version pattern on the params: a malformed one is an unknown package (404), and the version is normalized to MAJOR.MINOR.PATCH before comparison.
+// The availability query is patterned: a malformed version is a 400.
 export const packageNameParamsSchema = Type.Object({
   name: Type.String({ minLength: 1 }),
 });
@@ -25,7 +27,7 @@ export const packageVersionParamsSchema = Type.Object({
 });
 
 export const publishableQuerySchema = Type.Object({
-  version: Type.Optional(Type.String({ minLength: 1 })),
+  version: Type.Optional(Type.String({ pattern: PACKAGE_VERSION_PATTERN })),
 });
 
 export const resolveBodySchema = Type.Object({

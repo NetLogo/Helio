@@ -2,6 +2,7 @@ import { Type, type Static } from 'typebox';
 import { ParseError, Value } from 'typebox/value';
 import rules from '#src/config/rules.ts';
 import {
+  normalizePackageVersion,
   PACKAGE_NAME_PATTERN,
   PACKAGE_VERSION_PATTERN,
 } from '#src/modules/package/domain/package.domain.ts';
@@ -31,7 +32,10 @@ export type SubmissionMetadata = Static<typeof submissionMetadataSchema>;
 
 export function parseSubmissionMetadata(text: string): SubmissionMetadata {
   try {
-    return Value.Parse(submissionMetadataSchema, JSON.parse(text));
+    const metadata = Value.Parse(submissionMetadataSchema, JSON.parse(text));
+    const version = normalizePackageVersion(metadata.version);
+    if (version === undefined) throw new ArgumentInvalidException('metadata/version: invalid');
+    return { ...metadata, version };
   } catch (error) {
     if (error instanceof SyntaxError) {
       throw new ArgumentInvalidException('metadata: not valid JSON', error);

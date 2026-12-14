@@ -28,8 +28,8 @@ describe('parseSubmissionMetadata', () => {
     expect(parse(withoutHomepage)()).toEqual(withoutHomepage);
   });
 
-  it('accepts a two part version', () => {
-    expect(parse({ ...valid, version: '1.0' })().version).toBe('1.0');
+  it('normalizes a two part version', () => {
+    expect(parse({ ...valid, version: '1.0' })().version).toBe('1.0.0');
   });
 
   it('refuses text that is not JSON', () => {
@@ -39,6 +39,10 @@ describe('parseSubmissionMetadata', () => {
   it.each([
     ['an uppercase name', { ...valid, name: 'GIS-tools' }],
     ['an unparseable version', { ...valid, version: 'one' }],
+    ['a one part version', { ...valid, version: '1' }],
+    ['a leading zero version', { ...valid, version: '01.2.0' }],
+    ['a suffixed version', { ...valid, version: '1.0.0-beta' }],
+    ['a padded version', { ...valid, version: ' 1.0' }],
     ['a missing license', { ...valid, license: undefined }],
     ['a javascript: homepage', { ...valid, homepage: 'javascript:alert(1)' }],
     ['a data: homepage', { ...valid, homepage: 'data:text/html,x' }],

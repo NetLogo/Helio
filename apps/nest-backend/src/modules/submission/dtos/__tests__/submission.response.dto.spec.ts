@@ -19,7 +19,7 @@ const submission = {
   status: 'in_review',
   author: { id: 'user-1', name: null },
   name: 'gis-tools',
-  version: '1.0',
+  version: '1.0.0',
   displayName: 'GIS Tools',
   shortDescription: 'Short',
   longDescription: 'Long',
@@ -45,7 +45,7 @@ const update = {
     author: { id: 'user-1', name: null },
     sameAuthor: true,
     latest: {
-      version: '0.9',
+      version: '0.9.0',
       publishedAt: '2026-09-12T00:00:00.000Z',
       bundleUrl: 'https://public.test/bundle',
     },

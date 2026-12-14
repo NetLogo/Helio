@@ -2,17 +2,15 @@ import { describe, it, expect } from 'vitest';
 
 import {
   PACKAGE_NAME_PATTERN,
-  PACKAGE_VERSION_PATTERN,
   LOCKFILE_DOWNLOAD_NAME,
   describeNameOwnership,
   generateBundleDownloadName,
   joinContributors,
+  normalizePackageVersion,
   splitContributors,
 } from '#src/modules/package/domain/package.domain.ts';
 
 const namePattern = new RegExp(PACKAGE_NAME_PATTERN);
-const versionPattern = new RegExp(PACKAGE_VERSION_PATTERN);
-const libraryManagerPattern = /^(\d+)\.(\d+)(?:\.(\d+))?(.*)?$/;
 
 describe('PACKAGE_NAME_PATTERN', () => {
   it.each(['nw-ext', 'nw2', 'a', 'gis-2-tools'])('takes %s', (name) => {
@@ -42,34 +40,43 @@ describe('PACKAGE_NAME_PATTERN', () => {
   });
 });
 
-describe('PACKAGE_VERSION_PATTERN', () => {
-  it.each(['1.0', '1.0.0', '10.20.30'])('takes %s, which LibraryManager parses', (version) => {
-    expect(libraryManagerPattern.test(version)).toBe(true);
-    expect(versionPattern.test(version)).toBe(true);
+describe('normalizePackageVersion', () => {
+  it.each([
+    ['1.0', '1.0.0'],
+    ['0.0', '0.0.0'],
+    ['1.0.0', '1.0.0'],
+    ['10.20.30', '10.20.30'],
+  ])('turns %s into %s', (input, canonical) => {
+    expect(normalizePackageVersion(input)).toBe(canonical);
   });
 
-  it.each(['1.0.0-beta', '1.0-rc.1', '1.0.0+build.5', '1.0.0.1', '2.1beta'])(
-    'refuses %s, a suffix LibraryManager would parse',
-    (version) => {
-      expect(libraryManagerPattern.test(version)).toBe(true);
-      expect(versionPattern.test(version)).toBe(false);
-    },
-  );
+  it.each([
+    '1',
+    '01.2.0',
+    '1.02',
+    '1.0.00',
+    '1.0.0-beta',
+    '1.0-rc.1',
+    '1.0.0+build.5',
+    '1.0.0.1',
+    ' 1.0',
+    '1.0 ',
+    '1.0\n',
+    'v1.0',
+    '1.x',
+    '.1.0',
+    '1.',
+    '1.0/2',
+    '',
+  ])('refuses %j', (input) => {
+    expect(normalizePackageVersion(input)).toBeUndefined();
+  });
 
-  it.each(['1', 'v1.0', '1.x', '.1.0', 'a.b', '', '1.'])(
-    'refuses %j, which LibraryManager throws on',
-    (version) => {
-      expect(libraryManagerPattern.test(version)).toBe(false);
-      expect(versionPattern.test(version)).toBe(false);
-    },
-  );
-
-  it.each(['1.0 beta', '1.0/2', '1.0.0/../x', ' 1.0', '1.0\n'])(
-    'refuses %j with a space or slash',
-    (version) => {
-      expect(versionPattern.test(version)).toBe(false);
-    },
-  );
+  it('is idempotent on its own output', () => {
+    const canonical = normalizePackageVersion('2.1');
+    expect(canonical).toBeDefined();
+    expect(normalizePackageVersion(canonical!)).toBe(canonical);
+  });
 });
 
 describe('download names', () => {

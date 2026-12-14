@@ -10,6 +10,7 @@ import {
 } from '#src/modules/package/domain/package.errors.ts';
 import type { PublishInput } from '#src/modules/package/domain/package.types.ts';
 import makePackageService from '#src/modules/package/package.service.ts';
+import { ArgumentInvalidException } from '#src/shared/exceptions/index.ts';
 import { mockPort } from '#src/shared/test/mock-port.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 import { captureTransactionManager } from '#src/shared/test/capture-transaction-manager.ts';
@@ -109,6 +110,29 @@ describe('packageService.checkPublishable', () => {
     );
   });
 
+  it('asks the repository about the canonical form of a two part version', async () => {
+    deps.packageRepository.findPublishingHistory.mockResolvedValue({
+      nameOwnerId: null,
+      nameHasPublished: false,
+      authorHasPublished: false,
+      versionTaken: true,
+    });
+
+    await deps.service.checkPublishable('user-1', 'my-extension', '1.0');
+
+    expect(deps.packageRepository.findPublishingHistory).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ version: '1.0.0' }),
+    );
+  });
+
+  it('refuses a version that is not canonical semver without a lookup', async () => {
+    await expect(
+      deps.service.checkPublishable('user-1', 'my-extension', '1.0.0-beta'),
+    ).rejects.toBeInstanceOf(ArgumentInvalidException);
+    expect(deps.packageRepository.findPublishingHistory).not.toHaveBeenCalled();
+  });
+
   it('answers only the name when no version is asked for', async () => {
     deps.packageRepository.findPublishingHistory.mockResolvedValue({
       nameOwnerId: 'user-2',
@@ -154,6 +178,18 @@ describe('packageService.resolve', () => {
     await expect(deps.service.resolve([{ name: 'gis-tools', version: '1.0.0' }])).resolves.toEqual([
       { name: 'gis-tools', version: '1.0.0', status: 'published', resolved: resolvedFor(older) },
     ]);
+  });
+
+  it('resolves a two part pin to the stored three part version', async () => {
+    await expect(deps.service.resolve([{ name: 'gis-tools', version: '1.0' }])).resolves.toEqual([
+      { name: 'gis-tools', version: '1.0', status: 'published', resolved: resolvedFor(older) },
+    ]);
+  });
+
+  it('reports unpublished for a pin that is not canonical semver', async () => {
+    await expect(
+      deps.service.resolve([{ name: 'gis-tools', version: '1.0.0-beta' }]),
+    ).resolves.toEqual([{ name: 'gis-tools', version: '1.0.0-beta', status: 'unpublished' }]);
   });
 
   it('reports unpublished for a known name whose pinned version is not published', async () => {
@@ -359,6 +395,26 @@ describe('packageService.unpublish', () => {
     expect(deps.fileService.deletePublic).not.toHaveBeenCalled();
   });
 
+  it('unpublishes a two part version by its canonical form', async () => {
+    deps.packageRepository.findVersionId.mockResolvedValue('version-1');
+    deps.packageRepository.unpublish.mockResolvedValue({ bundleHash, lockfileHash });
+
+    await deps.service.unpublish('my-extension', '1.0');
+
+    expect(deps.packageRepository.findVersionId).toHaveBeenCalledWith(
+      expect.anything(),
+      'my-extension',
+      '1.0.0',
+    );
+  });
+
+  it('reports a version that is not canonical semver as not found without a lookup', async () => {
+    await expect(deps.service.unpublish('my-extension', '01.0')).rejects.toBeInstanceOf(
+      PackageNotFoundError,
+    );
+    expect(deps.packageRepository.findVersionId).not.toHaveBeenCalled();
+  });
+
   it('reports a missing name@version as not found', async () => {
     deps.packageRepository.findVersionId.mockResolvedValue(null);
 
@@ -433,6 +489,25 @@ describe('packageService.findVersion', () => {
     );
     expect(detail.homepage).toBe('https://example.org');
     expect(detail.version).toBe('1.0.0');
+  });
+
+  it('looks a two part version up by its canonical form', async () => {
+    deps.packageRepository.findPublishedVersion.mockResolvedValue(makeVersionRow());
+
+    await deps.service.findVersion('my-extension', '1.0');
+
+    expect(deps.packageRepository.findPublishedVersion).toHaveBeenCalledWith(
+      expect.anything(),
+      'my-extension',
+      '1.0.0',
+    );
+  });
+
+  it('reports a version that is not canonical semver as not found without a lookup', async () => {
+    await expect(deps.service.findVersion('my-extension', '1.0.0-beta')).rejects.toBeInstanceOf(
+      PackageNotFoundError,
+    );
+    expect(deps.packageRepository.findPublishedVersion).not.toHaveBeenCalled();
   });
 
   it('reports a pending, unpublished or missing version as not found', async () => {

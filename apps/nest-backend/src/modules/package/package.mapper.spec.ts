@@ -13,7 +13,7 @@ const lockfileUrl = 'https://packages.example.org/objects/sha256/bbb';
 function makeVersion(overrides: Partial<PackageVersionDetail> = {}): PackageVersionDetail {
   return {
     name: 'gis-tools',
-    version: '1.0',
+    version: '1.0.0',
     displayName: 'GIS Tools',
     shortDescription: 'Short',
     longDescription: 'Long',
@@ -35,7 +35,7 @@ describe('packageMapper', () => {
       expect(response.lockfileUrl).toBe(lockfileUrl);
     });
 
-    it.each(['1.0', '1.0.0', '2.1.0-beta+build.7'])(
+    it.each(['1.0.0', '10.20.30'])(
       'passes the version string %s through untouched',
       (version) => {
         expect(mapper.toVersionResponse(makeVersion({ version })).version).toBe(version);
@@ -52,20 +52,20 @@ describe('packageMapper', () => {
       const detail: PackageDetail = {
         name: 'gis-tools',
         author: { id: 'user-1', name: null },
-        latest: makeVersion({ version: '1.1' }),
+        latest: makeVersion({ version: '1.1.0' }),
         versions: [
-          { version: '1.1', publishedAt: new Date('2026-12-02T00:00:00.000Z') },
-          { version: '1.0', publishedAt: new Date('2026-12-01T00:00:00.000Z') },
+          { version: '1.1.0', publishedAt: new Date('2026-12-02T00:00:00.000Z') },
+          { version: '1.0.0', publishedAt: new Date('2026-12-01T00:00:00.000Z') },
         ],
       };
 
       const response = mapper.toDetailResponse(detail);
 
-      expect(response.latest.version).toBe('1.1');
+      expect(response.latest.version).toBe('1.1.0');
       expect(response.latest.bundleUrl).toBe(bundleUrl);
       expect(response.versions).toEqual([
-        { version: '1.1', publishedAt: '2026-12-02T00:00:00.000Z' },
-        { version: '1.0', publishedAt: '2026-12-01T00:00:00.000Z' },
+        { version: '1.1.0', publishedAt: '2026-12-02T00:00:00.000Z' },
+        { version: '1.0.0', publishedAt: '2026-12-01T00:00:00.000Z' },
       ]);
     });
   });
@@ -77,10 +77,10 @@ describe('packageMapper', () => {
         displayName: 'GIS Tools',
         shortDescription: 'Short',
         author: { id: 'user-1', name: 'Ada' },
-        versions: ['1.1', '1.0'],
+        versions: ['1.1.0', '1.0.0'],
         publishedAt: new Date('2026-12-02T00:00:00.000Z'),
       });
-      expect(response.versions).toEqual(['1.1', '1.0']);
+      expect(response.versions).toEqual(['1.1.0', '1.0.0']);
       expect(response.publishedAt).toBe('2026-12-02T00:00:00.000Z');
     });
   });
