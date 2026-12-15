@@ -1,0 +1,232 @@
+@use "sass:meta";
+@use "@repo/tailwind-config/scss/netlogo-mixins.scss" as netlogo;
+
+@layer theme, base, components, website, utilities;
+
+@layer utilities {
+  @include meta.load-css("@repo/tailwind-config/scss/utilities.scss");
+}
+
+@layer website {
+  @include meta.load-css("@repo/tailwind-config/scss/normalize.scss");
+
+  @include meta.load-css(
+    "@repo/tailwind-config/scss/netlogo-theme.scss",
+    $with: ("netlogo-table": false)
+  );
+
+  // Reset some critical values for @nuxt/ui to behave
+  // as expected. data-slot="root" is the root element of a
+  // a @nuxt/ui component.
+  [data-slot="root"] {
+    & p {
+      margin-bottom: 0;
+    }
+    & ul {
+      margin: 0;
+      padding: 0;
+    }
+    & li {
+      margin: 0;
+    }
+  }
+
+  * {
+    scroll-margin-top: calc(4rem + var(--ui-header-height));
+  }
+
+  :not(.docs) h1,
+  :not(.docs) h2,
+  :not(.docs) h3,
+  :not(.docs) h4,
+  :not(.docs) h5,
+  :not(.docs) h6,
+  .text-h1,
+  .text-h2,
+  .text-h3,
+  .text-h4,
+  .text-h5,
+  .text-h6 {
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: -2%;
+    font-family: var(--font-heading);
+  }
+
+  .docs h1,
+  .docs h2,
+  .docs h3,
+  .docs h4,
+  .docs h5,
+  .docs h6 {
+    margin-bottom: var(--block-bottom);
+    font-family: var(--font-sans);
+  }
+
+  .docs {
+    --h1-size: 3rem;
+    --h2-size: 2.5rem;
+    --h3-size: 2.25rem;
+    --h4-size: 2rem;
+    --h5-size: 1.5rem;
+    --h6-size: 1rem;
+
+    h1 {
+      font-weight: 600;
+    }
+
+    @include netlogo.table;
+  }
+
+  h1,
+  h2,
+  .text-h1,
+  .text-h2 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+  }
+
+  h1,
+  .text-h1 {
+    font-size: var(--h1-size);
+    letter-spacing: 0.00625rem;
+    line-height: var(--line-height-heading);
+  }
+
+  h2,
+  .text-h2 {
+    font-family: var(--font-heading);
+    font-size: var(--h2-size);
+    letter-spacing: 0.00625rem;
+    line-height: var(--line-height-heading);
+  }
+
+  h3,
+  .text-h3 {
+    font-size: var(--h3-size);
+    line-height: var(--line-height-heading);
+  }
+
+  h4,
+  .text-h4 {
+    font-size: var(--h4-size);
+    line-height: var(--line-height-heading);
+  }
+
+  h5,
+  .text-h5 {
+    font-size: var(--h5-size);
+    line-height: var(--line-height-heading);
+  }
+
+  h6,
+  .text-h6 {
+    font-size: var(--h6-size);
+  }
+
+  .leading-none {
+    line-height: 0;
+  }
+
+  .skeleton-box {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    background-color: #dddbdd;
+
+    &::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-image: linear-gradient(
+        90deg,
+        rgba(#fff, 0) 0,
+        rgba(#fff, 0.2) 20%,
+        rgba(#fff, 0.5) 60%,
+        rgba(#fff, 0)
+      );
+      animation: shimmer 10s infinite;
+      content: "";
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@include meta.load-css("@repo/vue-ui/styles.scss");
+
+:root {
+  --easy-easing: linear(
+    0,
+    0.002,
+    0.01 3.6%,
+    0.034,
+    0.074 9.1%,
+    0.128 11.4%,
+    0.194 13.4%,
+    0.271 15%,
+    0.544 18.3%,
+    0.66 20.6%,
+    0.717 22.4%,
+    0.765 24.6%,
+    0.808 27.3%,
+    0.845 30.4%,
+    0.883 35.1%,
+    0.916 40.6%,
+    0.942 47.2%,
+    0.963 55%,
+    0.979 64%,
+    0.991 74.4%,
+    0.998 86.4%,
+    1
+  );
+}
+
+.easy-ease-transition {
+  transition-timing-function: var(--easy-easing);
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.4s;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  filter: blur(1rem);
+}
+
+.layout-enter-active,
+.layout-leave-active {
+  transition: all 0.4s;
+}
+
+.layout-leave-active {
+  opacity: 0;
+}
+.layout-enter-from,
+.layout-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

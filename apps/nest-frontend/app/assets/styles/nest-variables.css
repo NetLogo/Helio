@@ -1,0 +1,117 @@
+:root {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --h1-size: 3.25rem;
+  --h2-size: 3rem;
+  --h3-size: 2.75rem;
+  --h4-size: 2.25rem;
+  --h5-size: 1.75rem;
+  --h6-size: 1.375rem;
+
+  --text-lg: 1.375rem;
+  --text-md: 1.125rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  --line-height-heading: 1.2;
+
+  --color-neutral-white: #ffffff;
+  --color-neutral-lightest: #f2f2f2;
+  --color-neutral-lighter: #d8d8d8;
+  --color-neutral-light: #b2b2b2;
+  --color-neutral: #7f7f7f;
+  --color-neutral-dark: #4c4c4c;
+  --color-neutral-darker: #191919;
+  --color-neutral-darkest: #000000;
+  --color-neutral-darkest-60: rgba(0, 0, 0, 0.6);
+
+  --color-page-bg: #f9fafb;
+
+  --space-md: 1.25rem;
+
+  --color-netlogo-blue-lightest: #e6f1fe;
+  --color-netlogo-blue: #066fee;
+  --color-netlogo-blue-dark: #0559c2;
+  --color-netlogo-blue-darker: #0a3d80;
+
+  --color-coral-lighter: #ffe6db;
+  --color-coral-darker: #66341e;
+
+  --color-danger: oklch(0.4437 0.1677 25.41);
+  --color-success: oklch(0.4437 0.168 145.62);
+  --color-info: var(--color-netlogo-blue);
+  --color-warning: oklch(0.78 0.16 79);
+  --color-warning-lighter: color-mix(in oklab, var(--color-warning) 60%, white);
+  --color-warning-dark: color-mix(in oklab, var(--color-warning) 80%, black);
+  --color-warning-darker: color-mix(in oklab, var(--color-warning) 60%, black);
+
+  --color-primary: var(--color-netlogo-blue);
+  --color-brand: var(--color-netlogo-blue);
+  --color-background: var(--color-neutral-white);
+  --color-text: var(--color-neutral-darker);
+  --color-text-dimmed: var(--color-neutral-darkest-60);
+  --color-border: color-mix(in srgb, var(--color-neutral-darkest) 12%, transparent);
+  --color-nav-hover: var(--color-neutral-white);
+  --color-background-overlay: var(--color-background);
+  --color-nav-text-hover: var(--color-netlogo-blue);
+
+  --radius-sm: 0.125rem;
+  --radius: 0.125rem;
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.25rem;
+
+  --ui-bg: var(--color-background);
+  --ui-primary: var(--color-netlogo-blue);
+  --ui-success: var(--color-success);
+  --ui-info: var(--color-info);
+  --ui-warning: var(--color-warning);
+  --ui-error: var(--color-danger);
+  --ui-text: var(--color-neutral-darker);
+  --ui-text-dimmed: var(--color-text-dimmed);
+  --ui-text-highlighted: var(--color-neutral-darker);
+  --ui-text-muted: var(--color-neutral-dark);
+  --ui-border: var(--color-border);
+  --ui-border-accented: color-mix(in srgb, var(--color-neutral-darkest) 20%, transparent);
+  --ui-radius: 0.125rem;
+  --ui-container: 72rem;
+}
+
+@theme inline {
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-neutral-white: var(--color-neutral-white);
+  --color-neutral-lightest: var(--color-neutral-lightest);
+  --color-neutral-lighter: var(--color-neutral-lighter);
+  --color-neutral-light: var(--color-neutral-light);
+  --color-neutral: var(--color-neutral);
+  --color-neutral-dark: var(--color-neutral-dark);
+  --color-neutral-darker: var(--color-neutral-darker);
+  --color-neutral-darkest: var(--color-neutral-darkest);
+  --color-page-bg: var(--color-page-bg);
+
+  --color-netlogo-blue-lightest: var(--color-netlogo-blue-lightest);
+  --color-netlogo-blue: var(--color-netlogo-blue);
+  --color-netlogo-blue-dark: var(--color-netlogo-blue-dark);
+  --color-netlogo-blue-darker: var(--color-netlogo-blue-darker);
+
+  --color-coral-lighter: var(--color-coral-lighter);
+  --color-coral-darker: var(--color-coral-darker);
+
+  --color-warning-lighter: var(--color-warning-lighter);
+  --color-warning-dark: var(--color-warning-dark);
+  --color-warning-darker: var(--color-warning-darker);
+
+  --text-lg: var(--text-lg);
+  --text-md: var(--text-md);
+  --text-base: var(--text-base);
+  --text-sm: var(--text-sm);
+  --text-xs: var(--text-xs);
+
+  --radius-sm: var(--radius-sm);
+  --radius: var(--radius);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
