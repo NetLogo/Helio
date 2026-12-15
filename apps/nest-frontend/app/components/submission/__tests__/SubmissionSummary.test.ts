@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import { mountSuspended } from "@nuxt/test-utils/runtime";
+import SubmissionSummary from "~/components/submission/SubmissionSummary.vue";
+import { makeSubmissionDetail } from "~~/tests/helpers/submissions";
+
+describe("SubmissionSummary", () => {
+  it("labels a note without a deciding moderator as automated", async () => {
+    const submission = makeSubmissionDetail({
+      status: "failed",
+      note: "The bundle has no manifest.",
+      decidedById: null,
+    });
+    const wrapper = await mountSuspended(SubmissionSummary, { props: { submission } });
+
+    expect(wrapper.get('[data-testid="submission-note"]').attributes("data-source")).toBe("automated");
+    expect(wrapper.get('[data-testid="submission-note"]').text()).toContain("The bundle has no manifest.");
+  });
+
+  it("labels a note from a moderator as their decision", async () => {
+    const submission = makeSubmissionDetail({
+      status: "rejected",
+      note: "Please add a license file.",
+      decidedById: "mod-1",
+      decidedAt: "2026-12-02T10:00:00.000Z",
+    });
+    const wrapper = await mountSuspended(SubmissionSummary, { props: { submission } });
+
+    expect(wrapper.get('[data-testid="submission-note"]').attributes("data-source")).toBe("moderator");
+    expect(wrapper.find('[data-testid="decided-at"]').exists()).toBe(true);
+  });
+
+  it("shows no note section when there is no note", async () => {
+    const wrapper = await mountSuspended(SubmissionSummary, {
+      props: { submission: makeSubmissionDetail() },
+    });
+
+    expect(wrapper.find('[data-testid="submission-note"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testid="decided-at"]').exists()).toBe(false);
+  });
+});
