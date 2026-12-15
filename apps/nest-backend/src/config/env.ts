@@ -18,12 +18,24 @@ export const LogLevel = {
 } as const;
 export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel];
 
+export const PostgresSslMode = {
+  disable: 'disable',
+  require: 'require',
+} as const;
+export type PostgresSslMode = (typeof PostgresSslMode)[keyof typeof PostgresSslMode];
+
+const postgresSslQueries: Record<PostgresSslMode, string> = {
+  [PostgresSslMode.disable]: 'sslmode=disable',
+  [PostgresSslMode.require]: 'sslmode=require&uselibpqcompat=true',
+};
+
 const schema = Type.Object({
   SERVER_ROLE: Type.Optional(Type.Enum(ServerRole)),
   POSTGRES_URL: Type.String(),
   POSTGRES_PASSWORD: Type.String(),
   POSTGRES_USER: Type.String(),
   POSTGRES_DB: Type.String(),
+  POSTGRES_SSLMODE: Type.Enum(PostgresSslMode, { default: PostgresSslMode.disable }),
   STORE_ENDPOINT: Type.String(),
   STORE_PUBLIC_ENDPOINT: Type.Optional(Type.String()),
   STORE_DOCKER_ENDPOINT: Type.Optional(Type.String()),
@@ -117,7 +129,7 @@ export default {
     role: serverRole,
   },
   db: {
-    url: `postgres://${env.POSTGRES_USER}:${env.POSTGRES_PASSWORD}@${env.POSTGRES_URL}/${env.POSTGRES_DB}?sslmode=disable`,
+    url: `postgres://${env.POSTGRES_USER}:${env.POSTGRES_PASSWORD}@${env.POSTGRES_URL}/${env.POSTGRES_DB}?${postgresSslQueries[env.POSTGRES_SSLMODE]}`,
   },
   storage: {
     accessKey: env.STORE_ACCESS_KEY,

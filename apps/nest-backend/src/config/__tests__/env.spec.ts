@@ -1,3 +1,4 @@
+import { parse } from 'pg-connection-string';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 const requiredEnv = {
@@ -50,6 +51,26 @@ describe('env', () => {
       vi.stubEnv('CLAMD_HOST', 'clamd.mail');
 
       expect((await loadEnv()).scanner).toEqual({ host: 'clamd.mail', port: 3310 });
+    });
+  });
+
+  describe('db', () => {
+    it('connects without TLS when POSTGRES_SSLMODE is unset', async () => {
+      vi.stubEnv('POSTGRES_SSLMODE', undefined);
+
+      expect(parse((await loadEnv()).db.url).ssl).toBe(false);
+    });
+
+    it('encrypts without verifying the server CA when POSTGRES_SSLMODE is require', async () => {
+      vi.stubEnv('POSTGRES_SSLMODE', 'require');
+
+      expect(parse((await loadEnv()).db.url).ssl).toEqual({ rejectUnauthorized: false });
+    });
+
+    it('rejects an unknown POSTGRES_SSLMODE', async () => {
+      vi.stubEnv('POSTGRES_SSLMODE', 'verify-full');
+
+      await expect(loadEnv()).rejects.toThrow();
     });
   });
 });
