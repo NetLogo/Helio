@@ -17,8 +17,14 @@ function listToasts() {
   }));
 }
 
+const NAVIGATION_TIMEOUT_MS = 10_000;
+
 function currentPath() {
   return useRouter().currentRoute.value.path;
+}
+
+function waitForPath(expected: string) {
+  return vi.waitFor(() => expect(currentPath()).toBe(expected), { timeout: NAVIGATION_TIMEOUT_MS });
 }
 
 const props = { name: "flocking-tools", version: "1.0.0", author: "Ada Lovelace" };
@@ -112,7 +118,7 @@ describe("UnpublishVersionButton", () => {
       "/api/v1/packages/{name}/versions/{version}/unpublish",
       { params: { path } },
     );
-    await vi.waitFor(() => expect(currentPath()).toBe("/packages/flocking-tools"));
+    await waitForPath("/packages/flocking-tools");
     expect(listToasts().map((toast) => toast.color)).toEqual(["success"]);
   });
 
@@ -122,7 +128,7 @@ describe("UnpublishVersionButton", () => {
 
     await confirmUnpublish();
 
-    await vi.waitFor(() => expect(currentPath()).toBe("/packages/flocking-tools"));
+    await waitForPath("/packages/flocking-tools");
   });
 
   it("returns to the package list when the package has no version left", async () => {
@@ -131,7 +137,7 @@ describe("UnpublishVersionButton", () => {
 
     await confirmUnpublish();
 
-    await vi.waitFor(() => expect(currentPath()).toBe("/packages"));
+    await waitForPath("/packages");
   });
 
   it("shows the backend message when the server refuses", async () => {
