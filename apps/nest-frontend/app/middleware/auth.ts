@@ -1,0 +1,9 @@
+export default defineNuxtRouteMiddleware(async (to) => {
+  const user = useUser();
+  if (!user.value.isLoggedIn) {
+    return navigateTo({
+      path: authRoutes.login,
+      query: { next: to.fullPath },
+    });
+  }
+});
