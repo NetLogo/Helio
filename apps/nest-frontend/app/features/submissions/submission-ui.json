@@ -1,0 +1,22 @@
+{
+  "pageLimit": 20,
+  "noteRows": 4,
+  "pollIntervalMs": 5000,
+  "turnstileHeader": "cf-turnstile-response",
+  "waiting": {
+    "dayMs": 86400000,
+    "longDays": 30
+  },
+  "handoff": {
+    "fragmentKeys": {
+      "metadata": "metadata",
+      "returnUrl": "return"
+    },
+    "stashKey": "nest:netlogo-handoff",
+    "stashTtlMs": 86400000,
+    "returnUrl": {
+      "protocols": ["http:"],
+      "hosts": ["127.0.0.1", "localhost"]
+    }
+  }
+}

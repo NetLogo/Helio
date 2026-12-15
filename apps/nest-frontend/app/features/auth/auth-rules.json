@@ -1,0 +1,15 @@
+{
+  "name": {
+    "length": { "min": 2, "max": 50 }
+  },
+  "password": {
+    "length": { "min": 8, "max": 128 },
+    "complexity": {
+      "letter": "[A-Za-z]",
+      "number": "[0-9]",
+      "specialCharacter": "[@$!%*?&]",
+      "noSpaces": "^\\S*$"
+    }
+  },
+  "verificationResendCooldownSeconds": 300
+}

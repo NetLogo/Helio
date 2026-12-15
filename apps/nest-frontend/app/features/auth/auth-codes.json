@@ -1,0 +1,8 @@
+{
+  "queryFlagOn": "1",
+  "errorCodes": {
+    "emailNotVerified": "EMAIL_NOT_VERIFIED",
+    "invalidToken": "INVALID_TOKEN",
+    "resetPasswordDisabled": "RESET_PASSWORD_DISABLED"
+  }
+}
