@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   CreateBucketCommand,
   ListBucketsCommand,
+  ListObjectsV2Command,
   PutBucketCorsCommand,
   PutBucketPolicyCommand,
 } from '@aws-sdk/client-s3';
@@ -45,7 +46,7 @@ const sentOf = <T>(type: new (...args: never[]) => T): Array<T> =>
 
 describe('initStorage', () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    send.mockReset();
     env.storage.bootstrapBuckets = true;
   });
 
@@ -54,6 +55,8 @@ describe('initStorage', () => {
 
     await initStorage();
 
+    expect(sentOf(ListBucketsCommand)).toHaveLength(1);
+    expect(sentOf(ListObjectsV2Command)).toHaveLength(0);
     expect(sentOf(CreateBucketCommand).map((command) => command.input.Bucket)).toEqual([
       'nest',
       'nest-public',
@@ -83,19 +86,46 @@ describe('initStorage', () => {
     ]);
   });
 
-  it('never creates buckets or sends a policy without bootstrap', async () => {
+  it('only probes the configured buckets without bootstrap', async () => {
     env.storage.bootstrapBuckets = false;
-    send.mockResolvedValueOnce({ Buckets: [] }).mockResolvedValue({});
+    send.mockResolvedValue({});
 
     await initStorage();
 
-    expect(sentOf(ListBucketsCommand)).toHaveLength(1);
-    expect(sentOf(CreateBucketCommand)).toEqual([]);
-    expect(sentOf(PutBucketPolicyCommand)).toEqual([]);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(sentOf(ListObjectsV2Command).map((command) => command.input)).toEqual(
+      expect.arrayContaining([
+        { Bucket: 'nest', MaxKeys: 1 },
+        { Bucket: 'nest-public', MaxKeys: 1 },
+      ]),
+    );
+  });
+
+  it.each(['nest', 'nest-public'])('preserves the cause when probing %s fails', async (name) => {
+    env.storage.bootstrapBuckets = false;
+    const cause = new Error('Access denied');
+    send.mockImplementation(async (command: ListObjectsV2Command) => {
+      if (command.input.Bucket === name) throw cause;
+      return {};
+    });
+
+    await expect(initStorage()).rejects.toMatchObject({
+      error: 'Storage Initialization Error',
+      cause,
+    });
+  });
+
+  it('preserves the cause when listing buckets during bootstrap fails', async () => {
+    const cause = new Error('Access denied');
+    send.mockRejectedValueOnce(cause);
+
+    await expect(initStorage()).rejects.toMatchObject({
+      error: 'Storage Initialization Error',
+      cause,
+    });
   });
 
   it('sets CORS on the private bucket for presigned downloads', async () => {
-    env.storage.bootstrapBuckets = false;
     send.mockResolvedValueOnce({ Buckets: [] }).mockResolvedValue({});
 
     await initStorage();

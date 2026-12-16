@@ -3,6 +3,7 @@ import { ExceptionBase } from '#src/shared/exceptions/exception-base.ts';
 import {
   CreateBucketCommand,
   ListBucketsCommand,
+  ListObjectsV2Command,
   PutBucketCorsCommand,
   PutBucketPolicyCommand,
   S3Client,
@@ -62,8 +63,8 @@ function getDockerStorageClient() {
   });
 }
 
-const bucket: Bucket = { Name: env.storage.buckets.private.name };
-const publicBucket: Bucket = { Name: env.storage.buckets.public.name };
+const bucket = { Name: env.storage.buckets.private.name } satisfies Bucket;
+const publicBucket = { Name: env.storage.buckets.public.name } satisfies Bucket;
 
 // Local stand-in only: R2 ignores bucket policies and serves the public bucket on its own domain.
 const publicReadPolicy = {
@@ -94,6 +95,20 @@ async function createBucket(name: string): Promise<void> {
 }
 
 export async function initStorage(): Promise<void> {
+  if (!env.storage.bootstrapBuckets) {
+    for (const { Name: name } of [bucket, publicBucket]) {
+      try {
+        await storage.send(new ListObjectsV2Command({ Bucket: name, MaxKeys: 1 }));
+      } catch (err: unknown) {
+        throw new StorageInitializationError(
+          `Failed to list objects in storage bucket "${name}".`,
+          err instanceof Error ? err : undefined,
+        );
+      }
+    }
+    return;
+  }
+
   let buckets: ListBucketsCommandOutput;
   try {
     buckets = await storage.send(new ListBucketsCommand({}));
@@ -104,19 +119,17 @@ export async function initStorage(): Promise<void> {
     );
   }
 
-  if (env.storage.bootstrapBuckets) {
-    const existing = new Set(buckets.Buckets?.map((b: Bucket) => b.Name));
-    for (const { Name } of [bucket, publicBucket]) {
-      if (Name && !existing.has(Name)) await createBucket(Name);
-    }
-
-    await storage.send(
-      new PutBucketPolicyCommand({
-        Bucket: publicBucket.Name,
-        Policy: JSON.stringify(publicReadPolicy),
-      }),
-    );
+  const existing = new Set(buckets.Buckets?.map((b) => b.Name));
+  for (const { Name: name } of [bucket, publicBucket]) {
+    if (name && !existing.has(name)) await createBucket(name);
   }
+
+  await storage.send(
+    new PutBucketPolicyCommand({
+      Bucket: publicBucket.Name,
+      Policy: JSON.stringify(publicReadPolicy),
+    }),
+  );
 
   await storage.send(
     new PutBucketCorsCommand({
