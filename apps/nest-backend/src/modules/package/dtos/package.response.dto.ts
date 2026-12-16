@@ -46,30 +46,59 @@ export const packageDetailResponseDtoSchema = Type.Object({
 export type PackageDetailResponseDto = Static<typeof packageDetailResponseDtoSchema>;
 
 export const publishableResponseDtoSchema = Type.Object({
-  name: Type.Union([Type.Literal('available'), Type.Literal('owned'), Type.Literal('taken')]),
-  version: Type.Optional(Type.Union([Type.Literal('free'), Type.Literal('taken')])),
+  name: Type.Enum(['available', 'owned', 'taken'], {
+    type: 'string',
+    'x-enumDescriptions': {
+      available: 'No one owns this package name.',
+      owned: 'You own this package name.',
+      taken: 'Another user owns this package name.',
+    },
+  }),
+  version: Type.Optional(
+    Type.Enum(['free', 'taken'], {
+      type: 'string',
+      'x-enumDescriptions': {
+        free: 'This package has never used this version.',
+        taken: 'This version has already been used, even if it was later unpublished.',
+      },
+    }),
+  ),
 });
 
-export const resolveResultDtoSchema = Type.Object({
+const requestedPackage = {
   name: Type.String({ examples: ['gis-tools'] }),
   version: Type.Union([Type.String(), Type.Null()], {
     description: 'The requested version, null when the spec asked for the latest',
   }),
-  status: Type.Union(
-    [Type.Literal('published'), Type.Literal('unpublished'), Type.Literal('unknown')],
+};
+
+export const resolveResultDtoSchema = Type.Union([
+  Type.Object(
     {
-      description:
-        'published: resolved holds the version to install. unpublished: the package exists but no published version matches the spec. unknown: no package has this name.',
+      ...requestedPackage,
+      status: Type.Literal('published', { description: 'resolved holds the version to install' }),
+      resolved: Type.Object({
+        version: Type.String({ examples: ['1.0.0'] }),
+        bundleUrl: Type.String({ format: 'uri' }),
+        lockfileUrl: Type.String({ format: 'uri' }),
+      }),
     },
+    { title: 'Published package' },
   ),
-  resolved: Type.Optional(
-    Type.Object({
-      version: Type.String({ examples: ['1.0.0'] }),
-      bundleUrl: Type.String({ format: 'uri' }),
-      lockfileUrl: Type.String({ format: 'uri' }),
-    }),
+  Type.Object(
+    {
+      ...requestedPackage,
+      status: Type.Enum(['unpublished', 'unknown'], {
+        type: 'string',
+        'x-enumDescriptions': {
+          unpublished: 'The package exists, but no published version matches the spec.',
+          unknown: 'No package has this name.',
+        },
+      }),
+    },
+    { title: 'Unpublished or unknown package', additionalProperties: false },
   ),
-});
+]);
 
 export const resolveResponseDtoSchema = Type.Object({
   results: Type.Array(resolveResultDtoSchema, {

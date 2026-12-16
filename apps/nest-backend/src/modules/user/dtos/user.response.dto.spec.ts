@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, expectTypeOf } from 'vitest';
 import build from 'fast-json-stringify';
 import { Value } from 'typebox/value';
-import { userResponseDtoSchema } from './user.response.dto.ts';
+import { SystemRole } from '#src/modules/user/shared/enums.ts';
+import { userResponseDtoSchema, type UserResponseDto } from './user.response.dto.ts';
 
 const user = {
   id: '2355982b-bfb8-488d-bbae-ae5b5ad32d4a',
@@ -34,7 +35,12 @@ describe('userResponseDtoSchema (response serialization invariant)', () => {
     expect(JSON.parse(stringify(user)).email).toBeUndefined();
   });
 
-  it('accepts the user shape against the schema', () => {
-    expect(Value.Check(userResponseDtoSchema, user)).toBe(true);
+  it.each(Object.values(SystemRole))('accepts the %s role', (systemRole) => {
+    expect(Value.Check(userResponseDtoSchema, { ...user, systemRole })).toBe(true);
+  });
+
+  it('restricts the optional role to known system roles', () => {
+    expectTypeOf<UserResponseDto['systemRole']>().toEqualTypeOf<SystemRole | undefined>();
+    expect(Value.Check(userResponseDtoSchema, { ...user, systemRole: 'owner' })).toBe(false);
   });
 });

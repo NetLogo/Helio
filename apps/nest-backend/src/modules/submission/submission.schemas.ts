@@ -2,12 +2,27 @@ import { Type, type Static } from 'typebox';
 import { SubmissionStatus } from '#prisma/index';
 import { paginatedQueryRequestDtoSchema } from '#src/shared/api/paginated-query.request.dto.ts';
 
+export const submissionStatusSchema = Type.Enum(SubmissionStatus, {
+  type: 'string',
+  'x-enumDescriptions': {
+    pending: 'Waiting for automated checks to start.',
+    processing: 'Automated checks are in progress.',
+    in_review: 'Automated checks passed. Awaiting a moderator decision.',
+    approved: 'A moderator approved the submission for publication.',
+    rejected: 'A moderator declined the submission.',
+    failed: 'The scanner or package verifier rejected the submission.',
+    error: 'Processing stopped after repeated errors.',
+    canceled: 'The author withdrew the submission.',
+  } satisfies Record<SubmissionStatus, string>,
+});
+
 export const submissionListQuerySchema = Type.Object(
   {
     ...paginatedQueryRequestDtoSchema.properties,
-    status: Type.Optional(Type.Enum(SubmissionStatus)),
+    status: Type.Optional(submissionStatusSchema),
     order: Type.Optional(
-      Type.Union([Type.Literal('asc'), Type.Literal('desc')], {
+      Type.Enum(['asc', 'desc'], {
+        type: 'string',
         description: 'Order by submission time; desc (newest first) when omitted',
       }),
     ),

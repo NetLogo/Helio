@@ -1,12 +1,12 @@
 import { Type, type Static } from 'typebox';
-import { SubmissionStatus } from '#prisma/index';
+import { submissionStatusSchema } from '#src/modules/submission/submission.schemas.ts';
 
 const dateTimeSchema = Type.String({ format: 'date-time' });
 const nullableString = Type.Union([Type.String(), Type.Null()]);
 
 export const submissionResponseDtoSchema = Type.Object({
   id: Type.String(),
-  status: Type.Enum(SubmissionStatus),
+  status: submissionStatusSchema,
   author: Type.Object({ id: Type.String(), name: nullableString }),
   name: Type.String({ examples: ['gis-tools'] }),
   version: Type.String({ examples: ['1.0.0'] }),

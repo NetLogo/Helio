@@ -1,4 +1,5 @@
 import { fastifyAwilixPlugin } from '@fastify/awilix';
+import Swagger from '@fastify/swagger';
 import { asValue, createContainer } from 'awilix';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -23,6 +24,7 @@ beforeEach(async () => {
   fastify = Fastify({
     ajv: { customOptions: { keywords: ['example'] }, onCreate: addIdFormat },
   });
+  await fastify.register(Swagger, { openapi: { openapi: '3.1.0' } });
   await fastify.register(errorHandlerPlugin);
   await fastify.register(fastifyAwilixPlugin, { container, disposeOnClose: false });
   await fastify.register(packageRoutes);
@@ -37,6 +39,37 @@ async function postResolve(payload: unknown) {
 }
 
 describe('POST /v1/resolve', () => {
+  it('documents the result variants by publication status', async () => {
+    await fastify.ready();
+    const response = fastify.swagger().paths?.['/v1/resolve']?.post?.responses?.[200];
+    expect(response).toHaveProperty(
+      ['content', 'application/json', 'schema', 'properties', 'results', 'items', 'anyOf'],
+      [
+        expect.objectContaining({
+          title: 'Published package',
+          required: expect.arrayContaining(['status', 'resolved']),
+          properties: expect.objectContaining({
+            status: expect.objectContaining({
+              description: 'resolved holds the version to install',
+            }),
+          }),
+        }),
+        expect.objectContaining({
+          title: 'Unpublished or unknown package',
+          required: expect.arrayContaining(['status']),
+          properties: expect.objectContaining({
+            status: expect.objectContaining({
+              'x-enumDescriptions': {
+                unpublished: 'The package exists, but no published version matches the spec.',
+                unknown: 'No package has this name.',
+              },
+            }),
+          }),
+        }),
+      ],
+    );
+  });
+
   it('answers 200 with one result per spec, in request order', async () => {
     const results: Array<Resolution> = [
       { name: 'nothing', version: null, status: 'unknown' },
@@ -104,6 +137,27 @@ describe('POST /v1/resolve', () => {
 });
 
 describe('GET /v1/me/publishable/:name', () => {
+  it('documents name ownership separately from version availability', async () => {
+    await fastify.ready();
+    const response = fastify.swagger().paths?.['/v1/me/publishable/{name}']?.get?.responses?.[200];
+    expect(response).toMatchObject({
+      content: {
+        'application/json': {
+          schema: {
+            properties: {
+              name: { 'x-enumDescriptions': { taken: 'Another user owns this package name.' } },
+              version: {
+                'x-enumDescriptions': {
+                  taken: 'This version has already been used, even if it was later unpublished.',
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+  });
+
   it.each(['1', '01.2.0', '1.0.0-beta', '1.0.0+build.5', '1.0.0.1', '', ' 1.0'])(
     'refuses the version %j as a validation error',
     async (version) => {

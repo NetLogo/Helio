@@ -6,6 +6,7 @@ import {
   packageDetailResponseDtoSchema,
   packageListItemResponseDtoSchema,
   packageVersionResponseDtoSchema,
+  resolveResultDtoSchema,
 } from '#src/modules/package/dtos/package.response.dto.ts';
 import { packagePaginatedResponseSchema } from '#src/modules/package/dtos/package.paginated.response.dto.ts';
 
@@ -93,5 +94,32 @@ describe('publishableResponseDtoSchema', () => {
 
   it('rejects a name state the service never returns', () => {
     expect(Value.Check(publishableResponseDtoSchema, { name: 'free' })).toBe(false);
+  });
+
+  it('rejects a name-only state in the version field', () => {
+    expect(Value.Check(publishableResponseDtoSchema, { name: 'owned', version: 'owned' })).toBe(
+      false,
+    );
+  });
+});
+
+describe('resolveResultDtoSchema', () => {
+  const request = { name: version.name, version: null };
+  const resolved = {
+    version: version.version,
+    bundleUrl: version.bundleUrl,
+    lockfileUrl: version.lockfileUrl,
+  };
+
+  it('requires download details for published results', () => {
+    const result = { ...request, status: 'published' };
+    expect(Value.Check(resolveResultDtoSchema, result)).toBe(false);
+    expect(Value.Check(resolveResultDtoSchema, { ...result, resolved })).toBe(true);
+  });
+
+  it.each(['unknown', 'unpublished'])('excludes download details for %s results', (status) => {
+    const result = { ...request, status };
+    expect(Value.Check(resolveResultDtoSchema, result)).toBe(true);
+    expect(Value.Check(resolveResultDtoSchema, { ...result, resolved })).toBe(false);
   });
 });

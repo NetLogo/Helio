@@ -67,6 +67,10 @@ export type PublishedObjects = { version: string; bundleHash: string; lockfileHa
 export type Resolution = {
   name: string;
   version: string | null;
-  status: 'published' | 'unpublished' | 'unknown';
-  resolved?: { version: string; bundleUrl: string; lockfileUrl: string };
-};
+} & (
+  | {
+      status: 'published';
+      resolved: { version: string; bundleUrl: string; lockfileUrl: string };
+    }
+  | { status: 'unpublished' | 'unknown'; resolved?: never }
+);

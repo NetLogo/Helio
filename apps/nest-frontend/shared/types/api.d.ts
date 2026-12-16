@@ -73,6 +73,7 @@ export interface paths {
                                 createdAt: string;
                                 dispatches: {
                                     subscriber: string;
+                                    /** @enum {string} */
                                     state: "created" | "retry" | "active" | "completed" | "cancelled" | "failed" | "dead";
                                     attempts: number | null;
                                     lastError: string | null;
@@ -284,7 +285,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @enum {string} */
                             name: "available" | "owned" | "taken";
+                            /** @enum {string} */
                             version?: "free" | "taken";
                         };
                     };
@@ -603,14 +606,17 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @description One result per spec, in request order */
-                            results: {
+                            results: ({
                                 /** @example gis-tools */
                                 name: string;
                                 /** @description The requested version, null when the spec asked for the latest */
                                 version: string | null;
-                                /** @description published: resolved holds the version to install. unpublished: the package exists but no published version matches the spec. unknown: no package has this name. */
-                                status: "published" | "unpublished" | "unknown";
-                                resolved?: {
+                                /**
+                                 * @description resolved holds the version to install
+                                 * @enum {string}
+                                 */
+                                status: "published";
+                                resolved: {
                                     /** @example 1.0.0 */
                                     version: string;
                                     /** Format: uri */
@@ -618,7 +624,14 @@ export interface paths {
                                     /** Format: uri */
                                     lockfileUrl: string;
                                 };
-                            }[];
+                            } | {
+                                /** @example gis-tools */
+                                name: string;
+                                /** @description The requested version, null when the spec asked for the latest */
+                                version: string | null;
+                                /** @enum {string} */
+                                status: "unpublished" | "unknown";
+                            })[];
                         };
                     };
                 };
@@ -810,7 +823,7 @@ export interface paths {
                         } & {
                             data: {
                                 id: string;
-                                /** @enum {unknown} */
+                                /** @enum {string} */
                                 status: "pending" | "processing" | "in_review" | "approved" | "rejected" | "failed" | "error" | "canceled";
                                 author: {
                                     id: string;
@@ -928,7 +941,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             id: string;
-                            /** @enum {unknown} */
+                            /** @enum {string} */
                             status: "pending" | "processing" | "in_review" | "approved" | "rejected" | "failed" | "error" | "canceled";
                             author: {
                                 id: string;
@@ -1043,7 +1056,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             id: string;
-                            /** @enum {unknown} */
+                            /** @enum {string} */
                             status: "pending" | "processing" | "in_review" | "approved" | "rejected" | "failed" | "error" | "canceled";
                             author: {
                                 id: string;
@@ -1181,7 +1194,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             id: string;
-                            /** @enum {unknown} */
+                            /** @enum {string} */
                             status: "pending" | "processing" | "in_review" | "approved" | "rejected" | "failed" | "error" | "canceled";
                             author: {
                                 id: string;
@@ -1304,7 +1317,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             id: string;
-                            /** @enum {unknown} */
+                            /** @enum {string} */
                             status: "pending" | "processing" | "in_review" | "approved" | "rejected" | "failed" | "error" | "canceled";
                             author: {
                                 id: string;
@@ -1427,7 +1440,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             id: string;
-                            /** @enum {unknown} */
+                            /** @enum {string} */
                             status: "pending" | "processing" | "in_review" | "approved" | "rejected" | "failed" | "error" | "canceled";
                             author: {
                                 id: string;
@@ -1561,8 +1574,11 @@ export interface paths {
                             image: string | null;
                             /** @description Indicates whether the user has verified their email address */
                             emailVerified?: boolean;
-                            /** @description admin | moderator | user */
-                            systemRole?: string;
+                            /**
+                             * @description System role of the signed-in user.
+                             * @enum {string}
+                             */
+                            systemRole?: "admin" | "moderator" | "user";
                         };
                     };
                 };

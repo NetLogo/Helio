@@ -22,7 +22,7 @@ const src = path.resolve('src');
 const fastify = Fastify({
   logger: { level: 'warn' },
   routerOptions: { ignoreDuplicateSlashes: true },
-  ajv: { customOptions: { keywords: ['example'] }, onCreate: addIdFormat },
+  ajv: { customOptions: { keywords: ['example', 'x-enumDescriptions'] }, onCreate: addIdFormat },
 });
 try {
   await fastify.register(AutoLoad, {

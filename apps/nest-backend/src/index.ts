@@ -35,7 +35,7 @@ async function init(): Promise<void> {
     },
     ajv: {
       customOptions: {
-        keywords: ['example'],
+        keywords: ['example', 'x-enumDescriptions'],
       },
       onCreate: addIdFormat,
     },
