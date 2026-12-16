@@ -25,12 +25,12 @@ describe('rejectedByScanner', () => {
 
 describe('rejectedByValidator', () => {
   it('lands failed with the validator result and an automated note', () => {
-    const outcome = rejectedByValidator({ errors: ['missing extension.conf'] });
+    const outcome = rejectedByValidator('missing extension.conf');
 
     expect(outcome).toEqual({
       to: 'failed',
       data: {
-        processingResult: { errors: ['missing extension.conf'] },
+        processingResult: 'missing extension.conf',
         note: 'Rejected by the validator',
       },
     });
@@ -38,12 +38,12 @@ describe('rejectedByValidator', () => {
 });
 
 describe('readyForReview', () => {
-  it('lands in_review with the lockfile and the result, without a note', () => {
-    const outcome = readyForReview('b'.repeat(64), { ok: true });
+  it('lands in_review with only the lockfile hash', () => {
+    const outcome = readyForReview('b'.repeat(64));
 
     expect(outcome).toEqual({
       to: 'in_review',
-      data: { lockfileHash: 'b'.repeat(64), processingResult: { ok: true } },
+      data: { lockfileHash: 'b'.repeat(64) },
     });
   });
 });

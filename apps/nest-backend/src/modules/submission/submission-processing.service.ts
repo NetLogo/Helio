@@ -34,17 +34,20 @@ export default function makeSubmissionProcessingService({
       );
       const bundleKey = generateObjectKey(started.bundleHash);
 
+      const { blob } = await fileService.download(bundleKey);
       if (scanner) {
-        const { blob } = await fileService.download(bundleKey);
         const verdict = await scanner.scan(blob, signal);
         if (verdict.infected) return apply(submissionId, rejectedByScanner(verdict));
       }
 
-      const result = await processingClient.process({ submissionId, bundleKey }, signal);
+      const result = await processingClient.process(
+        { name: started.name, version: started.version, package: blob },
+        signal,
+      );
       if (!result.ok) return apply(submissionId, rejectedByValidator(result.result));
       // Nest hashes the lockfile itself, so the hash approve copies public is always of bytes this submission produced
       const { hash } = await fileService.store(Buffer.from(result.lockfile), 'application/json');
-      return apply(submissionId, readyForReview(hash, result.result));
+      return apply(submissionId, readyForReview(hash));
     },
 
     async markErrored(submissionId: string): Promise<void> {

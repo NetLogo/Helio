@@ -61,16 +61,15 @@ services:
     networks:
       - app_network
 
-  processing-stub:
-    image: node:24-alpine
-    command: ['node', '/stub/server.mjs']
-    init: true
+  package-verifier:
+    image: ghcr.io/netlogo/package-verifier/package-verifier:3ce0c8b
+    platform: linux/amd64
+    environment:
+      PV_PORT: '4242'
     ports:
-      - 4010:4010
-    volumes:
-      - ./docker/processing-stub:/stub:ro
+      - '127.0.0.1:8000:4242'
     healthcheck:
-      test: ['CMD', 'wget', '-qO-', 'http://localhost:4010/requests']
+      test: ['CMD', 'curl', '-fsS', '--max-time', '2', 'http://127.0.0.1:4242/health']
       interval: 5s
       timeout: 3s
       retries: 5

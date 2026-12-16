@@ -54,7 +54,6 @@ function setup({ withScanner = true } = {}) {
   processingClient.process.mockResolvedValue({
     ok: true,
     lockfile: '{"deps":[]}',
-    result: { checks: 'passed' },
   });
   submissionRepository.transition.mockImplementation(
     async (_ctx, _id, to: SubmissionRecord['status']) => makeRecord({ status: to }),
@@ -100,9 +99,10 @@ describe('submissionProcessingService.process', () => {
       'submission-1',
       'processing',
     );
+    expect(deps.fileService.download).toHaveBeenCalledOnce();
     expect(deps.scanner.scan).toHaveBeenCalledWith(bundleBytes, signal);
     expect(deps.processingClient.process).toHaveBeenCalledWith(
-      { submissionId: 'submission-1', bundleKey },
+      { name: 'my-extension', version: '1.0.0', package: bundleBytes },
       signal,
     );
     expect(deps.fileService.store).toHaveBeenCalledWith(
@@ -113,7 +113,7 @@ describe('submissionProcessingService.process', () => {
       expect.anything(),
       'submission-1',
       'in_review',
-      { lockfileHash, processingResult: { checks: 'passed' } },
+      { lockfileHash },
     ]);
     expect(deps.submissionMailService.notify).toHaveBeenCalledOnce();
   });
@@ -183,7 +183,7 @@ describe('submissionProcessingService.process', () => {
   it('fails a bundle the validator rejects with its result and stores nothing', async () => {
     deps.processingClient.process.mockResolvedValue({
       ok: false,
-      result: { reason: 'bad manifest' },
+      result: 'bad manifest',
     });
 
     await deps.service.process('submission-1', signal);
@@ -193,16 +193,16 @@ describe('submissionProcessingService.process', () => {
       expect.anything(),
       'submission-1',
       'failed',
-      { processingResult: { reason: 'bad manifest' }, note: 'Rejected by the validator' },
+      { processingResult: 'bad manifest', note: 'Rejected by the validator' },
     ]);
   });
 
-  it('skips the download and scan when no scanner is configured', async () => {
+  it('downloads the bundle for verification even without a scanner', async () => {
     deps = setup({ withScanner: false });
 
     await deps.service.process('submission-1', signal);
 
-    expect(deps.fileService.download).not.toHaveBeenCalled();
+    expect(deps.fileService.download).toHaveBeenCalledWith(bundleKey);
     expect(deps.processingClient.process).toHaveBeenCalledOnce();
     expect(lastTransition()[2]).toBe('in_review');
   });
