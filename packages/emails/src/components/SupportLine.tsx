@@ -6,7 +6,7 @@ function SupportLine({ branding }: { branding: Branding }) {
     <>
       <Link
         href={`mailto:${branding.supportEmail}`}
-        style={{ color: branding.brandColor }}
+        style={{ color: branding.linkColor ?? branding.brandColor }}
       >
         {branding.supportEmail}
       </Link>

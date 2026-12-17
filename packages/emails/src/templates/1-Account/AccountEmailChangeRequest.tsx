@@ -25,7 +25,7 @@ function AccountEmailChangeRequest({ branding, userName, newEmail, approveLink }
       <Text style={{ fontSize: '13px', color: '#6b7280' }}>
         If the button doesn&apos;t work, copy and paste this link into your browser:
         <br />
-        <Link href={approveLink} style={{ color: branding.brandColor, wordBreak: 'break-all' }}>
+        <Link href={approveLink} style={{ color: branding.linkColor ?? branding.brandColor, wordBreak: 'break-all' }}>
           {approveLink}
         </Link>
       </Text>

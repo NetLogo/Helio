@@ -1,6 +1,8 @@
 export interface Branding {
   productName: string;
   brandColor: string;
+  lightHeader?: boolean;
+  linkColor?: string;
   logoUrl?: string;
   supportEmail: string;
 }

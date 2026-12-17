@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import env from '#src/config/env.ts';
 import mailConfig from '#src/config/mail.ts';
 import { createTransport, type Transporter } from 'nodemailer';
@@ -12,6 +13,14 @@ class FastifyMailerError extends Error {
 
 const defaults: SMTPTransport.MailOptions = {
   from: `${env.product.name} <${env.smtp.senderAddress}>`,
+  attachments: [
+    {
+      path: fileURLToPath(new URL('../modules/mail/nlpm-wordmark.png', import.meta.url)),
+      cid: mailConfig.wordmarkCid,
+      contentType: 'image/png',
+      contentDisposition: 'inline',
+    },
+  ],
 };
 const hasAuth = env.smtp.user.length > 0;
 const transport: SMTPTransport.Options | undefined = {

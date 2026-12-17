@@ -19,7 +19,7 @@ export function WelcomeEmail({ branding, userName }: WelcomeEmailProps) {
         is here to help — just reply to this email or reach us at{' '}
         <Link
           href={`mailto:${branding.supportEmail}`}
-          style={{ color: branding.brandColor }}
+          style={{ color: branding.linkColor ?? branding.brandColor }}
         >
           {branding.supportEmail}
         </Link>

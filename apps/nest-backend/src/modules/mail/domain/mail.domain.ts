@@ -1,4 +1,5 @@
 import env from '#src/config/env.ts';
+import mailConfig from '#src/config/mail.ts';
 import { createRenderer, type EmailRenderer, type SubmissionMailStatus } from '@repo/emails';
 
 let _renderer: EmailRenderer | null = null;
@@ -7,8 +8,10 @@ function getRenderer(): EmailRenderer {
   _renderer = createRenderer({
     branding: {
       productName: env.product.name,
-      brandColor: env.product.brandColor,
-      logoUrl: env.product.logoUrl,
+      lightHeader: true,
+      brandColor: '#183553',
+      linkColor: '#285F87',
+      logoUrl: `cid:${mailConfig.wordmarkCid}`,
       supportEmail: env.product.supportEmail,
     },
   });

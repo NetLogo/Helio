@@ -22,41 +22,56 @@ interface LayoutProps {
 
 export function Layout({ branding, preview, unsubscribeUrl, children }: LayoutProps) {
   const year = new Date().getFullYear();
+  const { lightHeader, brandColor, linkColor } = branding;
+  const linkStyle = linkColor ? { ...footerLink, color: linkColor } : footerLink;
+  const footerTextStyle = lightHeader ? { ...footerText, color: '#526478' } : footerText;
 
   return (
     <Html lang="en">
       <Head />
       <Preview>{preview}</Preview>
-      <Body style={body}>
-        <Container style={container}>
-          {/* Header */}
-          <Section style={{ ...header, backgroundColor: branding.brandColor }}>
-            {branding.logoUrl ? <Img
-              src={branding.logoUrl}
-              alt={branding.productName}
-              height={32}
-              style={logo}
-            /> : <Text style={{ color: '#ffffff', fontSize: '20px', fontWeight: 'bold' }}>{branding.productName}</Text>}
+      <Body style={lightHeader ? { ...body, backgroundColor: '#F4F6F8' } : body}>
+        <Container style={lightHeader ? lightCard : container}>
+          <Section style={lightHeader ? whiteHeader : { ...header, backgroundColor: brandColor }}>
+            {branding.logoUrl ? (
+              <Img
+                src={branding.logoUrl}
+                alt={branding.productName}
+                width={lightHeader ? 224 : undefined}
+                height={lightHeader ? 40 : 32}
+                style={lightHeader ? wordmark : logo}
+              />
+            ) : (
+              <Text
+                style={{
+                  color: lightHeader ? brandColor : '#ffffff',
+                  fontSize: '20px',
+                  fontWeight: 'bold',
+                }}
+              >
+                {branding.productName}
+              </Text>
+            )}
           </Section>
 
-          {/* Content */}
-          <Section style={content}>{children}</Section>
+          <Section style={lightHeader ? { ...content, color: '#24364A' } : content}>
+            {children}
+          </Section>
 
-          {/* Footer */}
-          <Hr style={hr} />
-          <Section style={footer}>
-            <Text style={footerText}>
+          <Hr style={lightHeader ? { ...hr, borderColor: '#DDE5ED' } : hr} />
+          <Section style={lightHeader ? { ...footer, backgroundColor: '#ffffff' } : footer}>
+            <Text style={footerTextStyle}>
               &copy; {year} {branding.productName}. All rights reserved.
             </Text>
-            <Text style={footerText}>
+            <Text style={footerTextStyle}>
               Need help? Contact{' '}
-              <Link href={`mailto:${branding.supportEmail}`} style={footerLink}>
+              <Link href={`mailto:${branding.supportEmail}`} style={linkStyle}>
                 {branding.supportEmail}
               </Link>
               {unsubscribeUrl ? (
                 <>
                   {' · '}
-                  <Link href={unsubscribeUrl} style={footerLink}>
+                  <Link href={unsubscribeUrl} style={linkStyle}>
                     Unsubscribe
                   </Link>
                 </>
@@ -71,8 +86,7 @@ export function Layout({ branding, preview, unsubscribeUrl, children }: LayoutPr
 
 const body: React.CSSProperties = {
   backgroundColor: '#f4f5f7',
-  fontFamily:
-    "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
   margin: 0,
   padding: 0,
 };
@@ -93,10 +107,30 @@ const header: React.CSSProperties = {
   padding: '24px 32px',
 };
 
+const lightCard: React.CSSProperties = {
+  ...container,
+  border: '1px solid #DDE5ED',
+  boxShadow: 'none',
+};
+
+const whiteHeader: React.CSSProperties = {
+  ...header,
+  backgroundColor: '#ffffff',
+  borderBottom: '1px solid #DDE5ED',
+  textAlign: 'left',
+};
+
 const logo: React.CSSProperties = {
   display: 'block',
   border: 0,
   height: '32px',
+};
+
+const wordmark: React.CSSProperties = {
+  ...logo,
+  width: '224px',
+  maxWidth: '100%',
+  height: 'auto',
 };
 
 const content: React.CSSProperties = {

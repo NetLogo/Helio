@@ -63,12 +63,6 @@ const schema = Type.Object({
   BETTER_AUTH_SECRET: Type.String({ minLength: 32 }),
   BETTER_AUTH_URL: Type.String(),
   PRODUCT_NAME: Type.String({ default: 'NetLogo Package Manager' }),
-  PRODUCT_LOGO_URL: Type.String({
-    default: 'https://nest.netlogo.org/web-app-manifest-512x512.png',
-  }),
-  PRODUCT_BRAND_COLOR: Type.String({
-    default: '#c30000',
-  }),
   PRODUCT_VERSION: Type.String({ default: '0.1.0' }),
   PRODUCT_SUPPORT_EMAIL: Type.String({ default: 'feedback@ccl.northwestern.edu' }),
   SMTP_HOST: Type.String(),
@@ -160,8 +154,6 @@ export default {
   product: {
     name: env.PRODUCT_NAME,
     version: env.PRODUCT_VERSION,
-    logoUrl: env.PRODUCT_LOGO_URL,
-    brandColor: env.PRODUCT_BRAND_COLOR,
     supportEmail: env.PRODUCT_SUPPORT_EMAIL,
   },
   smtp: {
