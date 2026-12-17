@@ -11,7 +11,6 @@ export const packageLiterals = {
     seoDescription: "Browse and search packages published on the NetLogo Package Manager.",
     heading: "Packages",
     searchPlaceholder: "Search packages",
-    searchButton: "Search",
     emptyTitle: "No packages available",
     emptyDescription: "Packages are listed here after publication.",
     noMatchesTitle: "No matching packages",

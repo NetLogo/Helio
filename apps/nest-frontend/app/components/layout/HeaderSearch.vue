@@ -63,7 +63,6 @@ defineShortcuts({
         v-model="search"
         v-bind="inputAttrs"
         :placeholder="packageLiterals.list.searchPlaceholder"
-        :submit-label="packageLiterals.list.searchButton"
         @submit="submitSearch"
       />
     </template>

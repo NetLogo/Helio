@@ -13,7 +13,7 @@ const Host = defineComponent({
   },
 });
 
-const props = { placeholder: "Search", submitLabel: "Go", modelValue: "" };
+const props = { placeholder: "Search", modelValue: "" };
 
 describe("SearchBar", { timeout: 30_000 }, () => {
   it("emits the typed text through v-model", async () => {
@@ -24,13 +24,13 @@ describe("SearchBar", { timeout: 30_000 }, () => {
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["gis"]);
   });
 
-  it("emits submit from the form and from the submit button", async () => {
+  it("submits through the search form without a separate button", async () => {
     const wrapper = await mountSuspended(SearchBar, { props });
 
+    expect(wrapper.find("button[type=submit]").exists()).toBe(false);
     await wrapper.find("form").trigger("submit");
-    await wrapper.get('[data-testid="search-submit"]').trigger("click");
 
-    expect(wrapper.emitted("submit")?.length).toBeGreaterThanOrEqual(1);
+    expect(wrapper.emitted("submit")).toHaveLength(1);
   });
 
   it("focuses its input through the exposed method", async () => {
