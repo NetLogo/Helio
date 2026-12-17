@@ -187,6 +187,7 @@ import type { FormError, FormSubmitEvent } from "@nuxt/ui";
 import { usePackageAvailability } from "~/composables/submission/usePackageAvailability";
 import externalLinks from "~/data/external-links.json";
 import packageRules from "~/features/packages/package-rules.json";
+import submitForm from "~/features/submissions/submit-form.json";
 import units from "~/data/units.json";
 import { isSpdxLicense, listLicenseGroups } from "~/features/shared/licenses";
 
@@ -235,7 +236,7 @@ const state = reactive({
   longDescription: props.initial.longDescription ?? "",
   contributors: splitContributorNames(props.initial.contributors ?? []),
   homepage: props.initial.homepage || undefined,
-  license: props.initial.license ?? "",
+  license: props.initial.license ?? submitForm.defaultLicense,
 });
 
 function canonicalizeVersion() {

@@ -142,7 +142,7 @@ describe("submit page handoff", { timeout: 30_000 }, () => {
 
   it("prefills a new version from the owner's latest release without reusing its version or bundle", async () => {
     userState.current = { isLoggedIn: true, user: { id: "user-1" } };
-    const latest = { ...metadata, homepage: "https://example.com/gis" };
+    const latest = { ...metadata, license: "Apache-2.0", homepage: "https://example.com/gis" };
     apiState.current!.GET.mockResolvedValueOnce(apiResult.ok({ author: { id: "user-1" }, latest }));
 
     const wrapper = await mountPage("/submit?name=gis-tools");
@@ -152,7 +152,7 @@ describe("submit page handoff", { timeout: 30_000 }, () => {
       expect.arrayContaining([latest.name, latest.displayName, latest.shortDescription, latest.homepage]),
     );
     expect(wrapper.get("textarea").element.value).toBe(latest.longDescription);
-    expect(wrapper.get('[data-field="license"]').text()).toContain(latest.license);
+    expect(wrapper.get('[data-field="license"]').text()).toContain("Apache License 2.0");
     expect(wrapper.get<HTMLInputElement>('[data-field="version"] input').element.value).toBe("");
     expect(wrapper.get<HTMLInputElement>('input[type="file"]').element.value).toBe("");
   });
@@ -175,6 +175,7 @@ describe("submit page handoff", { timeout: 30_000 }, () => {
 
     const values = wrapper.findAll("input").map((input) => input.element.value);
     expect(values).toContain("gis-tools");
+    expect(wrapper.get('[data-field="license"]').text()).not.toContain("MIT");
   });
 });
 

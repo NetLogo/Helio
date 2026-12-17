@@ -1,4 +1,5 @@
 {
+  "defaultLicense": "MIT",
   "availabilityDebounceMs": 400,
   "turnstileHeightPx": 65
 }

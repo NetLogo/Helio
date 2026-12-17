@@ -87,13 +87,19 @@ describe("SubmissionForm", { timeout: 30_000 }, () => {
     wrapper.unmount();
   });
 
+  it("preselects MIT for a new package", async () => {
+    const wrapper = await mountSuspended(SubmissionForm);
+    expect(wrapper.get('[data-field="license"]').text()).toContain("MIT");
+  });
+
   it("shows every field error, counts them and focuses the first on an empty submit", async () => {
     const wrapper = await mountSuspended(SubmissionForm, { attachTo: document.body });
 
     await wrapper.find("form").trigger("submit");
 
-    await vi.waitFor(() => expect(issueCount(wrapper)).toBe(8));
-    for (const field of ["name", "displayName", "license", "bundle", "turnstile"]) {
+    await vi.waitFor(() => expect(issueCount(wrapper)).toBe(7));
+    expect(hasError(wrapper, "license")).toBe(false);
+    for (const field of ["name", "displayName", "bundle", "turnstile"]) {
       expect(hasError(wrapper, field)).toBe(true);
     }
     expect(wrapper.findAll('[data-field="name"] [id$="-error"]')).toHaveLength(1);

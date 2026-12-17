@@ -75,9 +75,10 @@ onMounted(async () => {
 
 async function loadNewVersionMetadata(name: string): Promise<Partial<SubmissionMetadata>> {
   const authorId = user.value.user?.id;
-  if (!authorId) return { name };
+  const fallback = { name, license: "" };
+  if (!authorId) return fallback;
   const pkg = await fetchPackage(name).catch(() => null);
-  if (!pkg || pkg.author.id !== authorId) return { name };
+  if (!pkg || pkg.author.id !== authorId) return fallback;
   const { displayName, shortDescription, longDescription, license, homepage } = pkg.latest;
   return { name, displayName, shortDescription, longDescription, license, homepage: homepage ?? undefined };
 }
