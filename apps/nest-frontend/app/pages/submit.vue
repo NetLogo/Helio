@@ -68,9 +68,19 @@ onMounted(async () => {
   const from = route.query[resubmitQueryKey];
   const resubmit = typeof from === "string" ? await loadOwnSubmissionMetadata(from) : null;
   const named = route.query[newVersionQueryKey];
-  const name = typeof named === "string" ? named : undefined;
-  prefill.value = resubmit ?? { ...handoff?.metadata, ...(name ? { name } : {}) };
+  prefill.value = resubmit ?? (typeof named === "string" && named
+    ? await loadNewVersionMetadata(named)
+    : { ...handoff?.metadata });
 });
+
+async function loadNewVersionMetadata(name: string): Promise<Partial<SubmissionMetadata>> {
+  const authorId = user.value.user?.id;
+  if (!authorId) return { name };
+  const pkg = await fetchPackage(name).catch(() => null);
+  if (!pkg || pkg.author.id !== authorId) return { name };
+  const { displayName, shortDescription, longDescription, license, homepage } = pkg.latest;
+  return { name, displayName, shortDescription, longDescription, license, homepage: homepage ?? undefined };
+}
 
 async function loadOwnSubmissionMetadata(id: string): Promise<SubmissionMetadata | null> {
   const submission = await fetchSubmission(id).catch(() => null);

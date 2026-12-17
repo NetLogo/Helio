@@ -140,7 +140,37 @@ describe("submit page handoff", { timeout: 30_000 }, () => {
     expect(values).toEqual(expect.arrayContaining([metadata.name, metadata.displayName]));
   });
 
-  it("takes the package name from ?name= for a new version", async () => {
+  it("prefills a new version from the owner's latest release without reusing its version or bundle", async () => {
+    userState.current = { isLoggedIn: true, user: { id: "user-1" } };
+    const latest = { ...metadata, homepage: "https://example.com/gis" };
+    apiState.current!.GET.mockResolvedValueOnce(apiResult.ok({ author: { id: "user-1" }, latest }));
+
+    const wrapper = await mountPage("/submit?name=gis-tools");
+
+    const values = wrapper.findAll("input").map((input) => input.element.value);
+    expect(values).toEqual(
+      expect.arrayContaining([latest.name, latest.displayName, latest.shortDescription, latest.homepage]),
+    );
+    expect(wrapper.get("textarea").element.value).toBe(latest.longDescription);
+    expect(wrapper.get('[data-field="license"]').text()).toContain(latest.license);
+    expect(wrapper.get<HTMLInputElement>('[data-field="version"] input').element.value).toBe("");
+    expect(wrapper.get<HTMLInputElement>('input[type="file"]').element.value).toBe("");
+  });
+
+  it("keeps only the name when the package belongs to another author", async () => {
+    userState.current = { isLoggedIn: true, user: { id: "user-2" } };
+    apiState.current!.GET.mockResolvedValueOnce(apiResult.ok({ author: { id: "user-1" }, latest: metadata }));
+
+    const wrapper = await mountPage("/submit?name=gis-tools");
+
+    const values = wrapper.findAll("input").map((input) => input.element.value);
+    expect(values).toContain(metadata.name);
+    expect(values).not.toContain(metadata.displayName);
+  });
+
+  it("keeps the package name when the latest release cannot be loaded", async () => {
+    userState.current = { isLoggedIn: true, user: { id: "user-1" } };
+    apiState.current!.GET.mockResolvedValueOnce(apiResult.err(404));
     const wrapper = await mountPage("/submit?name=gis-tools");
 
     const values = wrapper.findAll("input").map((input) => input.element.value);
@@ -200,15 +230,13 @@ describe("submit page prefill precedence", { timeout: 30_000 }, () => {
   });
 
   function serveSubmission(result: "ok" | "fail") {
-    apiState.current!.GET.mockImplementation((path: string) =>
-      Promise.resolve(
-        path === "/api/v1/submissions/{id}"
-          ? result === "ok"
-            ? apiResult.ok(own)
-            : apiResult.err(500, "Boom")
-          : apiResult.ok({ name: "available", version: "free" }),
-      ),
-    );
+    apiState.current!.GET.mockImplementation(async (path: string) => {
+      if (path === "/api/v1/submissions/{id}") {
+        return result === "ok" ? apiResult.ok(own) : apiResult.err(500, "Boom");
+      }
+      if (path === "/api/v1/packages/{name}") return apiResult.err(404);
+      return apiResult.ok({ name: "available", version: "free" });
+    });
   }
 
   function inputValues(wrapper: VueWrapper) {
