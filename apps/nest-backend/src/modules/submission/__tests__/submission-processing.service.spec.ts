@@ -193,7 +193,7 @@ describe('submissionProcessingService.process', () => {
       expect.anything(),
       'submission-1',
       'failed',
-      { processingResult: 'bad manifest', note: 'Rejected by the validator' },
+      { processingResult: 'bad manifest', note: 'bad manifest' },
     ]);
   });
 

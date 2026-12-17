@@ -32,12 +32,12 @@
     <slot name="status" />
 
     <figure
-      v-if="noteText"
+      v-if="submission.note"
       data-testid="submission-note"
       :data-source="isAutomatedNote ? 'automated' : 'moderator'"
       class="m-0 grid gap-1 border-l-2 border-accented ps-3">
       <figcaption class="text-xs text-muted">{{ noteTitle }}</figcaption>
-      <p class="m-0 whitespace-pre-wrap wrap-anywhere text-sm text-highlighted">{{ noteText }}</p>
+      <p class="m-0 whitespace-pre-wrap wrap-anywhere text-sm text-highlighted">{{ submission.note }}</p>
     </figure>
 
     <DetailColumns>
@@ -77,11 +77,6 @@ const literals = submissionLiterals.submissionPage;
 const fields = submissionLiterals.fields;
 
 const isAutomatedNote = computed(() => props.submission.decidedById === null);
-const noteText = computed(() => {
-  const { status, processingResult, note } = props.submission;
-  if (status !== "failed" || !isAutomatedNote.value) return note;
-  return typeof processingResult === "string" && processingResult.trim() ? processingResult : note;
-});
 const noteTitle = computed(() =>
   isAutomatedNote.value ? literals.automatedNote : literals.moderatorNote,
 );

@@ -24,16 +24,20 @@ describe('rejectedByScanner', () => {
 });
 
 describe('rejectedByValidator', () => {
-  it('lands failed with the validator result and an automated note', () => {
+  it('uses the verifier rejection as the automated note', () => {
     const outcome = rejectedByValidator('missing extension.conf');
 
     expect(outcome).toEqual({
       to: 'failed',
       data: {
         processingResult: 'missing extension.conf',
-        note: 'Rejected by the validator',
+        note: 'missing extension.conf',
       },
     });
+  });
+
+  it('uses a generic note if the verifier sends a blank rejection', () => {
+    expect(rejectedByValidator('  \n').data.note).toBe('Rejected by the validator');
   });
 });
 

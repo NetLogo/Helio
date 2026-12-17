@@ -11,7 +11,8 @@ export function rejectedByScanner(verdict: { infected: true; signature: string }
 }
 
 export function rejectedByValidator(result: string): Outcome {
-  return { to: 'failed', data: { processingResult: result, note: 'Rejected by the validator' } };
+  const note = result.trim() || 'Rejected by the validator';
+  return { to: 'failed', data: { processingResult: result, note } };
 }
 
 export function readyForReview(lockfileHash: string): Outcome {
