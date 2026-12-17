@@ -4,9 +4,36 @@ import SubmissionSummary from "~/components/submission/SubmissionSummary.vue";
 import { makeSubmissionDetail } from "~~/tests/helpers/submissions";
 
 describe("SubmissionSummary", () => {
-  it("labels a note without a deciding moderator as automated", async () => {
+  it("shows the verifier rejection as plain text instead of the generic failure note", async () => {
+    const processingResult = "Missing package.ini\nExpected <code> at the archive root.";
     const submission = makeSubmissionDetail({
       status: "failed",
+      processingResult,
+      note: "Rejected by the validator",
+      decidedById: null,
+    });
+    const wrapper = await mountSuspended(SubmissionSummary, { props: { submission } });
+    const note = wrapper.get('[data-testid="submission-note"]');
+    expect(note.get("p").element.textContent).toBe(processingResult);
+    expect(note.find("code").exists()).toBe(false);
+  });
+
+  it("keeps internal processing errors out of the automated note", async () => {
+    const submission = makeSubmissionDetail({
+      status: "error",
+      processingResult: "Internal verifier failure",
+      note: "Processing gave up after repeated failures",
+      decidedById: null,
+    });
+    const wrapper = await mountSuspended(SubmissionSummary, { props: { submission } });
+    expect(wrapper.text()).not.toContain("Internal verifier failure");
+    expect(wrapper.text()).toContain("Processing gave up after repeated failures");
+  });
+
+  it.each([null, "   ", { checks: [] }])("falls back to the automated note for %j", async (processingResult) => {
+    const submission = makeSubmissionDetail({
+      status: "failed",
+      processingResult,
       note: "The bundle has no manifest.",
       decidedById: null,
     });
