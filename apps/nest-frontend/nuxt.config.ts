@@ -31,6 +31,8 @@ export default defineNuxtConfig({
     siteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY,
   },
 
+  ogImage: { enabled: false },
+
   sitemap: {
     exclude: [
       "/login",
@@ -64,6 +66,12 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    "components:dirs"(dirs) {
+      for (const dir of dirs) {
+        if (typeof dir === "string") continue;
+        dir.ignore = [...(dir.ignore ?? []), "components/OgImage/*.satori.vue"];
+      }
+    },
     "pages:extend"(pages) {
       // In test mode (@nuxt/test-utils) Nuxt stops ignoring *.test/*.spec files,
       // so co-located tests under pages/ get scanned as routes and break the
