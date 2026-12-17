@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/vue-query";
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
@@ -34,10 +35,47 @@ const onePackage = {
 
 beforeEach(() => {
   apiState.current = makeApiClientMock();
-  clearNuxtData();
+  useNuxtApp().vueApp.runWithContext(() => useQueryClient().clear());
 });
 
 describe("packages list page", { timeout: 30_000 }, () => {
+  it("reuses the first page when returning from a search", async () => {
+    respondWith([onePackage]);
+    const first = await mountSuspended(PackagesPage, { route: "/packages" });
+    await vi.waitFor(() => expect(first.text()).toContain("gis-tools"));
+    first.unmount();
+
+    respondWith([]);
+    const search = await mountSuspended(PackagesPage, { route: "/packages?q=zzz" });
+    await vi.waitFor(() => expect(search.find('[data-testid="packages-no-matches"]').exists()).toBe(true));
+    search.unmount();
+
+    const back = await mountSuspended(PackagesPage, { route: "/packages" });
+    await flushPromises();
+    expect(back.text()).toContain("gis-tools");
+    expect(apiState.current!.GET).toHaveBeenCalledTimes(2);
+    back.unmount();
+  });
+
+  it("refreshes the landing page on a return visit after five minutes", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      respondWith([onePackage]);
+      const first = await mountSuspended(PackagesPage, { route: "/packages" });
+      await vi.waitFor(() => expect(first.text()).toContain("gis-tools"));
+      first.unmount();
+
+      vi.setSystemTime(Date.now() + 5 * 60 * 1000);
+      respondWith([]);
+      const back = await mountSuspended(PackagesPage, { route: "/packages" });
+      await vi.waitFor(() => expect(back.find('[data-testid="packages-empty"]').exists()).toBe(true));
+      expect(apiState.current!.GET).toHaveBeenCalledTimes(2);
+      back.unmount();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("maps ?q= to the keyword and the 1 based ?page= to the 0 based page", async () => {
     respondWith([onePackage], 50);
 

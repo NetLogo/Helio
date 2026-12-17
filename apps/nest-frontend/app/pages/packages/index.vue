@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useQuery } from "@tanstack/vue-query";
 import pagination from "~/data/pagination.json";
 import packageRules from "~/features/packages/package-rules.json";
 
@@ -18,11 +19,18 @@ const pageIndex = computed(() => page.value - pagination.firstPage);
 const {
   data: packagesPage,
   error,
-  pending,
-} = useAsyncData(
-  () => `packages-${keyword.value}-${pageIndex.value}`,
-  () => fetchPackages(pageIndex.value, keyword.value || undefined),
-);
+  isPending: pending,
+  suspense,
+} = useQuery({
+  queryKey: ["packages", keyword, pageIndex],
+  queryFn: () => fetchPackages(pageIndex.value, keyword.value || undefined),
+  staleTime: computed(() => !keyword.value && pageIndex.value === 0 ? packageRules.landingFreshMs : 0),
+  refetchOnMount: !useNuxtApp().isHydrating,
+  refetchOnWindowFocus: false,
+  retry: false,
+});
+
+onServerPrefetch(suspense);
 const packages = computed(() => packagesPage.value?.data ?? []);
 </script>
 

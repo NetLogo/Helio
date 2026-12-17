@@ -42,6 +42,7 @@
     "@repo/utils": "0.0.0",
     "@repo/vue-ui": "1.0.0",
     "@tailwindcss/postcss": "^4.3.3",
+    "@tanstack/vue-query": "5.108.8",
     "@vueuse/core": "^14.4.0",
     "better-auth": "~1.6.33",
     "nuxt": "4.6.2",
