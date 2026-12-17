@@ -26,5 +26,5 @@ COPY .output .output
 USER nuxt
 EXPOSE 3005
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD ["node", "-e", "fetch('http://localhost:3005/').then(r=>{if(!r.ok)throw r;process.exit(0)}).catch(()=>process.exit(1))"]
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3005/health',{redirect:'error'}).then(async r=>process.exit(r.status===200 && await r.text()==='OK' ? 0 : 1)).catch(()=>process.exit(1))"]
 CMD ["dumb-init", "node", ".output/server/index.mjs"]
