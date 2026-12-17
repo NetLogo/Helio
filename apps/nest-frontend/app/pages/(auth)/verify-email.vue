@@ -3,7 +3,7 @@
     <AuthPageIntro
       icon="i-lucide-mail-check"
       :title="literals.title"
-      :description="literals.description(website.name)"
+      :description="literals.description"
     />
 
     <UAlert
@@ -59,7 +59,6 @@ useSeoMeta({
   robots: "noindex, nofollow",
 });
 
-const website = useWebsite();
 const toast = useToast();
 const router = useRouter();
 const route = useRoute();

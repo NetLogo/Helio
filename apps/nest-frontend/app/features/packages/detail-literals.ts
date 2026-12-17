@@ -37,11 +37,11 @@ export const packageDetailLiterals = {
     moderatorBadge: "Moderator",
     title: (name: string, version: string) => `Unpublish ${name} ${version}?`,
     lead: (author: string | null) =>
-      `This version is being unpublished by a moderator. The package author is ${author ?? sharedLiterals.author.unknown}.`,
+      `You are about to unpublish a package version by ${author ?? sharedLiterals.author.unknown}.`,
     consequences: [
-      "This version is removed from the NetLogo Package Manager and can no longer be downloaded.",
-      "This version number cannot be used again for this package.",
-      "The author is not notified by email.",
+      "We will remove this version from the NetLogo Package Manager. Users will no longer be able to download it.",
+      "You cannot reuse this version number for this package.",
+      "We will not email the author.",
     ],
     confirmNameLabel: { before: "Enter", after: "to confirm" },
     confirmNameHelper: "The package name must match exactly.",

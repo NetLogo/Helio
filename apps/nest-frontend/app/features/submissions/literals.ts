@@ -31,8 +31,8 @@ export const submissionLiterals = {
   },
   validation: {
     required: {
-      name: "Package name is required.",
-      version: "Version number is required.",
+      name: "Enter a package name.",
+      version: "Enter a version number.",
       displayName: "Display name is required.",
       shortDescription: "Short description is required.",
       longDescription: "Long description is required.",
@@ -46,10 +46,10 @@ export const submissionLiterals = {
     contributorComma: "A contributor name cannot contain a comma.",
     tooManyContributors: (max: number) => `A maximum of ${max} contributors is permitted.`,
     homepagePattern: "Enter a URL that starts with http:// or https://.",
-    bundleRequired: "A bundle is required. Select a zip file.",
+    bundleRequired: "Upload your package as a ZIP file.",
     bundleExtension: (extension: string) =>
       `The bundle must be a ${extension} file. Select a different file.`,
-    bundleTooLarge: (megabytes: number) => `The bundle must not exceed ${megabytes} MB.`,
+    bundleTooLarge: (megabytes: number) => `Your ZIP file is too large. Upload one that is ${megabytes} MB or smaller.`,
     turnstileRequired: "Complete the browser check to continue.",
   },
   form: {
@@ -68,36 +68,36 @@ export const submissionLiterals = {
     submitAgain: "Submit again",
     viewPackage: (name: string) => `View ${name}`,
     received:
-      "Your submission has been received. It undergoes an automated check before a moderator reviews it.",
+      "We received your package. You can track its progress in My submissions.",
     dismissReceived: "Dismiss",
   },
   strip: {
     pending: {
-      title: "Your bundle is being checked",
-      body: "An automated check runs first. A moderator then reviews the submission.",
+      title: "Your package is waiting for an automated check",
+      body: "We will check your bundle automatically. If it passes, a moderator will review your package.",
     },
     processing: {
-      title: "Your bundle is being checked",
-      body: "An automated check runs first. A moderator then reviews the submission.",
+      title: "We are checking your bundle",
+      body: "If your bundle passes the automated check, a moderator will review your package.",
     },
     in_review: {
       title: "Awaiting moderator review",
-      body: "An email is sent when your submission is approved or rejected. The version is published on the package page upon approval.",
+      body: "You will receive an email when a moderator approves or rejects your package. We will publish this version immediately upon approval.",
     },
     approved: {
       title: "Approved and published",
-      body: "This version is published on the package page.",
+      body: "You can now view this version on your package page.",
     },
     rejected: {
       title: "A moderator rejected this submission",
-      body: "Review the moderator's note, update your package, and submit it again. The form is prefilled with the details of this submission, so only a new bundle is required.",
+      body: "Read the moderator's note and update your package. We filled in the form with your previous details. Upload a new bundle and submit it again.",
     },
     failed: {
       title: "The automated check failed",
     },
     error: {
-      title: "Processing failed because of a system error",
-      body: "No change to your package is required. Submit it again later, or contact the NetLogo team if the problem persists.",
+      title: "A system error interrupted the automated check",
+      body: "You do not need to change your package. Try submitting it again later. If the problem continues, contact the NetLogo team.",
     },
   },
   rejectedOn: "A moderator rejected this submission on",
@@ -107,7 +107,7 @@ export const submissionLiterals = {
     statusFilter: "Status",
     allStatuses: "All statuses",
     emptyTitle: "No submissions",
-    emptyDescription: "Your submitted packages are listed here with their review status.",
+    emptyDescription: "Once you submit a package, you can track its review status here.",
     submitPackage: "Submit a package",
     submitted: "Submitted",
   },
@@ -121,7 +121,7 @@ export const submissionLiterals = {
     moderatorNote: "Note from the moderator",
     cancelTitle: "Cancel this submission?",
     cancelDescription:
-      "This submission will not be reviewed or published. You can submit the same version again later.",
+      "If you cancel, we will stop the review and will not publish this version. You can submit the same version again later.",
     cancelConfirm: "Cancel submission",
     cancelDismiss: "Keep submission",
     canceled: "Submission canceled",

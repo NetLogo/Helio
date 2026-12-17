@@ -28,16 +28,16 @@ export const moderationLiterals = {
     reject: "Reject",
     approveTitle: (name: string, version: string) => `Approve ${name} ${version}?`,
     approveDescription: (author: string) =>
-      `This version is published on the package page after the automated check passes. ${author} receives an email containing your note.`,
+      `Approving this submission will immediately publish this version. We will email ${author} your decision and any note you include.`,
     rejectTitle: (name: string, version: string) => `Reject ${name} ${version}?`,
     rejectDescription: (author: string) =>
-      `${author} receives an email containing your note and can submit the package again.`,
+      `We will email your note to ${author}. They can submit the package again.`,
     unknownAuthor: "The author",
     noteLabel: "Note to the author",
     approveNoteHint: "Optional",
     approveNotePlaceholder:
       "Add any information for the author, such as suggestions for the next version",
-    rejectNoteHelper: "A note to the author is required to reject this submission.",
+    rejectNoteHelper: "Explain why you are rejecting this submission.",
     rejectNotePlaceholder:
       "State the changes required before this version can be published",
     dismiss: "Cancel",
