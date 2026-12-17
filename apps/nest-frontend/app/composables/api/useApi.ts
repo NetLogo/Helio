@@ -34,8 +34,8 @@ function makeServerClient(baseUrl: string): Client<paths> {
 
 export function useApi(): Client<paths> {
   if (import.meta.server) {
-    const baseUrl = useRuntimeConfig().public.apiBase;
-    return makeServerClient(baseUrl);
+    const config = useRuntimeConfig();
+    return makeServerClient(config.apiBase || config.public.apiBase);
   }
   if (!browserClient) {
     throw new Error("API client not initialized. Ensure the api plugin has loaded.");

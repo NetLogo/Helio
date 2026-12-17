@@ -13,14 +13,28 @@ const userAdditionalFields = {
 } as const;
 
 export type User = _User & InferUserAdditionalFields<(typeof userAdditionalFields)["user"]>;
+async function fetchInternalSession(...args: Parameters<typeof $fetch>) {
+  try {
+    return await $fetch(...args);
+  } catch (error) {
+    const statusCode =
+      error instanceof Error && "statusCode" in error && typeof error.statusCode === "number"
+        ? error.statusCode
+        : 502;
+    throw createError({ statusCode, statusMessage: "Session request failed" });
+  }
+}
+
 export default defineNuxtPlugin({
   name: "auth",
   enforce: "pre",
   async setup(nuxtApp) {
     const headers = useRequestHeaders(["cookie"]);
+    const config = useRuntimeConfig();
+    const internalBase = import.meta.server && config.apiBase;
 
     const authClient = createAuthClient({
-      baseURL: useRuntimeConfig().public.authApiBase,
+      baseURL: internalBase ? new URL("/api/auth", internalBase).href : config.public.authApiBase,
       fetchOptions: {
         credentials: "include",
         headers,
@@ -28,16 +42,18 @@ export default defineNuxtPlugin({
       plugins: [adminClient(), inferAdditionalFields(userAdditionalFields)],
     });
 
-    // We have to do this dance because better-auth doesn't allow us to
-    // provide a custom fetch implementation at the plugin level, which means
-    // we can't ensure the auth plugin's fetch calls include the necessary
-    // headers for our application.
     const useFetchHeaders = new Proxy(useFetch, {
       apply(target, thisArg, argArray) {
-        const [input, options] = argArray as [Parameters<typeof useFetch>[0], UseFetchOptions<unknown>?];
+        const [input, options] = argArray as [
+          Parameters<typeof useFetch>[0],
+          UseFetchOptions<unknown>?,
+        ];
 
         const mergedOptions = {
           ...options,
+          // Server and browser URLs can differ, so hydration needs a shared session key.
+          key: "auth-session",
+          ...(internalBase && { $fetch: fetchInternalSession }),
           headers: {
             ...(options?.headers ?? {}),
             ...headers,

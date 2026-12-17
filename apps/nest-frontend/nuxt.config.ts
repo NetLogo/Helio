@@ -13,6 +13,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    apiBase: "",
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE as string,
       authApiBase: process.env.NUXT_PUBLIC_AUTH_BASE as string,
