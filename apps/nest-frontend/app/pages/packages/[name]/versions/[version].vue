@@ -1,5 +1,5 @@
 <template>
-  <UContainer v-if="details" class="grid gap-6 py-8">
+  <div v-if="details" class="site-gutters grid grid-cols-1 gap-6 py-8">
     <UButton
       variant="link"
       color="neutral"
@@ -35,7 +35,7 @@
         <PackageMetadata :details="details" />
       </template>
     </DetailColumns>
-  </UContainer>
+  </div>
 </template>
 
 <script setup lang="ts">

@@ -1,5 +1,5 @@
 <template>
-  <UContainer v-if="pkg" class="grid gap-6 py-8">
+  <div v-if="pkg" class="site-gutters grid grid-cols-1 gap-6 py-8">
     <PackageHeader :details="pkg.latest" :author="pkg.author">
       <template #actions>
         <UButton
@@ -46,7 +46,7 @@
         />
       </template>
     </DetailColumns>
-  </UContainer>
+  </div>
 </template>
 
 <script setup lang="ts">
