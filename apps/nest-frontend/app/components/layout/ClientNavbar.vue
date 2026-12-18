@@ -8,7 +8,7 @@
     :brand-attrs="brandAttrs"
   >
     <NavbarActionsContainer
-      class="flex-1 ml-6! max-[1256px]:order-last max-[1256px]:basis-full max-[1256px]:ml-0!"
+      class="flex-1 ml-0! max-[1256px]:order-last max-[1256px]:basis-full"
     >
       <HeaderSearch />
     </NavbarActionsContainer>

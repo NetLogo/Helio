@@ -1,6 +1,6 @@
 <template>
   <div class="flex min-h-screen flex-col bg-background">
-    <header class="border-b border-default px-4 py-3 sm:px-6 lg:px-[max(2rem,calc((100vw-var(--ui-container))/2+2rem))]">
+    <header class="site-gutters flex items-center border-b border-default py-3">
       <NuxtLink to="/" :aria-label="homeAriaLabel" class="inline-flex">
         <SiteBrand />
       </NuxtLink>

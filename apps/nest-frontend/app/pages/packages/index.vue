@@ -35,7 +35,7 @@ const packages = computed(() => packagesPage.value?.data ?? []);
 </script>
 
 <template>
-  <UContainer class="flex flex-1 flex-col gap-6 py-8">
+  <div class="site-gutters flex flex-1 flex-col gap-6 py-8">
     <h1 class="m-0 text-2xl font-bold">{{ packageLiterals.list.heading }}</h1>
     <AsyncBoundary :pending="pending && !packagesPage" :error="error">
       <LinkList
@@ -53,5 +53,5 @@ const packages = computed(() => packagesPage.value?.data ?? []);
         </template>
       </LinkList>
     </AsyncBoundary>
-  </UContainer>
+  </div>
 </template>
