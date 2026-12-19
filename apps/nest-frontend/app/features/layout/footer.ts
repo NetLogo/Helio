@@ -1,3 +1,4 @@
+import { publishingGuidePath } from "~/features/docs/paths";
 import { layoutLiterals } from "~/features/layout/literals";
 import type { Link } from "~/features/layout/navigation";
 import { submitPath } from "~/features/submissions/paths";
@@ -16,6 +17,7 @@ export const FOOTER_COLUMNS: ReadonlyArray<FooterColumn> = [
     links: [
       { title: links.packages, href: authRoutes.packages },
       { title: links.submitPackage, href: submitPath },
+      { title: links.publishingGuide, href: publishingGuidePath },
     ],
   },
   {

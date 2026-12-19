@@ -8,6 +8,10 @@
 @import "tw-animate-css";
 @source "../../../../../packages/vue-ui/src";
 
+@utility site-gutters {
+  padding-inline: max(clamp(1rem, 4vw, 5rem), 50% - 40rem);
+}
+
 :root dl {
   padding-inline: 0;
   max-width: none;

@@ -87,6 +87,22 @@ describe("SubmissionForm", { timeout: 30_000 }, () => {
     wrapper.unmount();
   });
 
+  it("opens the relevant publishing guidance in a new tab without leaving the form", async () => {
+    const wrapper = await mountSuspended(SubmissionForm);
+    const sections = {
+      name: "name-and-display-name",
+      version: "versioning",
+      longDescription: "writing-a-description",
+      license: "choosing-a-license",
+      bundle: "bundle-layout",
+    };
+
+    for (const [field, section] of Object.entries(sections)) {
+      const link = wrapper.get(`[data-field="${field}"] a[href="/docs/publishing#${section}"]`);
+      expect(link.attributes("target")).toBe("_blank");
+    }
+  });
+
   it("preselects MIT for a new package", async () => {
     const wrapper = await mountSuspended(SubmissionForm);
     expect(wrapper.get('[data-field="license"]').text()).toContain("MIT");
@@ -136,7 +152,9 @@ describe("SubmissionForm", { timeout: 30_000 }, () => {
     apiState.current!.GET.mockResolvedValue(apiResult.ok({ name: "owned", version: "taken" }));
     const wrapper = await mountReadyForm();
 
-    await vi.waitFor(() => expect(wrapper.find('[data-field="version"] a').exists()).toBe(true));
+    await vi.waitFor(() =>
+      expect(wrapper.find('[data-field="version"] a[href="/packages/gis-tools"]').exists()).toBe(true),
+    );
     await wrapper.find("form").trigger("submit");
 
     await vi.waitFor(() => expect(issueCount(wrapper)).toBe(1));

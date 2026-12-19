@@ -2,7 +2,7 @@
   <Navbar
     id="main-navbar"
     ref="navbar"
-    class="bg-background! py-3! px-4! sm:px-6! lg:px-[max(2rem,calc((100vw-var(--ui-container))/2+2rem))]! shadow-none! mx-auto flex-1 w-full border-b border-default max-[1256px]:[&>div:first-of-type]:flex-wrap"
+    class="bg-background! py-3! site-gutters! shadow-none! mx-auto flex-1 w-full border-b border-default max-[1256px]:[&>div:first-of-type]:flex-wrap"
     :brand="brand"
     brand-href="/"
     :brand-attrs="brandAttrs"

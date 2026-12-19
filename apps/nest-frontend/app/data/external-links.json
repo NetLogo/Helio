@@ -1,5 +1,4 @@
 {
   "netlogoLibrary": "netlogo://desktop/libraries/view/",
-  "spdxLicense": "https://spdx.org/licenses/",
-  "bundleLayout": "https://docs.netlogo.org/"
+  "spdxLicense": "https://spdx.org/licenses/"
 }

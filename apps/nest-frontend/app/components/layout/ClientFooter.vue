@@ -1,6 +1,6 @@
 <template>
   <Footer
-    class="bg-background! border-t border-default px-4! sm:px-6! lg:px-[max(2rem,calc((100vw-var(--ui-container))/2+2rem))]! pt-10! pb-8! shadow-none!"
+    class="bg-background! border-t border-default site-gutters! pt-10! pb-8! shadow-none!"
   >
     <div
       class="grid gap-8 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-[minmax(0,1fr)_repeat(3,10rem)] lg:gap-x-12"

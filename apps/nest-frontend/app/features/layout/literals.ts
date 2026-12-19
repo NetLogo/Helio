@@ -24,6 +24,7 @@ export const layoutLiterals = {
     links: {
       packages: "Packages",
       submitPackage: "Submit a package",
+      publishingGuide: "Publishing guide",
       netlogoDesktop: "NetLogo Desktop",
       netlogoWeb: "NetLogo Web",
       netTango: "NetTango",

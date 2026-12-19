@@ -17,6 +17,9 @@
         :ui="availabilityFieldUi"
         required
       >
+        <template #hint>
+          <PublishingGuideLink section="name-and-display-name">{{ hints.nameGuide }}</PublishingGuideLink>
+        </template>
         <UInput v-model="state.name" class="w-full" :ui="{ base: 'font-mono' }" />
         <template v-if="nameHint?.blocking" #error>
           <PackageAvailabilityHint :hint="nameHint" />
@@ -33,6 +36,9 @@
         :ui="availabilityFieldUi"
         required
       >
+        <template #hint>
+          <PublishingGuideLink section="versioning">{{ hints.versionGuide }}</PublishingGuideLink>
+        </template>
         <UInput
           v-model="state.version"
           class="w-full"
@@ -72,6 +78,9 @@
       :description="hints.longDescription(limits.longDescriptionMaxLength)"
       required
     >
+      <template #hint>
+        <PublishingGuideLink section="writing-a-description">{{ hints.descriptionGuide }}</PublishingGuideLink>
+      </template>
       <UTextarea v-model="state.longDescription" :rows="8" class="w-full" />
     </UFormField>
     <UFormField
@@ -111,6 +120,9 @@
         :ui="pairedFieldUi"
         required
       >
+        <template #hint>
+          <PublishingGuideLink section="choosing-a-license">{{ hints.licenseGuide }}</PublishingGuideLink>
+        </template>
         <USelectMenu
           v-model="state.license"
           :items="licenseGroups"
@@ -144,13 +156,7 @@
     <UFormField :label="fields.bundle" name="bundle" data-field="bundle" required>
       <template #description>
         {{ hints.bundle(bundleMaxMegabytes) }}
-        <ULink
-          :to="externalLinks.bundleLayout"
-          target="_blank"
-          class="text-primary underline-offset-2 hover:underline"
-        >
-          {{ hints.bundleLayoutLink }}
-        </ULink>
+        <PublishingGuideLink section="bundle-layout">{{ hints.bundleLayoutLink }}</PublishingGuideLink>
       </template>
       <FileUploader
         v-model="file"
@@ -185,7 +191,6 @@
 <script setup lang="ts">
 import type { FormError, FormSubmitEvent } from "@nuxt/ui";
 import { usePackageAvailability } from "~/composables/submission/usePackageAvailability";
-import externalLinks from "~/data/external-links.json";
 import packageRules from "~/features/packages/package-rules.json";
 import submitForm from "~/features/submissions/submit-form.json";
 import units from "~/data/units.json";

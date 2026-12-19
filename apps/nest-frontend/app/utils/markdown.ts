@@ -31,6 +31,14 @@ const processor = unified()
   .use(rehypeExternalLinks)
   .use(rehypeStringify);
 
+export function parseMarkdown(source: string) {
+  return processor.run(processor.parse(source));
+}
+
+export function stringifyMarkdown(tree: Root): string {
+  return processor.stringify(tree);
+}
+
 export async function renderMarkdown(source: string): Promise<string> {
-  return String(await processor.process(source));
+  return stringifyMarkdown(await parseMarkdown(source));
 }
