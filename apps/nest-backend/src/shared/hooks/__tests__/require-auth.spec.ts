@@ -1,9 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { requireAuth } from '#src/shared/hooks/require-auth.ts';
 import { UnauthorizedException } from '#src/shared/exceptions/index.ts';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-const reply = {} as FastifyReply;
+const reply = { header: vi.fn() } as unknown as FastifyReply;
 
 describe('requireAuth', () => {
   it('resolves when request.user is present', async () => {

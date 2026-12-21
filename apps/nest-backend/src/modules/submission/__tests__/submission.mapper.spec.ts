@@ -53,16 +53,28 @@ describe('submissionMapper.toEntity', () => {
 });
 
 describe('submissionMapper.toResponse', () => {
-  it('carries every entity field with dates as ISO strings', () => {
+  it('serializes dates and keeps internal diagnostics private to reviewers', () => {
     const decidedAt = new Date('2026-12-03T10:00:00Z');
     const entity = mapper.toEntity(
-      makeRecord({ status: 'approved', decidedById: 'mod-1', decidedAt, note: 'ok' }),
+      makeRecord({
+        status: 'approved',
+        decidedById: 'mod-1',
+        decidedAt,
+        note: 'ok',
+        scanResult: { infected: false },
+      }),
     );
 
     const response = mapper.toResponse(entity, author);
+    expect(mapper.toResponse(entity, moderator)).toMatchObject({
+      processingResult: entity.processingResult,
+      scanResult: entity.scanResult,
+    });
 
     expect(response).toEqual({
       ...entity,
+      processingResult: null,
+      scanResult: null,
       decidedAt: '2026-12-03T10:00:00.000Z',
       createdAt: '2026-12-01T00:00:00.000Z',
       updatedAt: '2026-12-02T00:00:00.000Z',

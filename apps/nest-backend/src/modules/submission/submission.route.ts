@@ -16,7 +16,7 @@ import {
   type SubmissionUploadFields,
 } from '#src/modules/submission/submission.schemas.ts';
 import { paginatedQueryBase } from '#src/shared/ddd/query.base.ts';
-import { UnauthorizedException } from '#src/shared/exceptions/index.ts';
+import { ForbiddenException, UnauthorizedException } from '#src/shared/exceptions/index.ts';
 import { requireAuth } from '#src/shared/hooks/require-auth.ts';
 import { requireRole } from '#src/shared/hooks/require-role.ts';
 import { requireTurnstile } from '#src/shared/hooks/require-turnstile.ts';
@@ -45,6 +45,10 @@ export default async function submissionRoutes(fastify: FastifyInstance) {
       // Turnstile runs before resolveFile so a refused token never reads the upload.
       preHandler: [
         requireAuth,
+        async (request) => {
+          if (!request.user?.emailVerified)
+            throw new ForbiddenException('Verify your email before submitting a package');
+        },
         requireTurnstile(turnstile),
         resolveFile({
           allowedMimeTypes: ['application/zip'],

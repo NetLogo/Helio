@@ -19,6 +19,7 @@ export type UserSession = {
     id: string;
     name: string;
     email: string;
+    emailVerified: boolean;
     image: string | null;
     systemRole: SystemRole;
   };
@@ -49,6 +50,7 @@ class AuthService {
         id: dbUser.id,
         name: dbUser.name ?? '',
         email: dbUser.email ?? '',
+        emailVerified: dbUser.emailVerified,
         image: dbUser.image,
         systemRole: dbUser.systemRole as SystemRole,
       },

@@ -21,6 +21,7 @@ export default function makeSubmissionMapper() {
   function toResponse(entity: SubmissionEntity, viewer: Viewer): SubmissionResponseDto {
     return {
       ...entity,
+      ...(!canModerate(viewer) && { processingResult: null, scanResult: null }),
       decidedAt: entity.decidedAt?.toISOString() ?? null,
       createdAt: entity.createdAt.toISOString(),
       updatedAt: entity.updatedAt.toISOString(),
