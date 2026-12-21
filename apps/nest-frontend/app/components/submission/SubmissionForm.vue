@@ -12,7 +12,7 @@
       <UFormField
         :label="fields.name"
         name="name"
-        :description="hints.name"
+        :description="hints.name(limits.nameMaxLength)"
         data-field="name"
         :ui="availabilityFieldUi"
         required

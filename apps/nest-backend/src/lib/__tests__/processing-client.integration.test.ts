@@ -22,7 +22,7 @@ describe('package verifier', () => {
     expect(response.status).toBe(400);
   });
 
-  it('rejects a ZIP missing package.ini', async ({ signal }) => {
+  it('rejects a ZIP missing package.yaml', async ({ signal }) => {
     const archive = await readFile(
       new URL('../../../prisma/seed/files/csv-tools-1.2.0.zip', import.meta.url),
     );
@@ -30,7 +30,7 @@ describe('package verifier', () => {
 
     expect(outcome).toEqual({
       ok: false,
-      result: 'Package does not contain a configuration file (package.ini).',
+      result: 'Package does not contain a configuration file (package.yaml).',
     });
   });
 });

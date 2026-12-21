@@ -1,4 +1,4 @@
-export const PACKAGE_NAME_PATTERN = '^[a-z0-9]+(-[a-z0-9]+)*$';
+export const PACKAGE_NAME_PATTERN = '^[a-z](?:[-_]?[a-z0-9])*$';
 
 export const PACKAGE_VERSION_PATTERN = '^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(\\.(0|[1-9]\\d*))?$';
 

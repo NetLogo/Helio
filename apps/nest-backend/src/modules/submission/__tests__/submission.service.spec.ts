@@ -216,9 +216,21 @@ describe('submissionService.create', () => {
     expect(deps.jobQueue.sendTx).not.toHaveBeenCalled();
   });
 
-  it('fails a submission for a reserved route name with PackageNameReservedError and no row', async () => {
+  it.each([
+    'availability',
+    'false',
+    'netlogo',
+    'nlpm',
+    'no',
+    'null',
+    'off',
+    'on',
+    'search',
+    'true',
+    'yes',
+  ])('refuses the reserved name %s before insertion', async (name) => {
     await expect(
-      deps.service.create('user-1', { ...input, name: 'availability' }, bundle),
+      deps.service.create('user-1', { ...input, name }, bundle),
     ).rejects.toBeInstanceOf(PackageNameReservedError);
     expect(deps.submissionRepository.insert).not.toHaveBeenCalled();
   });

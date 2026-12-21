@@ -1,9 +1,9 @@
 {
-  "namePattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+  "namePattern": "^[a-z](?:[-_]?[a-z0-9])*$",
   "versionPattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(\\.(0|[1-9]\\d*))?$",
   "contributorPattern": "^[^,]+$",
   "homepagePattern": "^https?://",
-  "reservedNames": ["availability", "search"],
+  "reservedNames": ["availability", "false", "netlogo", "nlpm", "no", "null", "off", "on", "search", "true", "yes"],
   "limits": {
     "nameMaxLength": 64,
     "versionMaxLength": 64,

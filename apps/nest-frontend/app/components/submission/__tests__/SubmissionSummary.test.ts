@@ -5,7 +5,7 @@ import { makeSubmissionDetail } from "~~/tests/helpers/submissions";
 
 describe("SubmissionSummary", () => {
   it("shows only the saved note as plain text when an automated check fails", async () => {
-    const message = "Missing package.ini\nExpected <code> at the archive root.";
+    const message = "Missing package.yaml\nExpected <code> at the archive root.";
     const submission = makeSubmissionDetail({
       status: "failed",
       processingResult: "Internal diagnostic",

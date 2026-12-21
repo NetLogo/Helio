@@ -40,7 +40,8 @@ export const submissionLiterals = {
       license: "License is required. Select a license.",
     },
     tooLong: (max: number) => `Must not exceed ${max} characters.`,
-    namePattern: "Use only lowercase letters, digits, and single hyphens.",
+    namePattern:
+      "Start with a lowercase letter. Use lowercase letters and digits, with a single hyphen or underscore between words.",
     nameReserved: "This name is reserved.",
     versionPattern: "Enter a version number in the form major.minor.patch, such as 1.2.0.",
     contributorComma: "A contributor name cannot contain a comma.",

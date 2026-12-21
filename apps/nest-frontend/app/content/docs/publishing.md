@@ -6,20 +6,23 @@ Package metadata helps other NetLogo users find your package, identify a release
 
 #### Name and display name
 
-Your **package name** identifies your package in the NetLogo Package Manager and appears in the URL of your package page. Choose a short, descriptive name that reflects what your package does.
+Your **package name** is the name people use to import your package in NetLogo. It also appears in the URL of your package page. Choose a short, descriptive name that reflects what your package does.
+
+For example, users import CSV Tools as `csv-tools` and can then call `csv-tools:csv-header`.
 
 For a new package, choose an available name that follows these rules.
 
-- Use up to 64 lowercase letters (`a` to `z`), digits, and hyphens.
-- Begin and end with a letter or digit. Use only single hyphens between words.
-- Avoid the reserved names `availability` and `search`.
+- Use up to 64 characters. You can use lowercase letters (`a` to `z`), digits, hyphens (`-`), and underscores (`_`).
+- Start with a letter and end with a letter or digit.
+- Use only one hyphen or underscore at a time. Avoid `--`, `__`, `-_`, and `_-`.
+- The names `availability`, `false`, `netlogo`, `nlpm`, `no`, `null`, `off`, `on`, `search`, `true`, and `yes` are reserved.
 
 Your **display name** is the name you want people to read. It can include spaces, uppercase letters, and punctuation, up to 120 characters.
 
 | Package name | Display name |
 | --- | --- |
 | `csv-tools` | CSV Tools |
-| `network-analysis` | Network Analysis |
+| `network_analysis` | Network Analysis |
 | `gis-utils` | GIS Utilities |
 
 #### Versioning
@@ -182,15 +185,15 @@ A package bundle is a ZIP file containing your NetLogo modules and any supportin
 
 #### Bundle layout
 
-Your bundle must contain a configuration file named `package.ini` at the root of the archive and at least one NetLogo module (`.nlm`).
+Your bundle must contain a configuration file named `package.yaml` at the root of the archive and at least one NetLogo module (`.nlm`).
 
 Here is one way to organize a package named `csv-tools`.
 
-![The root of csv-tools-1.0.0.zip contains package.ini, a NetLogo module named csv-tools.nlm, LICENSE, and README.md.](/guides/bundle-layout.png)
+![The root of csv-tools-1.0.0.zip contains package.yaml, a NetLogo module named csv-tools.nlm, LICENSE, and README.md.](/guides/bundle-layout.png)
 
 | File | Required | Purpose |
 | --- | --- | --- |
-| `package.ini` | Yes | Declares dependencies on other NetLogo packages. |
+| `package.yaml` | Yes | Declares dependencies on other NetLogo packages. |
 | `*.nlm` | Yes | Contains the NetLogo procedures your package provides. |
 | `LICENSE` | Recommended | Includes the full text of your license. |
 | `README.md` | Optional | Provides documentation and usage examples. |
@@ -199,13 +202,13 @@ To create the ZIP file, open your package folder, select its contents, and compr
 
 > **Check the ZIP before uploading**
 >
-> Open the ZIP file. You should see `package.ini` immediately. If you have to open a folder to find it, the verifier will report that the configuration file is missing.
+> Open the ZIP file. You should see `package.yaml` immediately. If you have to open a folder to find it, the verifier will report that the configuration file is missing.
 
 The combined size of the uncompressed files must not exceed 10 MB. Your bundle must contain no symbolic links, and your modules must pass NetLogo's syntax checks.
 
 #### Configuration file
 
-Create a `package.ini` file even if your package has no dependencies. If your modules use other NetLogo packages, list those dependencies in `package.ini` so NetLogo can determine which versions to use.
+Create a `package.yaml` file even if your package has no dependencies. If your modules use other NetLogo packages, list those dependencies in `package.yaml` so NetLogo can determine which versions to use.
 
 #### Example package
 

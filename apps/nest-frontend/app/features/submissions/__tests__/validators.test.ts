@@ -50,15 +50,25 @@ describe("submissionMetadataSchema", () => {
     },
   );
 
-  it("refuses an uppercase name by pattern only", () => {
-    expect(issuesFor({ name: "Gis-Tools" })).toEqual([
-      expect.objectContaining({ code: "invalid_format", format: "regex", path: ["name"] }),
-    ]);
+  it.each(["a", "gis_tools", "on-off_2", "latest", textOfLength(64)])("accepts the name %s", (name) => {
+    expect(issuesFor({ name })).toEqual([]);
   });
 
-  it.each(packageRules.reservedNames)("refuses the reserved name %s by a custom rule on name", (name) => {
-    expect(issuesFor({ name })).toEqual([expect.objectContaining({ code: "custom", path: ["name"] })]);
-  });
+  it.each(["Gis-Tools", "1gis", "-a", "_a", "a-", "a_", "a--b", "a__b", "a-_b", "a_-b", "a#b"])(
+    "refuses the malformed name %s",
+    (name) => {
+      expect(issuesFor({ name })).toEqual([
+        expect.objectContaining({ code: "invalid_format", format: "regex", path: ["name"] }),
+      ]);
+    },
+  );
+
+  it.each(["availability", "false", "netlogo", "nlpm", "no", "null", "off", "on", "search", "true", "yes"])(
+    "refuses the reserved name %s",
+    (name) => {
+      expect(issuesFor({ name })).toEqual([expect.objectContaining({ code: "custom", path: ["name"] })]);
+    },
+  );
 
   it.each(["1", "v1.0", "one.two", "01.2.0", "1.02", "1.2.03"])("refuses the version %j by pattern only", (version) => {
     expect(issuesFor({ version })).toEqual([

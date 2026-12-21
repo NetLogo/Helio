@@ -8,7 +8,7 @@ import {
 
 describe('package values other systems depend on', () => {
   it('keeps the name pattern NetLogo and the frontend build URLs from', () => {
-    expect(PACKAGE_NAME_PATTERN).toBe('^[a-z0-9]+(-[a-z0-9]+)*$');
+    expect(PACKAGE_NAME_PATTERN).toBe('^[a-z](?:[-_]?[a-z0-9])*$');
   });
 
   it('keeps the version pattern the frontend mirrors', () => {

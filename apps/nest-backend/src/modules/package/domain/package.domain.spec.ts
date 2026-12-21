@@ -13,7 +13,7 @@ import {
 const namePattern = new RegExp(PACKAGE_NAME_PATTERN);
 
 describe('PACKAGE_NAME_PATTERN', () => {
-  it.each(['nw-ext', 'nw2', 'a', 'gis-2-tools'])('takes %s', (name) => {
+  it.each(['nw-ext', 'nw2', 'a', 'nw_ext', 'nw_2-tools', 'gis-2-tools'])('takes %s', (name) => {
     expect(namePattern.test(name)).toBe(true);
   });
 
@@ -25,7 +25,13 @@ describe('PACKAGE_NAME_PATTERN', () => {
     'nw ext',
     'nw/ext',
     'nw%20',
-    'nw_ext',
+    '2nw',
+    '_nw',
+    'nw_',
+    'nw__ext',
+    'nw-_ext',
+    'nw_-ext',
+    'nw#ext',
     'nw.ext',
     'né',
     '',

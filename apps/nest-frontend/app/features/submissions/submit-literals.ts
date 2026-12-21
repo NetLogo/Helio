@@ -9,7 +9,8 @@ export const submitLiterals = {
     licenseSearch: "Search or enter an SPDX identifier",
   },
   hints: {
-    name: "Use lowercase letters, digits, and single hyphens.",
+    name: (max: number) =>
+      `Start with a lowercase letter. Use up to ${max} lowercase letters, digits, hyphens, or underscores.`,
     version: "Use semantic versioning.",
     shortDescription: (max: number) =>
       `Describe the package in one sentence of up to ${max} characters.`,
