@@ -9,6 +9,7 @@ function makeRow(name: string) {
     shortDescription: 'Short',
     authorId: 'user-1',
     authorName: 'Ada',
+    downloads30d: 42,
     versions: ['1.1.0', '1.0.0'],
     publishedAt: new Date('2026-12-01T00:00:00Z'),
   };
@@ -69,6 +70,15 @@ describe('listPackagesQuery parameters and mapping, with the SQL itself covered 
     expect(capturedQuery().sql).not.toContain('ILIKE');
   });
 
+  it.each([
+    [undefined, 'latest."publishedAt"'],
+    ['recent', 'latest."publishedAt"'],
+    ['popularity', '"downloads30d"'],
+  ] as const)('sorts by %s before pagination and breaks ties by name', async (sort, field) => {
+    await query.execute({ sort });
+    expect(capturedQuery().sql).toContain(`ORDER BY ${field} DESC, p."name" ASC`);
+  });
+
   it('applies the page and limit as LIMIT and OFFSET', async () => {
     await query.execute({ limit: 5, page: 2 });
 
@@ -91,6 +101,7 @@ describe('listPackagesQuery parameters and mapping, with the SQL itself covered 
           displayName: 'Display nw-ext',
           shortDescription: 'Short',
           author: { id: 'user-1', name: 'Ada' },
+          downloads30d: 42,
           versions: ['1.1.0', '1.0.0'],
           publishedAt: new Date('2026-12-01T00:00:00Z'),
         },

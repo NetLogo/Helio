@@ -29,6 +29,7 @@ const onePackage = {
   displayName: "GIS Tools",
   shortDescription: "Read shapefiles into patches.",
   author: { id: "author-1", name: "Ada" },
+  downloads30d: 0,
   versions: ["1.0.0"],
   publishedAt: "2026-11-02T10:00:00.000Z",
 };

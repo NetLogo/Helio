@@ -12,6 +12,10 @@ export const packageListItemResponseDtoSchema = Type.Object({
   displayName: Type.String(),
   shortDescription: Type.String(),
   author: packageAuthorDtoSchema,
+  downloads30d: Type.Integer({
+    minimum: 0,
+    description: 'Downloads over the last 30 completed UTC days',
+  }),
   versions: Type.Array(Type.String(), { description: 'Published versions, newest first' }),
   publishedAt: dateTimeSchema,
 });

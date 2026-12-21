@@ -34,6 +34,12 @@ afterEach(async () => {
   await fastify.close();
 });
 
+it('rejects unknown package sort options', async () => {
+  const response = await fastify.inject('/v1/packages?sort=other');
+  expect(response.statusCode).toBe(400);
+  expect(packageService.list).not.toHaveBeenCalled();
+});
+
 async function postResolve(payload: unknown) {
   return fastify.inject({ method: 'POST', url: '/v1/resolve', payload: payload as object });
 }

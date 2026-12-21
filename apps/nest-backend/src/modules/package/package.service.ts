@@ -25,7 +25,7 @@ import type {
   PublishVersionJob,
   Resolution,
 } from '#src/modules/package/domain/package.types.ts';
-import type { ListPackagesFilters } from '#src/modules/package/queries/list-packages.query.ts';
+import type { PackageListQuery } from '#src/modules/package/package.schemas.ts';
 import type { Paginated } from '#src/shared/db/repository.port.ts';
 import type { TransactionContext } from '#src/shared/db/transaction.port.ts';
 import { ArgumentInvalidException, UnexpectedBehaviorException } from '#src/shared/exceptions/index.ts';
@@ -84,7 +84,7 @@ export default function makePackageService({
   }
 
   return {
-    async list(query: ListPackagesFilters): Promise<Paginated<PackageListItem>> {
+    async list(query: PackageListQuery): Promise<Paginated<PackageListItem>> {
       return listPackagesQuery.execute(query);
     },
 

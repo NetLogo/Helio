@@ -6,6 +6,12 @@ import { paginatedQueryRequestDtoSchema } from '#src/shared/api/paginated-query.
 export const packageListQuerySchema = Type.Intersect([
   paginatedQueryRequestDtoSchema,
   Type.Object({
+    sort: Type.Optional(
+      Type.Enum(['recent', 'popularity'], {
+        description:
+          'Latest release (default) or most downloads over the last 30 completed UTC days',
+      }),
+    ),
     keyword: Type.Optional(
       Type.String({
         description: 'Case insensitive match on the name and the latest display name',

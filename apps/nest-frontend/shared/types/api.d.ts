@@ -144,7 +144,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description List published packages, newest first. */
+        /** @description List published packages by latest release (default) or popularity. */
         get: {
             parameters: {
                 query?: {
@@ -152,6 +152,8 @@ export interface paths {
                     limit?: number;
                     /** @description Page number */
                     page?: number;
+                    /** @description Latest release (default) or most downloads over the last 30 completed UTC days */
+                    sort?: "recent" | "popularity";
                     /** @description Case insensitive match on the name and the latest display name */
                     keyword?: string;
                 };
@@ -194,6 +196,8 @@ export interface paths {
                                     id: string;
                                     name: string | null;
                                 };
+                                /** @description Downloads over the last 30 completed UTC days */
+                                downloads30d: number;
                                 /** @description Published versions, newest first */
                                 versions: string[];
                                 /** Format: date-time */

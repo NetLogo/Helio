@@ -1,5 +1,6 @@
 import { Prisma } from '#prisma/index';
 import type { PackageListItem } from '#src/modules/package/domain/package.types.ts';
+import type { PackageListQuery } from '#src/modules/package/package.schemas.ts';
 import { paginate, type Paginated } from '#src/shared/db/repository.port.ts';
 import { paginatedQueryBase } from '#src/shared/ddd/query.base.ts';
 
@@ -7,8 +8,6 @@ type PackageListRow = Omit<PackageListItem, 'author'> & {
   authorId: string;
   authorName: string | null;
 };
-
-export type ListPackagesFilters = { keyword?: string; limit?: number; page?: number };
 
 function escapeLikePattern(keyword: string): string {
   return `%${keyword.replace(/[\\%_]/g, '\\$&')}%`;
@@ -42,8 +41,10 @@ export default function makeListPackagesQuery({ db }: Dependencies) {
   }
 
   return {
-    async execute(query: ListPackagesFilters): Promise<Paginated<PackageListItem>> {
+    async execute(query: PackageListQuery): Promise<Paginated<PackageListItem>> {
       const params = paginatedQueryBase(query);
+      const sort =
+        query.sort === 'popularity' ? Prisma.sql`"downloads30d"` : Prisma.sql`latest."publishedAt"`;
 
       const [rows, total] = await Promise.all([
         db.$queryRaw<Array<PackageListRow>>`
@@ -54,6 +55,11 @@ export default function makeListPackagesQuery({ db }: Dependencies) {
             p."authorId",
             u."name" AS "authorName",
             versions."versions",
+            (SELECT COALESCE(SUM(s.downloads), 0)::int
+             FROM "PackageDownloadStatistic" s
+             WHERE s."packageId" = p."id"
+               AND s.date BETWEEN (now() AT TIME ZONE 'UTC')::date - 30
+                              AND (now() AT TIME ZONE 'UTC')::date - 1) AS "downloads30d",
             latest."publishedAt"
           FROM "Package" p
           JOIN "User" u ON u."id" = p."authorId"
@@ -63,7 +69,7 @@ export default function makeListPackagesQuery({ db }: Dependencies) {
             FROM "PackageVersion" v WHERE v."packageId" = p."id" AND v."status" = 'published'
           ) versions ON true
           ${buildKeywordWhere(query.keyword)}
-          ORDER BY latest."publishedAt" DESC, p."name" ASC
+          ORDER BY ${sort} DESC, p."name" ASC
           LIMIT ${params.limit} OFFSET ${params.offset}
         `,
         countPackages(query.keyword),

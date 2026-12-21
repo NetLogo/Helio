@@ -5,6 +5,7 @@ export type PackageListItem = {
   displayName: string;
   shortDescription: string;
   author: PackageAuthor;
+  downloads30d: number;
   versions: Array<string>;
   publishedAt: Date;
 };

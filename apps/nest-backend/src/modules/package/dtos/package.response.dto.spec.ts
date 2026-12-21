@@ -33,6 +33,7 @@ const listItem = {
   displayName: 'GIS Tools',
   shortDescription: 'Short',
   author,
+  downloads30d: 0,
   versions: ['1.1.0', '1.0.0'],
   publishedAt: '2026-12-02T00:00:00.000Z',
 };

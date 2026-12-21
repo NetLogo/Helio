@@ -152,6 +152,7 @@ export const PACKAGE_ROWS: Array<PackageListItem> = [
     displayName: "GIS Tools",
     shortDescription: "Read shapefiles and GeoJSON into patches.",
     author: { id: "author-1", name: "Ada Lovelace" },
+    downloads30d: 0,
     versions: ["1.2.0", "1.1.3"],
     publishedAt,
   },
@@ -161,6 +162,7 @@ export const PACKAGE_ROWS: Array<PackageListItem> = [
     shortDescription:
       "Centrality, clustering and shortest paths over link sets, with a description long enough to wrap or truncate on a phone screen.",
     author: { id: "author-2", name: "Bartholomew Featherstonehaugh-Smythe" },
+    downloads30d: 0,
     versions: ["3.0.0"],
     publishedAt: "2026-10-20T08:00:00.000Z",
   },
@@ -169,6 +171,7 @@ export const PACKAGE_ROWS: Array<PackageListItem> = [
     displayName: "CSV",
     shortDescription: "Read and write CSV files.",
     author: { id: "author-3", name: "Grace Hopper" },
+    downloads30d: 0,
     versions: [],
     publishedAt: "2026-04-11T12:00:00.000Z",
   },

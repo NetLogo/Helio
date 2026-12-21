@@ -77,6 +77,7 @@ describe('packageMapper', () => {
         displayName: 'GIS Tools',
         shortDescription: 'Short',
         author: { id: 'user-1', name: 'Ada' },
+        downloads30d: 42,
         versions: ['1.1.0', '1.0.0'],
         publishedAt: new Date('2026-12-02T00:00:00.000Z'),
       });

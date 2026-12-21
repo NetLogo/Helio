@@ -29,7 +29,7 @@ export default async function packageRoutes(fastify: FastifyInstance) {
         querystring: packageListQuerySchema,
         response: { 200: packagePaginatedResponseSchema },
         tags: ['Package'],
-        description: 'List published packages, newest first.',
+        description: 'List published packages by latest release (default) or popularity.',
       },
     },
     async (request) => {
