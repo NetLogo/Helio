@@ -19,6 +19,11 @@ const startSubmissionDeadLetter = vi.fn();
 const startPublishVersion = vi.fn();
 const startFileReconciler = vi.fn();
 const startEmailSender = vi.fn();
+const startDownloadStatistics = vi.fn();
+
+vi.mock('#src/workers/download-statistics.ts', () => ({
+  startDownloadStatistics: (...args: unknown[]) => startDownloadStatistics(...args),
+}));
 
 vi.mock('#src/workers/submission-processor.ts', () => ({
   startSubmissionProcessor: (...args: unknown[]) => startSubmissionProcessor(...args),
@@ -51,6 +56,7 @@ function makeFastify(): {
     submissionProcessingService: unknown;
     packageService: unknown;
     fileReconcilerService: unknown;
+    downloadStatisticsService: unknown;
   };
 } {
   const hooks = new Map<string, () => Promise<void>>();
@@ -60,6 +66,7 @@ function makeFastify(): {
     submissionProcessingService: { tag: 'sps' },
     packageService: { tag: 'ps' },
     fileReconcilerService: { tag: 'frs' },
+    downloadStatisticsService: { tag: 'dss' },
   };
   const fastify = {
     log: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
@@ -86,12 +93,18 @@ describe('startWorkers', () => {
     expect(startPublishVersion).not.toHaveBeenCalled();
     expect(startFileReconciler).not.toHaveBeenCalled();
     expect(startEmailSender).not.toHaveBeenCalled();
+    expect(startDownloadStatistics).not.toHaveBeenCalled();
   });
 
   it('starts every worker on the shared boss without owning its lifecycle', async () => {
     const { fastify, hooks, cradle } = makeFastify();
     await startWorkers(fastify);
 
+    expect(startDownloadStatistics).toHaveBeenCalledWith({
+      boss: cradle.boss,
+      downloadStatisticsService: cradle.downloadStatisticsService,
+      logger: fastify.log,
+    });
     expect(startSubmissionProcessor).toHaveBeenCalledWith({
       boss: cradle.boss,
       submissionProcessingService: cradle.submissionProcessingService,

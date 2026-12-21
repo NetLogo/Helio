@@ -1,7 +1,8 @@
-import { MEGABYTE } from '#src/shared/utils/consts.ts';
+import { MEGABYTE, MINUTE_MS } from '#src/shared/utils/consts.ts';
 import type { BetterAuthRateLimitOptions } from 'better-auth';
 
 const rules = {
+  download: { minimumRatio: 0.8, deduplicationWindowMs: MINUTE_MS },
   limits: {
     fileUpload: {
       maxSizeBytes: 10 * MEGABYTE,

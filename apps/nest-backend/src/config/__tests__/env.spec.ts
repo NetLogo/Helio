@@ -40,6 +40,36 @@ describe('env', () => {
     vi.unstubAllEnvs();
   });
 
+  describe('download tracking', () => {
+    beforeEach(() => {
+      vi.stubEnv('DOWNLOAD_TRACKING_ENABLED', undefined);
+      vi.stubEnv('CLOUDFLARE_ACCOUNT_ID', '');
+      vi.stubEnv('CLOUDFLARE_API_TOKEN', '');
+    });
+
+    it('defaults to disabled', async () => {
+      expect((await loadEnv()).cloudflare).toBeNull();
+    });
+
+    it('requires credentials only on enabled workers', async () => {
+      vi.stubEnv('DOWNLOAD_TRACKING_ENABLED', 'true');
+      await expect(loadEnv()).rejects.toThrow('Download tracking requires');
+      vi.stubEnv('SERVER_ROLE', 'api');
+      expect((await loadEnv()).cloudflare).toBeNull();
+    });
+
+    it('uses the existing public bucket', async () => {
+      vi.stubEnv('DOWNLOAD_TRACKING_ENABLED', 'true');
+      vi.stubEnv('CLOUDFLARE_ACCOUNT_ID', 'account');
+      vi.stubEnv('CLOUDFLARE_API_TOKEN', 'test-token');
+      expect((await loadEnv()).cloudflare).toEqual({
+        accountId: 'account',
+        apiToken: 'test-token',
+        bucket: 'nest-public',
+      });
+    });
+  });
+
   describe('scanner', () => {
     it('is null when CLAMD_HOST is unset', async () => {
       vi.stubEnv('CLAMD_HOST', undefined);

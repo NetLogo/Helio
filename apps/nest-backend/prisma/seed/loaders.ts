@@ -83,6 +83,20 @@ export async function loadUsers(users: UserSeed[], password: string): Promise<Id
   return map;
 }
 
+async function seedDownloadHistory(packageId: string, daysPublished: number) {
+  const data = [];
+  for (let day = 1; day <= Math.min(daysPublished, 90); day++) {
+    const date = daysAgo(day);
+    date.setUTCHours(0, 0, 0, 0);
+    const weekend = date.getUTCDay() === 0 || date.getUTCDay() === 6;
+    const baseline = Math.floor((daysPublished + day) / 10);
+    const spike = day === 7 ? 30 : 0;
+    const downloads = Math.floor((baseline + (day % 5)) * (weekend ? 0.2 : 1)) + spike;
+    if (downloads > 0) data.push({ packageId, date, downloads });
+  }
+  await prisma.packageDownloadStatistic.createMany({ data, skipDuplicates: true });
+}
+
 export async function loadPackages(
   packages: PackageSeed[],
   users: IdMap,
@@ -162,6 +176,7 @@ export async function loadPackages(
       });
       versions += 1;
     }
+    await seedDownloadHistory(packageId, firstCreatedDaysAgo - REVIEW_DELAY_DAYS);
   }
 
   return { packages: packages.length, versions };

@@ -58,6 +58,7 @@ export function makeDependencies({
     boss: asFunction(() => makeBoss({ logger, workersEnabled: env.workers.enabled })).singleton(),
     jobQueue: asFunction(makePgBossJobQueue).singleton(),
     scanner: asValue(env.scanner ? makeClamdScanner(env.scanner) : null),
+    cloudflareConfig: asValue(env.cloudflare),
     processingClient: asValue(makeProcessingClient(env.processing)),
     turnstile: asValue(makeTurnstile(env.turnstile)),
     ...makeFileDependencies(),

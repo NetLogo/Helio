@@ -133,8 +133,20 @@ model Package {
   authorId  String
   createdAt DateTime @db.Timestamptz(3) @default(now())
 
-  author   User             @relation("PackageAuthor", fields: [authorId], references: [id])
-  versions PackageVersion[]
+  author             User                       @relation("PackageAuthor", fields: [authorId], references: [id])
+  versions           PackageVersion[]
+  downloadStatistics PackageDownloadStatistic[]
+}
+
+model PackageDownloadStatistic {
+  packageId String
+  date      DateTime @db.Date
+  downloads Int
+
+  package Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@id([packageId, date])
+  @@index([date])
 }
 
 model PackageVersion {

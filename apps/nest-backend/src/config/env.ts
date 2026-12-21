@@ -47,6 +47,9 @@ const schema = Type.Object({
   // R2 serves the public bucket on a custom domain and will not presign that domain, so it has its own URL.
   STORE_PUBLIC_BUCKET_URL: Type.String(),
   STORE_BOOTSTRAP_BUCKETS: Type.Boolean({ default: false }),
+  DOWNLOAD_TRACKING_ENABLED: Type.Boolean({ default: false }),
+  CLOUDFLARE_ACCOUNT_ID: Type.Optional(Type.String()),
+  CLOUDFLARE_API_TOKEN: Type.Optional(Type.String()),
   PROCESSING_SERVICE_URL: Type.String(),
   CLAMD_HOST: Type.Optional(Type.String()),
   CLAMD_PORT: Type.Integer({ default: 3310 }),
@@ -105,7 +108,18 @@ assertNoTrustProxyMaxHops(env.TRUST_PROXY_MAX_HOPS);
 const serverRole = getServerRole(env.SERVER_ROLE, env.NODE_ENV === NodeEnv.development);
 const serverCapabilities = getServerCapabilities(serverRole);
 
+function cloudflareConfig() {
+  if (!serverCapabilities.worker || !env.DOWNLOAD_TRACKING_ENABLED) return null;
+  const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const apiToken = env.CLOUDFLARE_API_TOKEN?.trim();
+  if (!accountId || !apiToken) {
+    throw new Error('Download tracking requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN');
+  }
+  return { accountId, apiToken, bucket: env.STORE_PUBLIC_BUCKET };
+}
+
 export default {
+  cloudflare: cloudflareConfig(),
   nodeEnv: env.NODE_ENV,
   isDevelopment: env.NODE_ENV === NodeEnv.development,
   isProduction: env.NODE_ENV === NodeEnv.production,

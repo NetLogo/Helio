@@ -59,6 +59,16 @@ const workersConfig = {
       localConcurrency: 2,
     },
   },
+  downloadStatistics: {
+    queueName: 'download-statistics',
+    policy: 'singleton',
+    cronExpression: '0 1 * * *',
+    options: {
+      retryLimit: 3,
+      retryDelay: 10 * 60,
+      expireInSeconds: 30 * 60,
+    },
+  },
   fileReconciler: {
     queueName: 'file-reconciler',
     cronExpression: '30 3 * * *',
@@ -79,6 +89,7 @@ export const workerQueues = [
   workersConfig.processSubmission,
   workersConfig.publishVersion,
   workersConfig.fileReconciler,
+  workersConfig.downloadStatistics,
 ];
 
 export default workersConfig;

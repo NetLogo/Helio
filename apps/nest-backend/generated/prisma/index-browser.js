@@ -190,6 +190,12 @@ exports.Prisma.PackageScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.PackageDownloadStatisticScalarFieldEnum = {
+  packageId: 'packageId',
+  date: 'date',
+  downloads: 'downloads'
+};
+
 exports.Prisma.PackageVersionScalarFieldEnum = {
   id: 'id',
   packageId: 'packageId',
@@ -290,6 +296,7 @@ exports.Prisma.ModelName = {
   Verification: 'Verification',
   Event: 'Event',
   Package: 'Package',
+  PackageDownloadStatistic: 'PackageDownloadStatistic',
   PackageVersion: 'PackageVersion',
   Submission: 'Submission'
 };
