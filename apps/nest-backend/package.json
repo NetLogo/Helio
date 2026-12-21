@@ -23,7 +23,10 @@
     "test": "vitest run",
     "test:unit": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:e2e": "FASTIFY_AUTOLOAD_TYPESCRIPT=1 vitest run --config vitest.e2e.config.ts",
+    "test:e2e": "FASTIFY_AUTOLOAD_TYPESCRIPT=1 cucumber-js",
+    "test:e2e:security": "yarn test:e2e --tags @security",
+    "test:e2e:integrity": "yarn test:e2e --tags @integrity",
+    "test:e2e:contract": "yarn test:e2e --tags @contract",
     "test:warn": "vitest run --config vitest.warn.config.ts",
     "format": "prettier --write .",
     "lint": "eslint . --max-warnings 0",
@@ -79,6 +82,7 @@
     "uuid": "^14.0.3"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "12.7.0",
     "@repo/eslint-config": "0.0.0",
     "@types/node": "^24.0.0",
     "dependency-cruiser": "17.3.9",

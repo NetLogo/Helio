@@ -54,28 +54,51 @@ export async function createTestDatabase() {
 }
 
 export async function seedPackage(db: PrismaClient, name: string, hash: string, publishedAt: Date) {
-  const author = await db.user.create({ data: { name: 'Test author' } });
+  const row = await seedVersion(db, name, { version: '1.0.0', bundleHash: hash, publishedAt });
+  return row.packageId;
+}
+
+type VersionFixture = {
+  version: string;
+  bundleHash: string;
+  lockfileHash?: string;
+  publishedAt: Date | null;
+  authorId?: string;
+};
+
+export async function seedVersion(db: PrismaClient, name: string, input: VersionFixture) {
+  const { version, bundleHash, publishedAt } = input;
+  const pkg = await db.package.upsert({
+    where: { name },
+    create: {
+      name,
+      author: input.authorId
+        ? { connect: { id: input.authorId } }
+        : { create: { name: 'Test author', email: name + '@example.test' } },
+    },
+    update: {},
+  });
   const metadata = {
-    version: '1.0.0',
+    version,
     displayName: name,
     shortDescription: 'Test package',
     longDescription: 'Test package',
     contributors: '',
     license: 'MIT',
-    bundleHash: hash,
-    lockfileHash: hash === 'f'.repeat(64) ? 'e'.repeat(64) : 'f'.repeat(64),
+    bundleHash,
+    lockfileHash:
+      input.lockfileHash ?? (bundleHash === 'f'.repeat(64) ? 'e'.repeat(64) : 'f'.repeat(64)),
   };
   const submission = await db.submission.create({
-    data: { ...metadata, name, authorId: author.id, status: 'approved' },
+    data: { ...metadata, name, authorId: pkg.authorId, status: 'approved' },
   });
-  const pkg = await db.package.create({
+  return db.packageVersion.create({
     data: {
-      name,
-      authorId: author.id,
-      versions: {
-        create: { ...metadata, submissionId: submission.id, status: 'published', publishedAt },
-      },
+      ...metadata,
+      packageId: pkg.id,
+      submissionId: submission.id,
+      status: publishedAt ? 'published' : 'pending',
+      publishedAt,
     },
   });
-  return pkg.id;
 }
