@@ -79,13 +79,17 @@ jobs:
         working-directory: apps/nest-backend
         run: docker compose -f docker-compose.dev.yml up -d --wait --wait-timeout 90 seaweedfs
 
-      - name: Run backend database integration and Cucumber tests
+      - name: Run backend database integration tests
         working-directory: apps/nest-backend
         env:
           TEST_DATABASE_URL: postgres://postgres:nest-test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
-        run: |
-          yarn run test:integration tests/integration
-          yarn run test:e2e
+        run: yarn run test:integration tests/integration
+
+      - name: Run backend Cucumber tests
+        working-directory: apps/nest-backend
+        env:
+          TEST_DATABASE_URL: postgres://postgres:nest-test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+        run: yarn run test:e2e --format "./tests/github-summary.ts:$GITHUB_STEP_SUMMARY"
 
       - name: Stop test storage
         if: always()
