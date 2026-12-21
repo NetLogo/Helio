@@ -24,6 +24,16 @@ jobs:
     permissions:
       contents: read
       packages: read
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: nest-test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
 
     steps:
       - uses: actions/checkout@v4
@@ -64,6 +74,14 @@ jobs:
       - name: Run backend unit tests
         run: yarn run test:unit
         working-directory: apps/nest-backend
+
+      - name: Run backend database integration and E2E tests
+        working-directory: apps/nest-backend
+        env:
+          TEST_DATABASE_URL: postgres://postgres:nest-test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+        run: |
+          yarn run test:integration tests/integration
+          yarn run test:e2e
 
       - name: Run backend warn-only tests
         run: yarn run test:warn

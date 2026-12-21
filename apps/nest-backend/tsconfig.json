@@ -7,6 +7,6 @@
       "#prisma/*": ["./generated/prisma/*"]
     }
   },
-  "include": ["src", "prisma"],
+  "include": ["src", "prisma", "tests"],
   "exclude": ["**/*.k6.ts"]
 }
