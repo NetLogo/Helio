@@ -6,7 +6,9 @@ import { telemetryPage } from './telemetry.ts';
 export function externalServices() {
   return {
     mail: [] as Array<Mail.Options>,
-    scan: async (): Promise<{ infected: false } | { infected: true; signature: string }> => ({
+    scan: async (): Promise<
+      { infected: false } | { infected: true; signature: string } | null
+    > => ({
       infected: false,
     }),
     verify: async (_form: FormData) => Response.json({ lockfile: '{}' }),
@@ -28,6 +30,10 @@ export async function startScanner(external: External) {
       }
       if (data.length < header + 4 || data.length < header + 8 + data.readUInt32BE(header)) return;
       const verdict = await external.scan();
+      if (!verdict) {
+        socket.end();
+        return;
+      }
       socket.end(verdict.infected ? 'stream: ' + verdict.signature + ' FOUND\n' : 'stream: OK\n');
     });
   });

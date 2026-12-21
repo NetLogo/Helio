@@ -55,3 +55,10 @@ Feature: Review and publication integrity
     Then the package stays out of discovery and dependency resolution
     When the lockfile is restored and publication retried
     Then the public package contains the original ZIP and verified lockfile
+
+  @security
+  Scenario: Two authors compete for a new package name
+    Given an unpublished submission ready for review
+    And another author has a competing submission under the same name
+    When both submissions are approved simultaneously
+    Then exactly one author owns the name and only their version is published

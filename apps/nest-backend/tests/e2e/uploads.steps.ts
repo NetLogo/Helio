@@ -71,7 +71,14 @@ When('the scanner rejects an uploaded bundle', async function (this: Upload) {
   assert.equal(result.lockfileUrl, null);
 });
 
-Then('a moderator cannot publish the flagged package', async function (this: Upload) {
+When('the malware scanner disconnects without a verdict', async function (this: Upload) {
+  const { app, external } = suite();
+  external.scan = async () => null;
+  this.id = await submit(app, this.author.cookie, 'scanner-check');
+  await waitForStatus(app, this.author.cookie, this.id, 'error');
+});
+
+Then('a moderator cannot publish the unverified package', async function (this: Upload) {
   const { app, db } = suite();
   const moderator = await signIn(app, db, 'moderator');
   assert.equal((await decide(app, moderator.cookie, this.id, 'approve')).statusCode, 409);

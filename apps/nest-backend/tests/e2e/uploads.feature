@@ -20,4 +20,9 @@ Feature: Package upload safeguards
 
   Scenario: A malware finding blocks publication
     When the scanner rejects an uploaded bundle
-    Then a moderator cannot publish the flagged package
+    Then a moderator cannot publish the unverified package
+
+  @integrity
+  Scenario: A scanner outage blocks publication
+    When the malware scanner disconnects without a verdict
+    Then a moderator cannot publish the unverified package

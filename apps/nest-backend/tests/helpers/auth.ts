@@ -26,5 +26,5 @@ export async function signIn(app: FastifyInstance, db: PrismaClient, role: Syste
   if (response.statusCode !== 200 || !cookie) {
     throw new Error(`Test sign-in failed (HTTP ${response.statusCode})`);
   }
-  return { id, email, cookie };
+  return { id, email, password, cookie };
 }

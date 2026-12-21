@@ -260,3 +260,65 @@ async function retryPublication(submissionId: string) {
   });
   await runJob('publish-version', { versionId });
 }
+
+interface Claim extends Review {
+  rival: Review['author'];
+  competingId: string;
+}
+
+Given(
+  'another author has a competing submission under the same name',
+  async function (this: Claim) {
+    const { app, db } = suite();
+    this.rival = await signIn(app, db);
+    const { bundleHash, lockfileHash } = await readSubmission(app, this.moderator, this.id);
+    const rival = await db.submission.create({
+      data: {
+        name,
+        authorId: this.rival.id,
+        version: '1.0.1',
+        status: 'in_review',
+        displayName: name,
+        contributors: '',
+        license: 'MIT',
+        shortDescription: 'CSV',
+        longDescription: 'CSV tools',
+        bundleHash,
+        lockfileHash,
+      },
+    });
+    this.competingId = rival.id;
+  },
+);
+
+When('both submissions are approved simultaneously', async function (this: Claim) {
+  const { app } = suite();
+  const attempts = await Promise.all(
+    [this.id, this.competingId].map(async (id) => decide(app, this.moderator, id, 'approve')),
+  );
+  this.decisions = attempts.map((response) => response.statusCode);
+});
+
+Then(
+  'exactly one author owns the name and only their version is published',
+  async function (this: Claim) {
+    assert.deepEqual(
+      [...this.decisions].sort((a, b) => a - b),
+      [200, 409],
+    );
+    const firstWon = this.decisions[0] === 200;
+    const owner = firstWon ? this.author : this.rival;
+    const other = firstWon ? this.rival : this.author;
+    const version = firstWon ? '1.0.0' : '1.0.1';
+    const release = await readRelease(version);
+    assert.equal(release.author.id, owner.id);
+    assert.deepEqual(
+      release.versions.map((row) => row.version),
+      [version],
+    );
+    assert.equal(
+      (await uploadSubmission(suite().app, other.cookie, name, { version: '2.0.0' })).statusCode,
+      409,
+    );
+  },
+);

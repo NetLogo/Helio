@@ -9,6 +9,21 @@ Feature: Withdraw a published package version
     Then the previous map release is offered in discovery and resolution
     And the withdrawn ZIP and lockfile are no longer public
 
+  Scenario: A delayed publication cannot restore a withdrawn release
+    Given the two latest map releases are downloadable
+    When the moderator withdraws "maps" version "1.1.0"
+    And the publication job for the withdrawn release runs again
+    Then the previous map release is offered in discovery and resolution
+    And the withdrawn ZIP and lockfile are no longer public
+
+  Scenario: Storage reconciliation restores only published files
+    Given the two latest map releases are downloadable
+    When the moderator withdraws "maps" version "1.1.0"
+    And the public files for the remaining release are lost
+    And storage reconciliation runs
+    Then the original ZIP and lockfile return at the same URLs
+    And the withdrawn ZIP and lockfile are no longer public
+
   Scenario: Identical bundles survive until the last package withdraws them
     Given two packages publish the same ZIP
     When the moderator withdraws "original" version "1.2.0"
