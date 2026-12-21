@@ -14,7 +14,7 @@ For a new package, choose an available name that follows these rules.
 
 - Use up to 64 characters. You can use lowercase letters (`a` to `z`), digits, hyphens (`-`), and underscores (`_`).
 - Start with a letter and end with a letter or digit.
-- Use only one hyphen or underscore at a time. Avoid `--`, `__`, `-_`, and `_-`.
+- Do not use consecutive hyphens or underscores, including mixed pairs (`--`, `__`, `-_`, or `_-`).
 - The names `availability`, `false`, `netlogo`, `nlpm`, `no`, `null`, `off`, `on`, `search`, `true`, and `yes` are reserved.
 
 Your **display name** is the name you want people to read. It can include spaces, uppercase letters, and punctuation, up to 120 characters.
